@@ -1,0 +1,27 @@
+id = "taninsqu-8-optimal"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Eight tans need a square of side 2, and side 2 holds them"
+owner = "openhands"
+status = "verified"
+created = "2026-12-23"
+
+[claim]
+family = "taninsqu"
+case = { piece = "tan", container = "square", n = 8 }
+kind = "optimality"
+value = "2"
+theorem = "SquarePacking.taninsqu_8_optimal"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+receipt = "receipts/judge.json"
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+payload = "contribution.json"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/packing-arena-proofs"
+status = "not-submitted"

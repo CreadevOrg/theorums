@@ -1,0 +1,17 @@
+name: lint
+on:
+  push:
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: manifests, files, secrets
+        run: python3 -m tools.theorums lint
+      - name: cheap project checks
+        run: python3 projects/packing_arena/fetch_checker.py
+      - run: PACKING_ARENA_CHECKER=vendor/packing-arena-verify python3 -m tools.theorums check
