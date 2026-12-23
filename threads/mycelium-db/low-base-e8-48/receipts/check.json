@@ -1,0 +1,39 @@
+{
+  "schema": "mycelium-lane-arena-check@1",
+  "thread": "low-base-e8-48",
+  "payload": "threads/mycelium-db/low-base-e8-48/proposal.json",
+  "report": "threads/mycelium-db/low-base-e8-48/report.json",
+  "repo": "/workspace/mycelium",
+  "head": "8f087c32d6352b8919335032c318f034d3313314",
+  "pin": "8f087c32d6352b8919335032c318f034d3313314",
+  "validator": {
+    "valid": true,
+    "status": "reproduced",
+    "lane_id": "e8.v1.d64.b8.q4.r8",
+    "errors": []
+  },
+  "reproduction": {
+    "schema": "mycelium-lane-reproduction@1",
+    "lane_id": "e8.v1.d64.b8.q4.r8",
+    "corpus_hash": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+    "mse_rtol": 0.001,
+    "measured": {
+      "bytes_per_code": 101,
+      "mse": 2.177e-05,
+      "self_hit": 1.0
+    },
+    "expected": {
+      "bytes_per_code": 101,
+      "mse": 2.177e-05,
+      "self_hit": 1.0
+    },
+    "checks": {
+      "bytes_per_code": true,
+      "mse": true,
+      "self_hit": true
+    },
+    "reproduced": true,
+    "errors": []
+  },
+  "status": "reproduced"
+}

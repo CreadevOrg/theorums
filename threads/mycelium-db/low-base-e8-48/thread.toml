@@ -1,0 +1,27 @@
+id = "low-base-e8-48"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "At 101 B e8 4+8 beats the T42b 7+5 candidate on recall@10 on both real corpora"
+owner = "openhands"
+status = "verified"
+created = "2026-12-23"
+
+[claim]
+metric = "recall@10"
+baseline_lane = "e8.v1.d64.b8.q7.r5"
+candidate_lane = "e8.v1.d64.b8.q4.r8"
+bytes_per_code = { baseline = 101, candidate = 101, delta = 0 }
+recall_at_10 = { digits_baseline = 0.9956, digits_candidate = 0.9973, text_baseline = 0.9990, text_candidate = 0.9993 }
+mse = { synthetic_baseline = 2.096e-05, synthetic_candidate = 2.177e-05 }
+value = "e8 4+8 matches 7+5's 101 B and beats it on recall@10 on both real corpora (+0.17 points on digits); MSE slightly prefers 7+5"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "8f087c32d6352b8919335032c318f034d3313314", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

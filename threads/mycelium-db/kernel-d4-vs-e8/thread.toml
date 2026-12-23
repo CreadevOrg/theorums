@@ -1,0 +1,31 @@
+id = "kernel-d4-vs-e8"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "Refuted: e8 does not dominate d4 at matched bytes; at equal bits/coordinate d4 wins both MSE and recall"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-23"
+
+[claim]
+metric = "MSE and recall@10"
+hypothesis = "at matched bytes per code, e8 beats d4 on MSE and recall@10 at 64D and 128D"
+refuted_by = "d4 q8 has lower MSE and higher recall than e8 4+4 at equal 8 bits/coordinate on both corpora"
+d4_lane = "d4.v1.d64.b4.q8"
+e8_lane = "e8.v1.d64.b8.q4.r4"
+bytes_per_code = { d4 = 64, e8 = 69 }
+mse_64d = { d4 = 0.00301211, e8 = 0.00718054 }
+mse_128d = { d4 = 0.00631983, e8 = 0.01825841 }
+recall_at_10_digits = { d4 = 0.9609, e8 = 0.9459 }
+recall_at_10_text = { d4 = 0.9937, e8 = 0.9893 }
+value = "no universal kernel dominance; d4 wins at equal bits/coordinate, low-base e8 wins only on digits"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "8f087c32d6352b8919335032c318f034d3313314", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

@@ -1,0 +1,34 @@
+{
+  "schema": "mycelium-lane-submission@1",
+  "submitter": "theorums-mycelium-db-agent",
+  "spec": {
+    "spec": 1,
+    "kernel": "e8",
+    "dim": 64,
+    "block": 8,
+    "base_bits": 4,
+    "residual_bits": 8,
+    "fit": "per-block-center-scale",
+    "packing": "little-endian-contiguous"
+  },
+  "spec_hash": "87baa00e1a34210e492922527b3ac758ea875ad7c32ff40f00b953ee5218257e",
+  "corpus_hash": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+  "code_version": "0.4.0",
+  "harness_version": "1",
+  "metrics": {
+    "bytes_per_code": 101,
+    "compression_ratio": 2.5346534653465347,
+    "mse": 2.177e-05,
+    "self_hit": 1.0,
+    "fit_ms": 0.07,
+    "encode_ms": 17.41,
+    "decode_ms": 3.98,
+    "search_ms": 0.37
+  },
+  "command": "python -m experiments.lane_sweep --force",
+  "notes": "Low-base recall candidate at 101 B.",
+  "evidence": {
+    "recall_at_10_digits_mean": 0.9973,
+    "recall_at_10_text_lsa": 0.9993
+  }
+}

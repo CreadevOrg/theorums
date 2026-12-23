@@ -1,0 +1,34 @@
+{
+  "schema": "mycelium-lane-submission@1",
+  "submitter": "theorums-mycelium-db-agent",
+  "spec": {
+    "spec": 1,
+    "kernel": "e8",
+    "dim": 64,
+    "block": 8,
+    "base_bits": 7,
+    "residual_bits": 5,
+    "fit": "per-block-center-scale",
+    "packing": "little-endian-contiguous"
+  },
+  "spec_hash": "f75c49874e55a93b6afbbf7413278ced5c481e6a6c5f7779ba27ed9d554a8614",
+  "corpus_hash": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+  "code_version": "0.4.0",
+  "harness_version": "1",
+  "metrics": {
+    "bytes_per_code": 101,
+    "compression_ratio": 2.5346534653465347,
+    "mse": 2.096e-05,
+    "self_hit": 1.0,
+    "fit_ms": 0.19,
+    "encode_ms": 19.4,
+    "decode_ms": 5.31,
+    "search_ms": 1.7
+  },
+  "command": "python -m experiments.lane_sweep --force",
+  "notes": "T42b candidate lane; reproduction target.",
+  "evidence": {
+    "recall_at_10_digits_mean": 0.9956,
+    "recall_at_10_text_lsa": 0.999
+  }
+}

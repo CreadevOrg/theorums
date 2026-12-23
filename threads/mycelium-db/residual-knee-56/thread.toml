@@ -1,0 +1,27 @@
+id = "residual-knee-56"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "At the default's 93 B the recall-optimal split is e8 5+6, not 6+5: the marginal bit belongs in the residual"
+owner = "openhands"
+status = "verified"
+created = "2026-12-23"
+
+[claim]
+metric = "recall@10"
+baseline_lane = "e8.v1.d64.b8.q6.r5"
+candidate_lane = "e8.v1.d64.b8.q5.r6"
+bytes_per_code = { baseline = 93, candidate = 93, delta = 0 }
+recall_at_10 = { digits_baseline = 0.9902, digits_candidate = 0.9913, text_baseline = 0.9987, text_candidate = 0.9997 }
+mse = { synthetic_baseline = 8.068e-05, synthetic_candidate = 8.158e-05 }
+value = "e8 5+6 matches the default's 93 B and beats it on recall@10 on both real corpora; MSE slightly prefers 6+5"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "8f087c32d6352b8919335032c318f034d3313314", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

@@ -1,0 +1,15 @@
+{
+  "schema": "mycelium-lane-byte-conformance@1",
+  "lane_id": "d4.v1.d64.b4.q8",
+  "kernel": "d4",
+  "dim": 64,
+  "base_bits": 8,
+  "residual_bits": 0,
+  "count": 256,
+  "seed": 42,
+  "code_nbytes": 64,
+  "python_encode_vs_node_encode_identical": true,
+  "python_decode_vs_node_decode_exact": true,
+  "decode_max_abs_diff": 0.0,
+  "pass": true
+}
