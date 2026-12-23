@@ -1,0 +1,23 @@
+id = "squintri-7-arrangement"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Seven unit squares fit in an equilateral triangle of side 4 + 2/√3"
+owner = "openhands"
+status = "verified"
+created = "2026-12-23"
+
+[claim]
+family = "squintri"
+case = { piece = "square", container = "triangle", n = 7 }
+kind = "arrangement"
+value = "4+2/sqrt(3)"
+theorem = "SquarePacking.squintri_7_arrangement"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+receipt = "receipts/judge.json"
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+status = "none"

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-KINDS = {"optimality": "optimal", "lower_bound": "lower_bound"}
+KINDS = {"arrangement": "arrangement", "optimality": "optimal", "lower_bound": "lower_bound"}
 
 
 def checker():
@@ -32,7 +32,7 @@ def run(folder, manifest, no_sandbox=False):
     for proof in manifest["verify"]["proofs"]:
         command = [sys.executable, str(tool), family, str(case["n"]), kind, str(folder / proof),
                    "--mathlib", str(where / "lean")]
-        if claim["kind"] == "lower_bound":
+        if claim["kind"] in ("lower_bound", "arrangement") and claim.get("value"):
             command += ["--value", claim["value"]]
         if no_sandbox:
             command.append("--no-sandbox")

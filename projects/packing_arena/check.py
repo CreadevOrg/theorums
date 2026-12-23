@@ -16,6 +16,9 @@ def checker():
 
 
 def run(folder, manifest):
+    if manifest["submit"].get("status") == "none":
+        print("     internal thread: nothing to deposit")
+        return 0
     payload = folder / manifest["submit"]["payload"]
     where = checker()
     if not (where / "packing_verify").is_dir():

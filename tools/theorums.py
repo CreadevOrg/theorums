@@ -29,7 +29,7 @@ THREADS = ROOT / "threads"
 PROJECTS = {"packing-arena", "mycelium-db"}
 KINDS = {"lean-proof", "packing", "codec-proposal", "theorem"}
 STATUSES = {"draft", "running", "verified", "submitted", "accepted", "declined", "abandoned"}
-SUBMIT_STATUSES = {"not-submitted", "dry-run", "sent", "accepted", "rejected"}
+SUBMIT_STATUSES = {"none", "not-submitted", "dry-run", "sent", "accepted", "rejected"}
 
 SECRETS = (
     (re.compile(r"\bpa_[A-Za-z0-9]{16,}"), "a Packing Arena account key"),
@@ -94,7 +94,8 @@ def lint_one(folder, manifest):
             errors.append("%s: %s" % (where, error))
 
     submit = manifest["submit"]
-    for key in ("adapter", "payload", "credential_env"):
+    internal = submit.get("status") == "none"
+    for key in () if internal else ("adapter", "payload", "credential_env"):
         if key not in submit:
             errors.append("%s: submit.%s is required" % (where, key))
     if submit.get("status") not in SUBMIT_STATUSES:
@@ -106,7 +107,9 @@ def lint_one(folder, manifest):
         errors.append("%s: submit.receipt is required once a submission is sent" % where)
 
     payload = folder / submit.get("payload", "")
-    if submit.get("payload") and not payload.is_file():
+    if internal:
+        payload = folder / "absent"
+    if submit.get("payload") and not payload.is_file() and not internal:
         errors.append("%s: no payload %s" % (where, submit["payload"]))
     elif payload.is_file():
         try:
@@ -129,7 +132,7 @@ def lint_one(folder, manifest):
                 errors.append("%s: verify.pins.%s is required for a Lean proof" % (where, key))
         if not proofs:
             errors.append("%s: verify.proofs is required for a Lean proof" % where)
-        if not submit.get("public_repo"):
+        if not internal and not submit.get("public_repo"):
             errors.append("%s: submit.public_repo is required: the certificate needs a public repo" % where)
     for proof in proofs:
         if not (folder / proof).is_file():
