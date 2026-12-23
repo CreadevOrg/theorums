@@ -1,0 +1,7 @@
+{
+  "format": "packing-arena-contribution-1",
+  "case": {"piece": "tan", "container": "square", "n": 8},
+  "kind": "optimality",
+  "value": "2",
+  "certificate": {}
+}

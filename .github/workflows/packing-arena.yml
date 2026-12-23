@@ -1,0 +1,14 @@
+name: packing arena
+on: workflow_dispatch
+jobs:
+  certify:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: taninsqu
+      n: 8
+      kind: optimal
+      proof: Proof.lean
