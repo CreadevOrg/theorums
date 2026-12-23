@@ -1,0 +1,14 @@
+name: certify taninsqu-8-optimal
+on: workflow_dispatch
+jobs:
+  certify:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: taninsqu
+      n: 8
+      kind: optimal
+      proof: threads/packing-arena/taninsqu-8-optimal/Proof.lean

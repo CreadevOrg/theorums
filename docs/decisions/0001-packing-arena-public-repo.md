@@ -23,3 +23,10 @@ workflow.
 * Make `theorums` public. Simplest, but publishes every thread, including drafts.
 * A public repository per project, e.g. `packing-arena-proofs`, one folder per case: chosen.
   `publish` copies `cases/<id>/Proof.lean` and a workflow per case; a run per case is enough.
+
+## Update, 2026-12-23
+
+`theorums` was made public, and `CreadevOrg` is a user account, so the certification workflow
+can run in this repository directly. Threads now keep their proof in place and carry one
+workflow per case, `.github/workflows/certify-<thread-id>.yml`; `publish` stays useful only
+for a case that must be certified from another repository.

@@ -61,6 +61,7 @@ for it.
 ## Constraint worth knowing first
 
 Packing Arena signs a certificate only for a run on a **public** repository of a **personal**
-account (docs/decisions/0001). `CreadevOrg` is a user account, so it qualifies, but
-`theorums` is private: proofs are published to a public repository, and the certificate and
-the submission answer are copied back here as receipts.
+account (docs/decisions/0001). This repository is public and `CreadevOrg` is a user account,
+so the certification workflow runs here, one per case
+(`.github/workflows/certify-<thread>.yml`); its artifact is pasted into the thread's payload
+and the answer is kept in `receipts/`.
