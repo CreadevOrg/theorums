@@ -21,8 +21,12 @@ def run(folder, manifest, dry_run=True):
         return 0
     name = manifest["submit"]["credential_env"]
     key = os.environ.get(name, "")
+    key_file = os.environ.get(name + "_FILE")
+    if not key and key_file:
+        key = Path(key_file).read_text().strip()
     if not key.startswith("pa_"):
-        raise SystemExit("set %s to the account key (it is shown once, on the account page)" % name)
+        raise SystemExit("set %s, or %s to a file holding it (shown once, on the account page)"
+                         % (name, name + "_FILE"))
     body = json.dumps({"key": key, "payload": payload}).encode()
     request = urllib.request.Request(RPC, body, {"Content-Type": "application/json", "apikey": PUBLIC_KEY})
     try:
