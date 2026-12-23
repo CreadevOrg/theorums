@@ -1,5 +1,11 @@
 name: certify taninsqu-8-optimal
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging]
+    paths:
+      - threads/packing-arena/taninsqu-8-optimal/Proof.lean
+      - .github/workflows/certify-taninsqu-8-optimal.yml
 jobs:
   certify:
     permissions:
