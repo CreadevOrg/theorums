@@ -1,49 +1,66 @@
-# Packing Arena - eight tans in a square, optimality in Lean
+# theorums
 
-Machine-checked proof that eight tans (right isosceles triangles with legs 1) need a square of
-side at least 2, and that the square of side 2 works: `taninsqu_8_optimal`, the case
-`tan` / `square` / `n = 8` of https://packingarena.pages.dev.
-
-## The argument
-
-* Lower bound: a tan has area 1/2, so eight have area 4; a square of side `s` has area `s^2`,
-  and disjoint pieces inside it give `4 <= s^2`, hence `s >= 2`.
-* Upper bound: the square of side 2 is four unit cells; cutting each cell along a diagonal
-  gives eight tans, written explicitly as isometries.
-
-The area of a tan is proved from scratch: two tans, one turned by a half turn, make the open
-unit square, and what is left is a segment, which has measure zero in the plane (it lies in a
-line, and an affine hyperplane has Haar measure zero).
-
-## Verification
-
-Judged by the project's own tool, which runs `lake comparator --paranoid` and requires the
-kernel of Lean plus five independent checkers:
+A monorepo for discoveries. Each discovery is a **thread**: a folder with a manifest, its
+artefacts and its receipts, small enough to be reviewed on its own and regular enough to be
+checked and submitted by machine.
 
 ```
-python3 tools/judge_lean.py taninsqu 8 optimal Proof.lean --mathlib <built lean/ of the checker>
-{"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda"}
+threads/<project>/<thread-id>/     one discovery
+  thread.toml                      what it claims, how it is checked, how it is submitted
+  ...                              proof, payload, proposal
+  receipts/                        verdicts, certificates, submission answers
+projects/<project>/                adapters that check and submit a project's threads
+tools/theorums.py                  lint | check | verify | submit | publish | status
+docs/decisions/                    why the repository is shaped this way
 ```
 
-No axiom but `propext`, `Quot.sound` and `Classical.choice`; no `sorry`, no `native_decide`.
+## Commands
 
-## Certifying it
+```sh
+python3 -m tools.theorums lint                        # manifests, files, secrets, payloads
+python3 -m tools.theorums check                       # cheap project checks, no Lean
+python3 -m tools.theorums verify taninsqu-8-optimal   # heavy check (Lean comparator)
+python3 -m tools.theorums submit taninsqu-8-optimal   # dry run; --send to send
+python3 -m tools.theorums status
+```
 
-The site accepts a Lean proof only with a certificate that GitHub signs (Sigstore). From a
-public repository of a personal GitHub account:
+`lint` is the gate for every change: it refuses a thread without a check, a pin, a receipt
+path, or with a key in a file.
 
-1. put `Proof.lean` and `.github/workflows/packing-arena.yml` in the repository;
-2. Actions -> "packing arena" -> Run workflow;
-3. when the run passes, download the artifact `taninsqu-8-optimal.certificate.json`;
-4. paste its whole content into `certificate` in `contribution.json` (a whole number above
-   100000 there is written as a string), and send it with the account key, or drop it on
-   https://packingarena.pages.dev/submit/.
+## A thread
 
-The credit goes to the GitHub account that owns the repository.
+```toml
+id = "taninsqu-8-optimal"
+project = "packing-arena"
+kind = "lean-proof"            # lean-proof | packing | codec-proposal | theorem
+status = "verified"            # draft | running | verified | submitted | accepted | declined
 
-## Files
+[claim]                        # what is claimed, in the language of the project
+family = "taninsqu"
+case = { piece = "tan", container = "square", n = 8 }
+kind = "optimality"
+value = "2"
 
-* `Proof.lean`: the statement of the case (definitions copied from Formal Conjectures,
-  Apache 2.0) and the proof.
-* `contribution.json`: the file to send once the certificate is in.
-* `Challenge_taninsqu_8.lean`: the generated statement with `sorry`, for reference.
+[verify]                       # how to check it, at which pinned tool
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "...", commit = "...", toolchain = "..." }
+
+[submit]                       # where it would go, and with which variable, never which key
+adapter = "agent_submit"
+payload = "contribution.json"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/packing-arena-proofs"
+status = "not-submitted"
+```
+
+The cheap checks run on every push (`check`, the exact verifier on payloads). The heavy ones
+(`verify`, Lean) run where the toolchain is installed. Nothing is sent unless a person asks
+for it.
+
+## Constraint worth knowing first
+
+Packing Arena signs a certificate only for a run on a **public** repository of a **personal**
+account (docs/decisions/0001). `CreadevOrg` is a user account, so it qualifies, but
+`theorums` is private: proofs are published to a public repository, and the certificate and
+the submission answer are copied back here as receipts.

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "thread.toml",
+  "type": "object",
+  "required": [
+    "id",
+    "project",
+    "kind",
+    "title",
+    "owner",
+    "status",
+    "claim",
+    "verify",
+    "submit"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "project": {
+      "enum": [
+        "packing-arena",
+        "mycelium-db"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "lean-proof",
+        "packing",
+        "codec-proposal",
+        "theorem"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "running",
+        "verified",
+        "submitted",
+        "accepted",
+        "declined",
+        "abandoned"
+      ]
+    },
+    "claim": {
+      "type": "object"
+    },
+    "verify": {
+      "type": "object",
+      "required": [
+        "adapter"
+      ]
+    },
+    "submit": {
+      "type": "object",
+      "required": [
+        "adapter",
+        "payload",
+        "credential_env",
+        "status"
+      ]
+    }
+  }
+}
