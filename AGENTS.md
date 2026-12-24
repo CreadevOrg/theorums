@@ -14,7 +14,9 @@ Each discovery is a thread under `threads/<project>/<id>/`. Everything a machine
 ## Rules
 
 Before proving anything about a case, read its record and check `trivial`, `fills`, `found` and
-`proved`. A case with `fills: true` needs no proof and earns nothing, and a case with a name in
+`proved`. The local checker `python -m packing_verify` does **not** consult the record (it is
+called with `record=None`), so `ok` from it means the file is well formed and certified, not that
+the case needs a proof. Issue filed upstream about this. A case with `fills: true` needs no proof and earns nothing, and a case with a name in
 `proved` is already taken. The interesting cases are the ones where `proved` is absent.
 
 
