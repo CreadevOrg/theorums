@@ -22,4 +22,5 @@ pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f
 adapter = "agent_submit"
 credential_env = "PA_KEY"
 public_repo = "CreadevOrg/theorums"
-status = "none"
+status = "not-submitted"
+payload = "contribution.json"
