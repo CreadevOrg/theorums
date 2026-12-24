@@ -44,6 +44,6 @@ Equality holds for the axis-parallel square with a side on the base, which is th
 
 ## Checked numerically
 
-`docs/n1-orientations.py` computes the minimal enclosing triangle at each turn angle. The minimum
+`labs/n1-orientations.py` computes the minimal enclosing triangle at each turn angle. The minimum
 over all orientations is `2.154701 = 1 + 2/√3`, at 0° and 30°, rising to `2.230710` at 15°. The
 record value is attained and nothing beats it.

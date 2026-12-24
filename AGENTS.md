@@ -74,10 +74,17 @@ cd /workspace/checker && nohup python3 tools/judge_lean.py squintri 7 lower_boun
   inside and take `d → 0` (`le_of_forall_pos_le_add`, or `by_contra` with an explicit `min`).
 * `Real.sqrt_lt'` is an `↔`; for `√3 < 2` use `nlinarith [Real.sq_sqrt ..., Real.sqrt_pos.2 ...]`.
 
+## Layout: labs is internal, docs is public
+
+`docs/` holds finished, public material: the proofs, and the decision records. `labs/` holds the
+working material: plans, the PRD, scoping notes, the survey, the scripts, work in progress, and
+`labs/backlog.md`, which is the queue. Anything a stranger could read as a result belongs in
+`docs/`; anything that is process, or unfinished, belongs in `labs/`.
+
 ## Choosing a target in the arena
 
 3944 cases, 3186 non-trivial and unproved, but the open ones are all exotic shapes. `cirinsqu` and
 `squinsqu` are proved for every n, `squintri` up to n = 7, and the rest of the classical families
 similarly. The `trivial` flag means "no attribution on Friedman's page", so those cases earn
-nothing. `docs/target-selection.md` has the survey and the bounds that exist; none of them matches
+nothing. `labs/target-selection.md` has the survey and the bounds that exist; none of them matches
 an open record.

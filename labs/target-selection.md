@@ -48,7 +48,7 @@ Both need new geometry, not more search.
 
 ## What the search can and cannot do
 
-`docs/packing-search.py` and the triangle variant used here are penalty-based local searches. On
+`labs/packing-search.py` and the triangle variant used here are penalty-based local searches. On
 `triinsqu/7` the search could not find the known packing even at the record side `2` (penalty
 0.015), so its failure to find anything at 1.98 says nothing about the record being stale. The same
 weakness showed at `squintri/3`, where it misses the optimum by 0.07.

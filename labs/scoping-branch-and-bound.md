@@ -5,7 +5,7 @@ it cost? Short answer: not as a next step. The measurements below are why.
 
 ## What was built
 
-`docs/branch-and-bound.py`. Each square is `(cx, cy, t)` with `t = tan(θ/2) ∈ [0, tan 22.5°]`,
+`labs/branch-and-bound.py`. Each square is `(cx, cy, t)` with `t = tan(θ/2) ∈ [0, tan 22.5°]`,
 which covers every orientation and keeps every expression rational — no trigonometry anywhere,
 which is what would make the arithmetic checkable in Lean. A box is pruned when a vertex is
 provably outside the triangle or a pair is provably overlapping on every test axis.

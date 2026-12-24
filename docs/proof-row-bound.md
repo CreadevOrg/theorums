@@ -1,6 +1,6 @@
 # The row bound: seven axis-parallel squares need side `4 + 2/√3`
 
-This is the first half of route A for `squintri/7` (see `docs/prd-squintri-7.md`). It is proved
+This is the first half of route A for `squintri/7` (see `labs/prd-squintri-7.md`). It is proved
 on paper here and not yet formalised. The second half, that turning a square cannot do better,
 is open, and is the only gap left.
 

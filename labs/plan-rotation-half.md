@@ -31,7 +31,7 @@ height `Y`,
 because their cross-sections are disjoint inside the triangle's cross-section, and
 `y_i + (vertical extent) ≤ h`. Those two facts are the whole of the row bound's input. Treating
 them alone as the problem, and minimising `s` over positions and turn angles, gives
-`docs/rotation-relaxation.py`:
+`labs/rotation-relaxation.py`:
 
 | n | rows, `θ = 0` | relaxation, `θ` free | record |
 |---|---|---|---|
@@ -91,7 +91,7 @@ before any Lean.
 
 ## What the search says about the records
 
-`docs/packing-search.py` is a penalty-based packing search (positions and turns, triangle
+`labs/packing-search.py` is a penalty-based packing search (positions and turns, triangle
 containment, separating-axis overlap). What it establishes and what it does not:
 
 * It reproduces the `squintri/7` record: with turns free it converges to 5.156 against 5.1547.

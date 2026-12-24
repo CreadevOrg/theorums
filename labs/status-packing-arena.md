@@ -14,7 +14,7 @@ record (the best known packing) and optionally a proof that the record is optima
   squares in a square, squares in a triangle up to n = 7 — are proved in the literature.
 
 So the arena is not a space to sweep. It is 3186 separate research problems, each of which needs
-its own idea. `docs/target-selection.md` has the survey and the bounds that exist.
+its own idea. `labs/target-selection.md` has the survey and the bounds that exist.
 
 ## Results in this repository
 
@@ -34,10 +34,10 @@ Each of these was measured, not assumed. Do not restart them without reading the
 * **The rotation half of `squintri/7`.** The cross-section relaxation that keeps only the per-height
   width bound is exact for axis-parallel squares (5.1547) and provably loose otherwise: it admits
   4.5917 at n = 7, and 3.2006 at n = 3 where the proved optimum is 3.2321. No argument of that kind
-  can reach the record. `docs/plan-rotation-half.md`.
+  can reach the record. `labs/plan-rotation-half.md`.
 * **Branch and bound for the rotation half.** Fixed axis sets are unsound, the Lipschitz test never
   terminates, and the grid-plus-slack test never terminates either, because pruning needs all 21
-  parameters small at once. `docs/scoping-branch-and-bound.md`.
+  parameters small at once. `labs/scoping-branch-and-bound.md`.
 * **Local search as evidence.** It misses the `squintri/3` optimum by 0.07 and cannot even find the
   known `triinsqu/7` packing at side 2. It generates candidates; it proves nothing.
 
@@ -54,7 +54,7 @@ The lesson: the technique is real, and it has been mined out.
 ## How to pick the next case
 
 1. Read the record. If it has `trivial`, `fills` or `proved`, walk away.
-2. Compute the bounds in `docs/target-selection.md`. If one of them meets the record, that is a
+2. Compute the bounds in `labs/target-selection.md`. If one of them meets the record, that is a
    proof, not a search.
 3. Otherwise the case needs new geometry. That is a research problem, and it should be chosen for
    the idea, not for the family size.
