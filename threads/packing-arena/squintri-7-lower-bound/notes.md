@@ -41,6 +41,11 @@ Two routes: `LinearMap.det_eq_det_toMatrix` with a basis for the `WithLp` type, 
 map to `Fin 2 → ℝ` with `PiLp.volume_preserving_ofLp` (as `volume_square` does) and use
 `Matrix.det_toLin'` plus `Matrix.det_fin_two` there. The second is probably shorter.
 
+## Deposit
+
+Contribution 13, status pending (sent 2026-12-24). The site may record it as nothing new,
+because the bound is below the record; the artifact is the measure lemma, not the credit.
+
 ## Verification once closed
 
 ```
