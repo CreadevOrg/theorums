@@ -69,43 +69,50 @@ lemma contain_square {s : ℝ} {φ : ℝ² ≃ᵢ ℝ²} (h : φ '' Circle 1 ⊆
     intro q hq
     exact h (by rw [image_circle_one]; exact hq)
   have hc : (φ 0) ∈ Square s := hmem _ (by simp)
-  have hc0 : 0 < (φ 0) 0 := hc.1
-  have hcs : (φ 0) 0 < s := hc.2.1
-  have hc1 : 0 < (φ 0) 1 := hc.2.2.1
-  have hcs1 : (φ 0) 1 < s := hc.2.2.2
-  have key : ∀ (j : Fin 2) (a : ℝ), (φ 0) j = a → 1 ≤ a → a + 1 ≤ s →
-      1 ≤ (φ 0) j ∧ (φ 0) j + 1 ≤ s := by
-    intro j a hj ha has
-    subst hj
+  have hpos : ∀ j : Fin 2, 0 < (φ 0) j := by
+    intro j
+    fin_cases j
+    · exact hc.1
+    · exact hc.2.2.1
+  have hlt_s : ∀ j : Fin 2, (φ 0) j < s := by
+    intro j
+    fin_cases j
+    · exact hc.2.1
+    · exact hc.2.2.2
+  have key : ∀ j : Fin 2, 1 ≤ (φ 0) j ∧ (φ 0) j + 1 ≤ s := by
+    intro j
     constructor
     · by_contra hlt
       push_neg at hlt
-      set ε : ℝ := (1 - a) / 2 with hεdef
+      set ε : ℝ := (1 - (φ 0) j) / 2 with hεdef
       have hε0 : 0 < ε := by rw [hεdef]; linarith
-      have hε1 : ε < 1 := by rw [hεdef]; linarith
+      have hε1 : ε < 1 := by rw [hεdef]; linarith [hpos j]
       have hn : ‖EuclideanSpace.single j (-(1 - ε))‖ = 1 - ε := by
         rw [norm_single, abs_neg, abs_of_pos (by linarith)]
       have hq : (φ 0 + EuclideanSpace.single j (-(1 - ε))) ∈ Square s := by
         apply hmem
         rw [dist_eq_norm, add_sub_cancel_left, hn]
         linarith
-      have hval : (φ 0 + EuclideanSpace.single j (-(1 - ε))) j = a + -(1 - ε) := by
+      have hval : (φ 0 + EuclideanSpace.single j (-(1 - ε))) j = (φ 0) j + -(1 - ε) := by
         simp
-      have hj0 : 0 < (φ 0 + EuclideanSpace.single j (-(1 - ε))) j := hq.1
+      have hj0 : 0 < (φ 0 + EuclideanSpace.single j (-(1 - ε))) j := by
+        fin_cases j
+        · exact hq.1
+        · exact hq.2.2.1
       rw [hval] at hj0
       linarith
     · by_contra hlt
       push_neg at hlt
-      set ε : ℝ := (a + 1 - s) / 2 with hεdef
+      set ε : ℝ := ((φ 0) j + 1 - s) / 2 with hεdef
       have hε0 : 0 < ε := by rw [hεdef]; linarith
-      have hε1 : ε < 1 := by rw [hεdef]; linarith
+      have hε1 : ε < 1 := by rw [hεdef]; linarith [hlt_s j]
       have hn : ‖EuclideanSpace.single j (1 - ε)‖ = 1 - ε := by
         rw [norm_single, abs_of_pos (by linarith)]
       have hq : (φ 0 + EuclideanSpace.single j (1 - ε)) ∈ Square s := by
         apply hmem
         rw [dist_eq_norm, add_sub_cancel_left, hn]
         linarith
-      have hval : (φ 0 + EuclideanSpace.single j (1 - ε)) j = a + (1 - ε) := by
+      have hval : (φ 0 + EuclideanSpace.single j (1 - ε)) j = (φ 0) j + (1 - ε) := by
         simp
       have hj1 : (φ 0 + EuclideanSpace.single j (1 - ε)) j < s := by
         fin_cases j
@@ -113,9 +120,7 @@ lemma contain_square {s : ℝ} {φ : ℝ² ≃ᵢ ℝ²} (h : φ '' Circle 1 ⊆
         · exact hq.2.2.2
       rw [hval] at hj1
       linarith
-  obtain ⟨h1, h2⟩ := key 0 ((φ 0) 0) rfl (by linarith) (by linarith)
-  obtain ⟨h3, h4⟩ := key 1 ((φ 0) 1) rfl (by linarith) (by linarith)
-  exact ⟨h1, h2, h3, h4⟩
+  exact ⟨(key 0).1, (key 0).2, (key 1).1, (key 1).2⟩
 
 /-- two disjoint unit disks have centres at distance at least two -/
 lemma two_centres_apart {s S : Set ℝ²} (P : Packing 2 (Circle 1) S) :
@@ -208,11 +213,11 @@ theorem cirinsqu_2_optimal :
       have h2 : v0 0 + 1 ≤ 2 + √2 := by rw [hv00]; linarith
       have h3 : 1 ≤ v0 1 := by rw [hv01]
       have h4 : v0 1 + 1 ≤ 2 + √2 := by rw [hv01]; linarith
-      simpa using addLeft_subset_square (v := v0) h1 h2 h3 h4
+      simpa using addLeft_subset_square (s := 2 + √2) (v := v0) h1 h2 h3 h4
     · have h1 : 1 ≤ v1 0 := by rw [hv10]; linarith
       have h2 : v1 0 + 1 ≤ 2 + √2 := by rw [hv10]; linarith
       have h3 : 1 ≤ v1 1 := by rw [hv11]; linarith
       have h4 : v1 1 + 1 ≤ 2 + √2 := by rw [hv11]; linarith
-      simpa using addLeft_subset_square (v := v1) h1 h2 h3 h4
+      simpa using addLeft_subset_square (s := 2 + √2) (v := v1) h1 h2 h3 h4
 
 end SquarePacking
