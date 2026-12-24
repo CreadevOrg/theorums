@@ -2,38 +2,39 @@
   "schema": "mycelium-lane-arena-check@1",
   "thread": "kernel-crossover-robust",
   "payload": "threads/mycelium-db/kernel-crossover-robust/proposal.json",
-  "report": "threads/mycelium-db/kernel-crossover-robust/report.json",
   "repo": "/workspace/mycelium",
-  "head": "1d8b33ee4b2ec085490c57f6c36aef533277e276",
-  "pin": "1d8b33ee4b2ec085490c57f6c36aef533277e276",
+  "head": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
+  "pin": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "validator": {
     "valid": true,
     "status": "reproduced",
     "lane_id": "e8.v1.d128.b8.q6.r6",
-    "errors": []
-  },
-  "reproduction": {
-    "schema": "mycelium-lane-reproduction@1",
-    "lane_id": "e8.v1.d128.b8.q6.r6",
-    "corpus_hash": "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788",
-    "mse_rtol": 0.001,
-    "measured": {
-      "bytes_per_code": 198,
-      "mse": 4.546e-05,
-      "self_hit": 1.0
-    },
-    "expected": {
-      "bytes_per_code": 198,
-      "mse": 4.546e-05,
-      "self_hit": 1.0
-    },
+    "spec_hash": "ae67f960f947f5d737c4737ef70273df293fc3a9deb34605d1cf293829729964",
+    "corpus_hash": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6",
+    "corpus_profile": "fixed-128",
     "checks": {
-      "bytes_per_code": true,
-      "mse": true,
-      "self_hit": true
+      "lane_id": "e8.v1.d128.b8.q6.r6",
+      "spec_hash": "ae67f960f947f5d737c4737ef70273df293fc3a9deb34605d1cf293829729964",
+      "search_policy": "flat",
+      "corpus_profile": "fixed-128",
+      "measured_metrics": {
+        "bytes_per_code": 198,
+        "compression_ratio": 2.585858585858586,
+        "mse": 1.106e-05,
+        "self_hit": 1.0,
+        "recall_at_10": 1.0,
+        "query_count": 24,
+        "fit_ms": 0.16,
+        "encode_ms": 12.16,
+        "decode_ms": 3.51,
+        "search_ms": 3.92
+      },
+      "mismatched_metrics": [],
+      "reproduced_metrics": true
     },
-    "reproduced": true,
     "errors": []
   },
+  "report": "threads/mycelium-db/kernel-crossover-robust/report.json",
+  "report_corpus": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6",
   "status": "reproduced"
 }

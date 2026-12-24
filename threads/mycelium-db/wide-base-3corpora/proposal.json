@@ -13,6 +13,7 @@
   },
   "spec_hash": "2b4f2dc6f74141b1167644368e57d51496190ab3f2f79fb28ff55727411054f2",
   "corpus_hash": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+  "corpus_profile": "synthetic-64",
   "code_version": "0.4.0",
   "harness_version": "1",
   "metrics": {
@@ -20,19 +21,11 @@
     "compression_ratio": 2.752688172043011,
     "mse": 0.00011433,
     "self_hit": 1.0,
-    "fit_ms": 0.09,
-    "encode_ms": 17.49,
-    "decode_ms": 3.71,
-    "search_ms": 1.6
+    "fit_ms": 0.08,
+    "encode_ms": 16.8,
+    "decode_ms": 3.7,
+    "search_ms": 0.42
   },
-  "command": "python -m experiments.lane_sweep --force",
-  "notes": "Wide-base 93 B candidate; highest mean recall across digits, repo-markdown, AG News, driven by digits.",
-  "evidence": {
-    "recall_at_10": {
-      "digits_mean": 0.9961,
-      "repo_markdown": 0.9987,
-      "agnews": 0.9975,
-      "mean_3corpora": 0.9974
-    }
-  }
+  "command": "python -m experiments.lane_worker --lane e8.v1.d64.b8.q3.r8",
+  "notes": "Wide-base 93 B candidate; highest mean recall across digits, repo-markdown, AG News, driven by digits."
 }

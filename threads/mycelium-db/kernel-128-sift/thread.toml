@@ -8,6 +8,7 @@ created = "2026-12-24"
 
 [claim]
 metric = "recall@10 and MSE"
+corpus_profile = "fixed-128"
 d4_lane = "d4.v1.d128.b4.q8"
 e8_lane = "e8.v1.d128.b8.q4.r4"
 bytes_per_code = { d4 = 128, e8 = 134 }
@@ -18,7 +19,7 @@ value = "on real SIFT-128, d4 q8 beats e8 4+4 at matched bits/coordinate on reca
 [verify]
 adapter = "arena"
 receipt = "receipts/check.json"
-pins = { repo = "dhaupin/mycelium", commit = "1d8b33ee4b2ec085490c57f6c36aef533277e276", corpus = "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788", sift_corpus = "bc3afdc8d2ec860de5a04040cebe9ca77fbd94225d132eace8b8f13a315fa767", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+pins = { repo = "dhaupin/mycelium", commit = "3ae1a21f09fdd1cd14d41d3986be2f3624631989", corpus = "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6", sift_corpus = "bc3afdc8d2ec860de5a04040cebe9ca77fbd94225d132eace8b8f13a315fa767", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
 
 [submit]
 adapter = "arena"

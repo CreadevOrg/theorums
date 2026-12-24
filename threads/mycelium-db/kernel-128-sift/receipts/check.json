@@ -2,38 +2,39 @@
   "schema": "mycelium-lane-arena-check@1",
   "thread": "kernel-128-sift",
   "payload": "threads/mycelium-db/kernel-128-sift/proposal.json",
-  "report": "threads/mycelium-db/kernel-128-sift/report.json",
   "repo": "/workspace/mycelium",
-  "head": "1d8b33ee4b2ec085490c57f6c36aef533277e276",
-  "pin": "1d8b33ee4b2ec085490c57f6c36aef533277e276",
+  "head": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
+  "pin": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "validator": {
     "valid": true,
     "status": "reproduced",
     "lane_id": "d4.v1.d128.b4.q8",
-    "errors": []
-  },
-  "reproduction": {
-    "schema": "mycelium-lane-reproduction@1",
-    "lane_id": "d4.v1.d128.b4.q8",
-    "corpus_hash": "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788",
-    "mse_rtol": 0.001,
-    "measured": {
-      "bytes_per_code": 128,
-      "mse": 0.00631983,
-      "self_hit": 1.0
-    },
-    "expected": {
-      "bytes_per_code": 128,
-      "mse": 0.00631983,
-      "self_hit": 1.0
-    },
+    "spec_hash": "d47437bdb2555067c0e98a4c907219f215cb239eb9508ef597d2c4b1e460fa6b",
+    "corpus_hash": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6",
+    "corpus_profile": "fixed-128",
     "checks": {
-      "bytes_per_code": true,
-      "mse": true,
-      "self_hit": true
+      "lane_id": "d4.v1.d128.b4.q8",
+      "spec_hash": "d47437bdb2555067c0e98a4c907219f215cb239eb9508ef597d2c4b1e460fa6b",
+      "search_policy": "flat",
+      "corpus_profile": "fixed-128",
+      "measured_metrics": {
+        "bytes_per_code": 128,
+        "compression_ratio": 4.0,
+        "mse": 0.00138521,
+        "self_hit": 1.0,
+        "recall_at_10": 0.9875,
+        "query_count": 24,
+        "fit_ms": 0.24,
+        "encode_ms": 4.54,
+        "decode_ms": 1.06,
+        "search_ms": 4.0
+      },
+      "mismatched_metrics": [],
+      "reproduced_metrics": true
     },
-    "reproduced": true,
     "errors": []
   },
+  "report": "threads/mycelium-db/kernel-128-sift/report.json",
+  "report_corpus": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6",
   "status": "reproduced"
 }

@@ -1,20 +1,19 @@
-"""The mycelium lane arena adapter: check a codec proposal against its pinned harness.
+"""The mycelium lane arena adapter: verify a data-only codec proposal in a pinned checkout.
 
-A thread's ``proposal.json`` is a data-only ``mycelium-lane-submission@1`` object and
-``report.json`` is the unedited ``python -m experiments.lane_sweep`` report for the same
-corpus. This adapter does two independent things in a pinned ``dhaupin/mycelium`` checkout:
+A thread's ``proposal.json`` is a data-only ``mycelium-lane-submission@1`` object. This
+adapter runs the pinned repository's own verifier, ``mycelium.lane_lab.verify_submission``,
+inside a checkout of ``dhaupin/mycelium`` at the commit named in ``verify.pins.commit``.
+The verifier rebuilds the registered corpus profile from its local generator, rebuilds the
+LaneSpec from JSON, re-runs it, and compares bytes, MSE, self-hit, and (for held-out
+profiles) recall. It never executes the submission's ``command`` or any thread code.
 
-1. runs the repository's own validator, ``experiments.lane_submit``, on the two files;
-2. re-runs the proposal's spec on the corpus the report describes and compares the
-   deterministic metrics (``experiments.lane_sweep.run_spec``), via ``reproduce.py``.
-
-It executes no code from the thread: the proposal is data, and the only code it runs is the
-pinned repository's. No network. Nothing is ever submitted; ``submit`` is a dry run.
+When a ``report.json`` is present the adapter also checks that its ``corpus.hash`` matches
+the proposal's ``corpus_hash``. No network. Nothing is ever submitted; ``submit`` is a dry
+run.
 
 The checkout is found through ``MYCELIUM_REPO`` or a few sibling paths and must be at the
-commit named in ``verify.pins.commit``. When no checkout is present the check is *pending*,
-not failed (the same convention as the packing-arena checker); set ``THEORUMS_REQUIRE_MYCELIUM=1``
-to make an absent checkout fatal.
+pinned commit. When no checkout is present the check is *pending*, not failed; set
+``THEORUMS_REQUIRE_MYCELIUM=1`` to make an absent checkout fatal.
 """
 
 from __future__ import annotations
@@ -26,7 +25,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-HERE = Path(__file__).resolve().parent
+
+VERIFY_SNIPPET = """
+import json, sys
+from mycelium.lane_lab import verify_submission
+data = json.loads(open(sys.argv[1], encoding="utf-8").read())
+receipt = verify_submission(data)
+keep = ("schema", "valid", "status", "lane_id", "spec_hash", "corpus_hash",
+        "corpus_profile", "checks", "errors")
+print(json.dumps({k: receipt.get(k) for k in keep}))
+"""
 
 
 def _candidates():
@@ -40,7 +48,7 @@ def _candidates():
 
 def _find_repo():
     for path in _candidates():
-        if (path / ".git").exists() and (path / "experiments" / "lane_submit.py").is_file():
+        if (path / ".git").exists() and (path / "mycelium" / "lane_lab.py").is_file():
             return path.resolve()
     return None
 
@@ -79,18 +87,15 @@ def validate(folder, manifest):
     folder = Path(folder)
     payload = folder / manifest["submit"]["payload"]
     report = folder / "report.json"
-    scores = folder / "receipts" / "lane_scores.jsonl"
     receipt = {
         "schema": "mycelium-lane-arena-check@1",
         "thread": manifest["id"],
         "payload": _rel(payload),
-        "report": _rel(report),
     }
-    for path in (payload, report):
-        if not path.is_file():
-            receipt.update(status="failed", errors=["missing %s" % path.name])
-            print("     missing %s" % path)
-            return 1, receipt
+    if not payload.is_file():
+        receipt.update(status="failed", errors=["missing %s" % payload.name])
+        print("     missing %s" % payload.name)
+        return 1, receipt
 
     repo = _find_repo()
     if repo is None:
@@ -108,47 +113,50 @@ def validate(folder, manifest):
         print("     checkout HEAD %s is not the pinned commit %s" % (head or "?", _pin(manifest)))
         return 1, receipt
 
-    # 1. the repository's own validator
-    command = [sys.executable, "-m", "experiments.lane_submit",
-               "--result", str(payload), "--report", str(report)]
-    if scores.is_file():
-        command += ["--scores", str(scores)]
-    done = subprocess.run(command, cwd=repo, env=_env(repo), capture_output=True, text=True)
+    # 1. the repository's own data-only verifier
+    done = subprocess.run(
+        [sys.executable, "-c", VERIFY_SNIPPET, str(payload)],
+        cwd=repo, env=_env(repo), capture_output=True, text=True)
     try:
         verdict = json.loads(done.stdout)
     except ValueError:
         verdict = {"valid": False, "status": "unreadable",
                    "errors": [(done.stdout + done.stderr).strip()[-800:]]}
-    receipt["validator"] = {k: verdict.get(k) for k in ("valid", "status", "lane_id", "errors")}
-    if done.returncode != 0 or not verdict.get("valid"):
+    receipt["validator"] = {k: verdict.get(k) for k in
+                            ("valid", "status", "lane_id", "spec_hash", "corpus_hash",
+                             "corpus_profile", "checks", "errors")}
+    if done.returncode != 0 or not verdict.get("valid") or verdict.get("status") != "reproduced":
         receipt.update(status="failed")
-        print("     lane_submit rejected the payload: %s" % (verdict.get("errors") or done.stderr.strip()))
+        print("     lane verify rejected or did not reproduce: %s"
+              % (verdict.get("errors") or verdict.get("checks", {}).get("mismatched_metrics")
+                 or done.stderr.strip()))
         return 1, receipt
 
-    # 2. independent recomputation on the pinned harness
-    rtol = os.environ.get("MYCELIUM_MSE_RTOL", "1e-3")
-    done = subprocess.run(
-        [sys.executable, str(HERE / "reproduce.py"),
-         "--proposal", str(payload), "--report", str(report), "--mse-rtol", rtol],
-        cwd=repo, env=_env(repo), capture_output=True, text=True)
-    try:
-        reproduced = json.loads(done.stdout)
-    except ValueError:
-        reproduced = {"reproduced": False, "errors": [(done.stdout + done.stderr).strip()[-800:]]}
-    receipt["reproduction"] = reproduced
-    if done.returncode != 0 or not reproduced.get("reproduced"):
-        receipt.update(status="failed")
-        print("     numbers did not reproduce: %s" % (reproduced.get("errors") or done.stderr.strip()))
-        return 1, receipt
+    # 2. optional cross-check that report.json describes the same corpus
+    if report.is_file():
+        try:
+            reported = json.loads(report.read_text(encoding="utf-8"))
+        except ValueError:
+            reported = {}
+        report_hash = (reported.get("corpus") or {}).get("hash")
+        if report_hash and report_hash != verdict.get("corpus_hash"):
+            receipt.update(status="failed",
+                           errors=["report.json corpus %s does not match proposal %s"
+                                   % (report_hash, verdict.get("corpus_hash"))])
+            print("     report.json corpus does not match the proposal")
+            return 1, receipt
+        receipt["report"] = _rel(report)
+        receipt["report_corpus"] = report_hash
 
     receipt["status"] = "reproduced"
     target = os.environ.get("THEORUMS_RECEIPT")
     if target:
         Path(target).parent.mkdir(parents=True, exist_ok=True)
         Path(target).write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-    print("     %s: validator %s, reproduced %s B / MSE %s"
-          % (verdict.get("lane_id"), verdict.get("status"),
-             reproduced["measured"]["bytes_per_code"], reproduced["measured"]["mse"]))
+    measured = (verdict.get("checks") or {}).get("measured_metrics") or {}
+    print("     %s: verified on %s, reproduced %s B / MSE %s"
+          % (verdict.get("lane_id"), verdict.get("corpus_profile"),
+             measured.get("bytes_per_code"), measured.get("mse")))
     return 0, receipt
 
 

@@ -1,0 +1,8 @@
+{
+  "recall_at_10": {
+    "digits_mean": 0.9961,
+    "repo_markdown": 0.9987,
+    "agnews": 0.9975,
+    "mean_3corpora": 0.9974
+  }
+}

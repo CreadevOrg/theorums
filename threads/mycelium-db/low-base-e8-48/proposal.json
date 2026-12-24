@@ -13,6 +13,7 @@
   },
   "spec_hash": "87baa00e1a34210e492922527b3ac758ea875ad7c32ff40f00b953ee5218257e",
   "corpus_hash": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+  "corpus_profile": "synthetic-64",
   "code_version": "0.4.0",
   "harness_version": "1",
   "metrics": {
@@ -21,14 +22,10 @@
     "mse": 2.177e-05,
     "self_hit": 1.0,
     "fit_ms": 0.07,
-    "encode_ms": 17.41,
-    "decode_ms": 3.98,
-    "search_ms": 0.37
+    "encode_ms": 15.82,
+    "decode_ms": 3.8,
+    "search_ms": 0.35
   },
-  "command": "python -m experiments.lane_sweep --force",
-  "notes": "Low-base recall candidate at 101 B.",
-  "evidence": {
-    "recall_at_10_digits_mean": 0.9973,
-    "recall_at_10_text_lsa": 0.9993
-  }
+  "command": "python -m experiments.lane_worker --lane e8.v1.d64.b8.q4.r8",
+  "notes": "Low-base recall candidate at 101 B."
 }

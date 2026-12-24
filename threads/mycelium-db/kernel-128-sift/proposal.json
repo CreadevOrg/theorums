@@ -12,25 +12,22 @@
     "packing": "little-endian-contiguous"
   },
   "spec_hash": "d47437bdb2555067c0e98a4c907219f215cb239eb9508ef597d2c4b1e460fa6b",
-  "corpus_hash": "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788",
+  "corpus_hash": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6",
+  "corpus_profile": "fixed-128",
   "code_version": "0.4.0",
   "harness_version": "1",
   "metrics": {
     "bytes_per_code": 128,
     "compression_ratio": 4.0,
-    "mse": 0.00631983,
+    "mse": 0.00138521,
     "self_hit": 1.0,
-    "fit_ms": 0.22,
-    "encode_ms": 6.13,
-    "decode_ms": 1.8,
-    "search_ms": 2.14
+    "recall_at_10": 0.9875,
+    "query_count": 24,
+    "fit_ms": 0.16,
+    "encode_ms": 4.45,
+    "decode_ms": 1.07,
+    "search_ms": 1.56
   },
-  "command": "python -m experiments.lane_sweep --force",
-  "notes": "Low-byte 128D kernel point; wins real SIFT recall at matched bytes.",
-  "evidence": {
-    "recall_at_10": {
-      "sift_128_train2000_q300": 0.9893
-    },
-    "e8_4plus4_sift": 0.984
-  }
+  "command": "mycelium lane bench d4.v1.d128.b4.q8 --profile fixed-128",
+  "notes": "Low-byte 128D kernel point; wins real SIFT recall at matched bytes."
 }

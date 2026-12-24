@@ -12,26 +12,22 @@
     "packing": "little-endian-contiguous"
   },
   "spec_hash": "ae67f960f947f5d737c4737ef70273df293fc3a9deb34605d1cf293829729964",
-  "corpus_hash": "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788",
+  "corpus_hash": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6",
+  "corpus_profile": "fixed-128",
   "code_version": "0.4.0",
   "harness_version": "1",
   "metrics": {
     "bytes_per_code": 198,
     "compression_ratio": 2.585858585858586,
-    "mse": 4.546e-05,
+    "mse": 1.106e-05,
     "self_hit": 1.0,
-    "fit_ms": 0.13,
-    "encode_ms": 17.08,
-    "decode_ms": 4.75,
-    "search_ms": 1.9
+    "recall_at_10": 1.0,
+    "query_count": 24,
+    "fit_ms": 0.1,
+    "encode_ms": 12.15,
+    "decode_ms": 4.04,
+    "search_ms": 1.73
   },
-  "command": "python -m experiments.lane_sweep --force --dim 128",
-  "notes": "High-byte 128D point; best 198 B lane on SIFT-large and MNIST-PCA128.",
-  "evidence": {
-    "recall_at_10": {
-      "sift_128_10k_1k": 0.9989,
-      "mnist_pca128_5k_500": 0.999,
-      "sift_128_2k_300": 0.9983
-    }
-  }
+  "command": "mycelium lane bench e8.v1.d128.b8.q6.r6 --profile fixed-128",
+  "notes": "High-byte 128D point; best 198 B lane on SIFT-large and MNIST-PCA128."
 }

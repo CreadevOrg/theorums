@@ -8,6 +8,7 @@ created = "2026-12-23"
 
 [claim]
 metric = "MSE and recall@10"
+corpus_profile = "synthetic-64"
 hypothesis = "at matched bytes per code, e8 beats d4 on MSE and recall@10 at 64D and 128D"
 refuted_by = "d4 q8 has lower MSE and higher recall than e8 4+4 at equal 8 bits/coordinate on both corpora"
 d4_lane = "d4.v1.d64.b4.q8"
@@ -22,7 +23,7 @@ value = "no universal kernel dominance; d4 wins at equal bits/coordinate, low-ba
 [verify]
 adapter = "arena"
 receipt = "receipts/check.json"
-pins = { repo = "dhaupin/mycelium", commit = "1d8b33ee4b2ec085490c57f6c36aef533277e276", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+pins = { repo = "dhaupin/mycelium", commit = "3ae1a21f09fdd1cd14d41d3986be2f3624631989", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
 
 [submit]
 adapter = "arena"
