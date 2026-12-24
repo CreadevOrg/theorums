@@ -1,0 +1,43 @@
+{
+  "schema": "mycelium-agent-path@1",
+  "date": "2026-12-24",
+  "pins": {"mycelium": "3ae1a21f09fdd1cd14d41d3986be2f3624631989", "code_version": "0.4.0", "harness_version": "1"},
+  "prs": [
+    {"number": 236, "issue": 3, "url": "https://github.com/dhaupin/mycelium/pull/236", "title": "property-test Python/Node conformance across the LaneSpec grid"},
+    {"number": 237, "issue": 2, "url": "https://github.com/dhaupin/mycelium/pull/237", "title": "crude rate floor for lane bytes-per-code"},
+    {"number": 238, "issue": 1, "url": "https://github.com/dhaupin/mycelium/pull/238", "title": "control+budget sweep so negative results are evidence"}
+  ],
+  "issues": [
+    {"number": 1, "url": "https://github.com/CreadevOrg/theorums/issues/1", "state": "closed"},
+    {"number": 2, "url": "https://github.com/CreadevOrg/theorums/issues/2", "state": "closed"},
+    {"number": 3, "url": "https://github.com/CreadevOrg/theorums/issues/3", "state": "closed"}
+  ],
+  "findings": [
+    {"id": "AP-1", "area": "harness", "severity": "high", "edge": "lane_sweep.py and lane_submit.py were replaced by lane_lab; a pinned thread's submission gained an 'evidence' field that the new strict allowlist rejects, so a previously valid thread stops verifying under a new pin.", "observed": "verify_submission error on the evidence field; all 8 threads needed migration from 1d8b33e to 3ae1a21.", "fix": "version the submission schema, have the allowlist error print the allowed keys, and keep an accept-with-warning path for a deprecation window."},
+    {"id": "AP-2", "area": "codec-api", "severity": "medium", "edge": "PackedResidualE8Codec.residual was removed; introspection that read it raises AttributeError, and the replacement names (residual_nbytes, residual_offset) are not documented together.", "observed": "AttributeError during the first migrate run.", "fix": "keep a read-only alias for one release, or document the codec attribute surface in labs/CODEC_SEARCH.md."},
+    {"id": "AP-3", "area": "environment", "severity": "high", "edge": "numpy and scikit-learn are not present in a fresh sandbox; lane_sweep and digits-64 fail with a bare ModuleNotFoundError and no hint which extra provides them.", "observed": "ModuleNotFoundError: numpy after an environment reset.", "fix": "add python -m experiments.doctor (or a preflight in lane_sweep) that names the extra and the install command."},
+    {"id": "AP-4", "area": "tooling", "severity": "medium", "edge": "The gh CLI is not authenticated in the sandbox, so an agent that follows a gh-based workflow stalls; the REST API with a token works but is not documented for contributors.", "observed": "gh auth failure; REST API used for issue close and PR creation.", "fix": "document the token/REST path for agent workflows, or give the sandbox a preconfigured token."},
+    {"id": "AP-5", "area": "lane-spec", "severity": "medium", "edge": "LaneSpec(kernel, dim, base, residual) requires residual=0 for d4; a natural ('d4', bits, residual) tuple raises 'packed-d4 does not support residual bits' with no hint about argument order.", "observed": "ValueError in the control-sweep test.", "fix": "add LaneSpec.d4(dim, bits) / LaneSpec.e8(dim, base, residual) constructors and name the arguments in the error."},
+    {"id": "AP-6", "area": "reproducibility", "severity": "high", "edge": "Sweep reports embed fit/encode/decode/search milliseconds, so 'same corpus, same version, same report' cannot be byte-identical across machines; an agent cannot prove reproduction by comparing files.", "observed": "lane_sweep_report.json timing fields vary per run.", "fix": "split deterministic metrics from advisory timing, or make a --timing-free report the reproduction artifact."},
+    {"id": "AP-7", "area": "method", "severity": "medium", "edge": "The brief asks for three seeds, but fixed-* profiles are deterministic (one seed) and synthetic-64 uses self-queries; an agent cannot tell which profiles are stochastic from the CLI.", "observed": "fixed profiles report a single seed.", "fix": "document per-profile seed and query behavior, and expose it in the profile header."},
+    {"id": "AP-8", "area": "fixtures", "severity": "high", "edge": "Regenerating labs/data/codec_golden with a different numpy changed every committed fixture; an agent that runs the generator rewrites snapshot bytes and would fail the 'do not rewrite existing bytes' rule.", "observed": "python -m experiments.codec_golden rewrote packed_e8/base/scalar with numpy 2.5.5.", "fix": "pin the generator environment, make the generator refuse to overwrite committed files without --force, and add a CI check that fixtures are unchanged."},
+    {"id": "AP-9", "area": "git", "severity": "medium", "edge": "External PRs must target staging; main is a release mirror. Agents default to main, and the branch list does not say which is the integration branch.", "observed": "CONTRIBUTING states it in prose only.", "fix": "add a PR template and a status check that rejects PRs targeting main from non-mirror branches."},
+    {"id": "AP-10", "area": "release", "severity": "low", "edge": "changelog.d/ is empty, though the issue about parallel PRs suggests fragments; several open PRs can still collide on release notes.", "observed": "ls changelog.d is empty.", "fix": "adopt the fragment convention mycelium#175 describes and document the filename."},
+    {"id": "AP-11", "area": "ci", "severity": "medium", "edge": "The Python CI job runs pytest but does not set up Node explicitly; the conformance test skips when node is absent, so a green run on a node-less runner is not a gate.", "observed": "test.yml python job has setup-python only.", "fix": "add actions/setup-node to the python job (or a dedicated conformance job) and make the test hard-fail there."},
+    {"id": "AP-12", "area": "submission", "severity": "medium", "edge": "verify_submission is strict but its errors name the offending key without listing allowed keys; an agent learns the schema by trial.", "observed": "first submission attempt rejected on evidence.", "fix": "include the allowed-key set and the schema version in the error, and add a --print-schema flag."}
+  ],
+  "worked": [
+    "data-only LaneSpec: no submitted command was ever executed",
+    "lane_submission builds a proposal that verify_submission accepts",
+    "fixed-* profiles reproduce exactly on a second machine",
+    "lane_lab makes the harness package-native and unit-testable",
+    "the parity gate already existed; the gap was grid coverage, now closed by the property test"
+  ],
+  "recommendations": [
+    {"rank": 1, "action": "Add experiments.doctor and a schema-error that lists allowed keys (AP-1, AP-3, AP-12).", "effort": "small"},
+    {"rank": 2, "action": "Split deterministic metrics from timing in sweep reports (AP-6).", "effort": "small"},
+    {"rank": 3, "action": "Make the golden generator refuse to overwrite and add a fixture-diff CI check (AP-8).", "effort": "small"},
+    {"rank": 4, "action": "Add LaneSpec.d4/.e8 constructors and named errors (AP-5).", "effort": "small"},
+    {"rank": 5, "action": "Explicit Node setup for the conformance job (AP-11) and a PR template targeting staging (AP-9).", "effort": "small"}
+  ]
+}

@@ -1,0 +1,63 @@
+# What an agent hits on the way to a lane proposal
+
+## Purpose
+
+We are the first third-party agent to mine and propose lanes against mycelium. This thread records
+the edges we hit, so the next agent does not have to rediscover them. It is a findings receipt,
+not a codec claim.
+
+## What we did
+
+Three codec threads became three PRs, and the three theorums issues are closed:
+
+| issue | thread | PR |
+| --- | --- | --- |
+| #3 conformance | `conformance-property` | mycelium#236 |
+| #2 rate floor | `rate-floor` | mycelium#237 |
+| #1 control + budget | `control-throughput` | mycelium#238 |
+
+All work is data-only; no submitted command was ever executed.
+
+## The edges
+
+Severity is for an agent trying to land a measured proposal, not for a human maintainer.
+
+| id | area | sev | edge | fix |
+| --- | --- | --- | --- | --- |
+| AP-1 | harness | high | `lane_sweep`/`lane_submit` became `lane_lab`; a pinned thread's `evidence` field is now rejected, so a valid thread stops verifying under a new pin | version the schema; the allowlist error should list allowed keys; a deprecation window |
+| AP-2 | codec API | med | `PackedResidualE8Codec.residual` was removed; replacements are `residual_nbytes`/`residual_offset` and are not documented together | keep an alias for a release, or document the attribute surface |
+| AP-3 | environment | high | numpy and scikit-learn are absent in a fresh sandbox; failures are a bare `ModuleNotFoundError` | `python -m experiments.doctor` that names the extra and the install line |
+| AP-4 | tooling | med | `gh` is not authenticated; the REST path works but is undocumented for contributors | document the token/REST path, or preconfigure the sandbox |
+| AP-5 | lane spec | med | `LaneSpec(kernel, dim, base, residual)` needs `residual=0` for d4; `("d4", bits, residual)` raises "does not support residual bits" | `LaneSpec.d4(dim, bits)` / `LaneSpec.e8(dim, base, residual)` and named args in the error |
+| AP-6 | reproducibility | high | sweep reports embed milliseconds, so "same report" cannot be byte-identical across machines | split deterministic metrics from advisory timing, or a timing-free report |
+| AP-7 | method | med | the brief asks for three seeds, but `fixed-*` is deterministic and `synthetic-64` self-queries; the CLI does not say which is stochastic | document and expose per-profile seed/query behavior |
+| AP-8 | fixtures | high | regenerating `labs/data/codec_golden` with a different numpy rewrote every committed fixture | pin the generator env; refuse overwrite without `--force`; CI check that fixtures are unchanged |
+| AP-9 | git | med | external PRs target `staging`, but agents default to `main` | PR template and a status check that rejects `main` from non-mirror branches |
+| AP-10 | release | low | `changelog.d/` is empty though parallel PRs want fragments | adopt the fragment convention |
+| AP-11 | CI | med | the Python job runs pytest but does not set up Node; the conformance test skips without it, so a green run is not a gate | explicit `setup-node` for that job |
+| AP-12 | submission | med | `verify_submission` errors name the bad key but not the allowed set | include allowed keys and the schema version; add `--print-schema` |
+
+## What worked
+
+- Data-only `LaneSpec`: nothing submitted was executed.
+- `lane_submission` builds a proposal that `verify_submission` accepts.
+- `fixed-*` profiles reproduce exactly on a second machine.
+- `lane_lab` is package-native and unit-testable.
+- The parity gate already existed; the gap was grid coverage, now a property test.
+
+## Recommendations, ranked
+
+1. `experiments.doctor` plus a schema error that lists allowed keys (AP-1, AP-3, AP-12).
+2. Deterministic metrics separate from timing (AP-6).
+3. Golden generator refuses overwrite; CI checks fixtures unchanged (AP-8).
+4. `LaneSpec.d4`/`.e8` constructors and named errors (AP-5).
+5. Explicit Node setup for conformance CI and a PR template targeting `staging` (AP-11, AP-9).
+
+## Reproduction
+
+```sh
+MYCELIUM_REPO=<checkout at 3ae1a21> THEORUMS_RECEIPT=threads/mycelium-db/agent-path-edges/receipts/check.json \
+  python3 -m tools.theorums check agent-path-edges
+```
+
+The adapter is offline: it checks that each finding names an id, the edge, and a fix.

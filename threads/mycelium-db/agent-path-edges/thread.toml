@@ -1,0 +1,24 @@
+id = "agent-path-edges"
+project = "mycelium-db"
+kind = "theorem"
+title = "What a third-party agent hits on the way to a lane proposal"
+owner = "openhands"
+status = "verified"
+created = "2026-12-24"
+
+[claim]
+metric = "contributor-path friction"
+findings = 12
+prs = [236, 237, 238]
+issues_closed = [1, 2, 3]
+severity = { high = 4, medium = 7, low = 1 }
+value = "the data-only lane path works end to end, but a third-party agent hits 12 edges, four of them high severity: schema drift under a pin, missing deps, timing in reports, and numpy-sensitive fixtures"
+
+[verify]
+adapter = "agents"
+receipt = "receipts/check.json"
+data = "receipts/agent_path.json"
+pins = { repo = "dhaupin/mycelium", commit = "3ae1a21f09fdd1cd14d41d3986be2f3624631989", code_version = "0.4.0", harness_version = "1" }
+
+[submit]
+status = "none"
