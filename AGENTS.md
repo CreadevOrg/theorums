@@ -13,6 +13,11 @@ Each discovery is a thread under `threads/<project>/<id>/`. Everything a machine
 
 ## Rules
 
+Before proving anything about a case, read its record and check `trivial`, `fills`, `found` and
+`proved`. A case with `fills: true` needs no proof and earns nothing, and a case with a name in
+`proved` is already taken. The interesting cases are the ones where `proved` is absent.
+
+
 * Keep claims where they can be read: `claim` in the manifest, the argument in `notes.md`.
 * A thread with no receipt is `draft` or `running`. A thread with `status = "verified"` has a
   receipt named in `verify.receipt`.

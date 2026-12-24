@@ -82,6 +82,40 @@ nothing new. It is worth doing because:
 * Cost: days, not weeks. Risk: low.
 * Payoff: `lower_bound` credit at best; the measure lemma is the durable asset.
 
+## Findings (2026-12-24)
+
+**The record packing is rotation-free.** Every record in the family carries coordinates, and the
+`turn` field says how far a square is turned. `squintri/7` is one of the few records with no turn
+at all: its placements are centres `(1/2 + √3/3, 1/2)`, `(3/2 + √3/3, 1/2)`, ... `(2 + √3/3, 5/2)`,
+the 4-2-1 rows, axis-parallel. At height 1 the triangle is exactly 4 wide, so the bottom row
+touches both slanted sides, which is where `4 + 2/√3` comes from.
+
+**Rotations do help in this family, just not at n = 7.** `squintri/3` needs 15° turns
+(`turn: 2-√3`) and its record `3/2 + √3 = 3.232` is below the best stacked-row value `2 + 4/√3 =
+3.309`. So no general "rotations never help" lemma is available, and the proof at n = 7 has to
+rule rotations out by an argument specific to seven squares.
+
+**The stacked-row value equals the record exactly at n = 7.** Minimising `max_j (k_j + 2(j+1)/√3)`
+over compositions of 7 gives `4 + 2/√3`, uniquely at `4+2+1`. The same computation matches the
+record at n = 1, 2, 4, 5, 7, 11, 16, 22, 29 and falls short of it elsewhere, which is the same
+statement as the previous paragraph: the cases where the record needs rotations are exactly the
+cases where the rows are not enough.
+
+So route A splits cleanly:
+
+* **A1, the row bound.** For axis-parallel packings, seven squares force `s ≥ 4 + 2/√3`.
+  **Proved**, see `docs/proof-row-bound.md`: no compaction is needed, only that at any height the
+  squares meeting the line have disjoint unit horizontal intervals, and that the counts in
+  successive unit windows, `3, 2, 1, 0, ...`, sum to 6. Not submittable on its own, because the
+  statement allows rotations; the Lean formalisation is the next piece of work.
+* **A2, rotations at n = 7.** Show that turning a square cannot beat `4 + 2/√3`. This is the crux
+  and the part Hosono's method presumably settled by search.
+
+**Counting at each height is not enough.** The necessary condition "at height `Y` at most
+`s - 2Y/√3` squares" allows about 8.6 squares-worth of capacity at `s = 4 + 2/√3`, far more than
+7, so no argument that only counts intersections with horizontal lines can reach the record. A1
+has to use that the squares in a row are side by side and reach the same top height.
+
 ## Decision
 
 Do **C** now, in the open, and keep A as research. The measure of the triangle is the shared

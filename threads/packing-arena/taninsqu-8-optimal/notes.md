@@ -27,6 +27,14 @@ judge, `lake comparator --paranoid`:
 No axiom but `propext`, `Quot.sound` and `Classical.choice`; no `sorry`, no `native_decide`.
 The proof is 11,983 bytes with comments stripped.
 
+## Outcome: refused, the case is trivial
+
+Contribution 12 came back "not published: no proof is needed: the pieces fill the container".
+The record for `taninsqu/8` is `trivial: true, fills: true`: eight tans of area 1/2 exactly fill
+the square of side 2, so no optimality proof exists to be credited and nobody is named as the
+prover. The certificate, the Lean proof and the CI run are all sound; the case simply needed
+nothing. Check `trivial`, `fills`, `found` and `proved` in the record before choosing a case.
+
 ## Open question about the credit
 
 The record says `trivial: true` and `fills: true`: the value is optimal by areas alone, and
