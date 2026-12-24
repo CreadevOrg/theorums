@@ -1,0 +1,32 @@
+id = "conformance-property"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "Byte-identical Python/Node conformance holds as a property over the whole LaneSpec grid"
+owner = "openhands"
+status = "verified"
+created = "2026-12-24"
+
+[claim]
+metric = "encode/decode byte identity and totality"
+corpus_profile = "fixed-384"
+anchor_lane = "e8.v1.d384.b8.q5.r6"
+anchor_bytes = 538
+anchor_recall_at_10 = 0.99375
+specs_tested = 224
+dims = [64, 128, 384, 768]
+golden_lanes = 7
+value = "all 224 lanes across dims 64/128/384/768 encode to identical bytes and decode to identical float64 in Python and Node, and 7 golden lanes match committed bytes, so conformance can be a precondition of measuring, not a post-hoc check"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+property_test = "receipts/property_conformance.py"
+property_report = "receipts/property_report.json"
+golden = "receipts/golden.json"
+pins = { repo = "dhaupin/mycelium", commit = "3ae1a21f09fdd1cd14d41d3986be2f3624631989", corpus = "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4", code_version = "0.4.0", harness_version = "1", node = "22.x" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

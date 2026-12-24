@@ -1,0 +1,441 @@
+{
+  "schema": "mycelium-lane-sweep@1",
+  "harness_version": "1",
+  "code_version": "0.4.0",
+  "corpus": {
+    "hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+    "dim": 384,
+    "profile": "fixed-384",
+    "train": 64,
+    "queries": 16,
+    "clusters": 8,
+    "seed": 3303,
+    "source": "synthetic-fixed-splitmix32-seed-3303"
+  },
+  "candidates": 56,
+  "passed": 56,
+  "failed": 0,
+  "pareto_count": 15,
+  "pareto": [
+    {
+      "lane_id": "d4.v1.d384.b4.q2",
+      "spec": {
+        "spec": 1,
+        "kernel": "d4",
+        "dim": 384,
+        "block": 4,
+        "base_bits": 2,
+        "residual_bits": 0,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "e22aa3478477650ec749178bace78c7954e81942e39bd9434de133043333f2b8",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 96,
+        "compression_ratio": 16.0,
+        "mse": 59.36369328,
+        "self_hit": 1.0,
+        "recall_at_10": 0.69375,
+        "query_count": 16,
+        "fit_ms": 0.28,
+        "encode_ms": 3.39,
+        "decode_ms": 0.88,
+        "search_ms": 1.43
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "d4.v1.d384.b4.q3",
+      "spec": {
+        "spec": 1,
+        "kernel": "d4",
+        "dim": 384,
+        "block": 4,
+        "base_bits": 3,
+        "residual_bits": 0,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "9d33fa6dfe8b18cdea8a166285c9c09eab978a5243acb53a3c8e14fca319b5dc",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 144,
+        "compression_ratio": 10.666666666666666,
+        "mse": 7.2756256,
+        "self_hit": 1.0,
+        "recall_at_10": 0.88125,
+        "query_count": 16,
+        "fit_ms": 0.29,
+        "encode_ms": 3.33,
+        "decode_ms": 1.0,
+        "search_ms": 1.46
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "d4.v1.d384.b4.q4",
+      "spec": {
+        "spec": 1,
+        "kernel": "d4",
+        "dim": 384,
+        "block": 4,
+        "base_bits": 4,
+        "residual_bits": 0,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "54d54c9a63f03a61ec3960cca4d48b28d7d29b5b90abe00962a76050e83a8ae0",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 192,
+        "compression_ratio": 8.0,
+        "mse": 1.34235728,
+        "self_hit": 1.0,
+        "recall_at_10": 0.94375,
+        "query_count": 16,
+        "fit_ms": 0.3,
+        "encode_ms": 5.28,
+        "decode_ms": 0.98,
+        "search_ms": 1.52
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "d4.v1.d384.b4.q5",
+      "spec": {
+        "spec": 1,
+        "kernel": "d4",
+        "dim": 384,
+        "block": 4,
+        "base_bits": 5,
+        "residual_bits": 0,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "14a1c421502ef0e42ef9342ec98eeb3f6c12116920065d13b4c428807799e661",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 240,
+        "compression_ratio": 6.4,
+        "mse": 0.2899813,
+        "self_hit": 1.0,
+        "recall_at_10": 0.9375,
+        "query_count": 16,
+        "fit_ms": 0.28,
+        "encode_ms": 3.81,
+        "decode_ms": 1.3,
+        "search_ms": 1.46
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "d4.v1.d384.b4.q6",
+      "spec": {
+        "spec": 1,
+        "kernel": "d4",
+        "dim": 384,
+        "block": 4,
+        "base_bits": 6,
+        "residual_bits": 0,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "b2c680c0238877b94c5ea3a600985d857270101774f094ee82c0b7b640720008",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 288,
+        "compression_ratio": 5.333333333333333,
+        "mse": 0.06832278,
+        "self_hit": 1.0,
+        "recall_at_10": 0.98125,
+        "query_count": 16,
+        "fit_ms": 0.3,
+        "encode_ms": 3.48,
+        "decode_ms": 0.93,
+        "search_ms": 1.55
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "d4.v1.d384.b4.q7",
+      "spec": {
+        "spec": 1,
+        "kernel": "d4",
+        "dim": 384,
+        "block": 4,
+        "base_bits": 7,
+        "residual_bits": 0,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "cde66d258bdcd15c5c9b51e0aa06e7fe9338c59dc701b2ddf1c5fe6e72d6b30c",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 336,
+        "compression_ratio": 4.571428571428571,
+        "mse": 0.01643515,
+        "self_hit": 1.0,
+        "recall_at_10": 0.975,
+        "query_count": 16,
+        "fit_ms": 0.28,
+        "encode_ms": 3.97,
+        "decode_ms": 1.63,
+        "search_ms": 1.43
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "d4.v1.d384.b4.q8",
+      "spec": {
+        "spec": 1,
+        "kernel": "d4",
+        "dim": 384,
+        "block": 4,
+        "base_bits": 8,
+        "residual_bits": 0,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "6c40ef81e152d9e1cc48a63d2896a32f8061ac7732085be4c10239bbab61aae1",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 384,
+        "compression_ratio": 4.0,
+        "mse": 0.0040331,
+        "self_hit": 1.0,
+        "recall_at_10": 0.99375,
+        "query_count": 16,
+        "fit_ms": 0.29,
+        "encode_ms": 3.32,
+        "decode_ms": 0.82,
+        "search_ms": 1.44
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "e8.v1.d384.b8.q5.r4",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 384,
+        "block": 8,
+        "base_bits": 5,
+        "residual_bits": 4,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "aa6a5e3822ff9dbbfdc562753d0212f38a40c6e3e7920d3bce2d1d047210afa0",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 442,
+        "compression_ratio": 3.475113122171946,
+        "mse": 0.00392822,
+        "self_hit": 1.0,
+        "recall_at_10": 0.9875,
+        "query_count": 16,
+        "fit_ms": 0.15,
+        "encode_ms": 9.0,
+        "decode_ms": 2.57,
+        "search_ms": 1.49
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "e8.v1.d384.b8.q5.r5",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 384,
+        "block": 8,
+        "base_bits": 5,
+        "residual_bits": 5,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "b93b5dd28bd18592b3ca1c5deabecf294c6feec1ba2f59e02ad8bfb043429e40",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 490,
+        "compression_ratio": 3.1346938775510202,
+        "mse": 0.00085266,
+        "self_hit": 1.0,
+        "recall_at_10": 0.9875,
+        "query_count": 16,
+        "fit_ms": 0.16,
+        "encode_ms": 10.21,
+        "decode_ms": 2.56,
+        "search_ms": 1.64
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "e8.v1.d384.b8.q6.r5",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 384,
+        "block": 8,
+        "base_bits": 6,
+        "residual_bits": 5,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "95648c5fb925e9ee37318a1c9b12edcf7ab0562c99e5f832c8478fcd9d81b7a1",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 538,
+        "compression_ratio": 2.8550185873605947,
+        "mse": 0.00018681,
+        "self_hit": 1.0,
+        "recall_at_10": 0.99375,
+        "query_count": 16,
+        "fit_ms": 0.17,
+        "encode_ms": 9.12,
+        "decode_ms": 2.61,
+        "search_ms": 1.5
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "e8.v1.d384.b8.q6.r6",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 384,
+        "block": 8,
+        "base_bits": 6,
+        "residual_bits": 6,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "2e6de0174c65bb314f967b031a9e7aec196bd8fe31c1a1eb21e40dfe312ef6e6",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 586,
+        "compression_ratio": 2.621160409556314,
+        "mse": 4.324e-05,
+        "self_hit": 1.0,
+        "recall_at_10": 1.0,
+        "query_count": 16,
+        "fit_ms": 0.15,
+        "encode_ms": 9.52,
+        "decode_ms": 2.71,
+        "search_ms": 1.67
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "e8.v1.d384.b8.q6.r7",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 384,
+        "block": 8,
+        "base_bits": 6,
+        "residual_bits": 7,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "d74444b34e58251549b28a68eddc448837e0f5b640ae19396f45246ff336b8a6",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 634,
+        "compression_ratio": 2.4227129337539433,
+        "mse": 1.06e-05,
+        "self_hit": 1.0,
+        "recall_at_10": 1.0,
+        "query_count": 16,
+        "fit_ms": 0.16,
+        "encode_ms": 9.14,
+        "decode_ms": 2.73,
+        "search_ms": 1.48
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "e8.v1.d384.b8.q6.r8",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 384,
+        "block": 8,
+        "base_bits": 6,
+        "residual_bits": 8,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "03fd35b18a2e8808fdd51dc887700432045cf18cc21d588ae7f676f161d7834f",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 682,
+        "compression_ratio": 2.2521994134897363,
+        "mse": 2.56e-06,
+        "self_hit": 1.0,
+        "recall_at_10": 1.0,
+        "query_count": 16,
+        "fit_ms": 0.16,
+        "encode_ms": 9.16,
+        "decode_ms": 2.66,
+        "search_ms": 3.04
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "e8.v1.d384.b8.q7.r8",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 384,
+        "block": 8,
+        "base_bits": 7,
+        "residual_bits": 8,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "0882c0274af9c799feb4f1d4bd3964cfc3522d16a71ba47f7a8c4eb3a130e438",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 730,
+        "compression_ratio": 2.1041095890410957,
+        "mse": 6.4e-07,
+        "self_hit": 1.0,
+        "recall_at_10": 1.0,
+        "query_count": 16,
+        "fit_ms": 0.16,
+        "encode_ms": 9.36,
+        "decode_ms": 2.87,
+        "search_ms": 1.47
+      },
+      "status": "ok"
+    },
+    {
+      "lane_id": "e8.v1.d384.b8.q8.r8",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 384,
+        "block": 8,
+        "base_bits": 8,
+        "residual_bits": 8,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "spec_hash": "2103121006c57bb955ea45d951bc6ae8daa17e9167ed2c0fd69b7f00b3c3bb48",
+      "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+      "metrics": {
+        "bytes_per_code": 778,
+        "compression_ratio": 1.974293059125964,
+        "mse": 1.6e-07,
+        "self_hit": 1.0,
+        "recall_at_10": 1.0,
+        "query_count": 16,
+        "fit_ms": 0.16,
+        "encode_ms": 9.28,
+        "decode_ms": 2.88,
+        "search_ms": 1.58
+      },
+      "status": "ok"
+    }
+  ]
+}

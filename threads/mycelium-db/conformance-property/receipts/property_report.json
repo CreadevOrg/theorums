@@ -1,0 +1,15 @@
+{
+  "schema": "mycelium-lane-property-conformance@1",
+  "dims": [
+    64,
+    128,
+    384,
+    768
+  ],
+  "specs_tested": 224,
+  "vectors_per_spec": 8,
+  "failures": [],
+  "pass": true,
+  "golden_present": true,
+  "golden_pass": true
+}
