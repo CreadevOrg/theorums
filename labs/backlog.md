@@ -7,7 +7,7 @@ everything.
 ## In progress
 
 **`cirintan/2`** — two unit circles in a tan, least leg `2 + 2√2`. Mathematics in
-`docs/proof-cirintan-2.md`, statement and work list in `labs/wip-cirintan-2/`.
+`docs/proof-cirintan-2.md`, statement and work list in `threads/packing-arena/cirintan-2-optimal/`.
 Next: write `Proof.lean`, compile, promote the folder to a thread, certify, deposit.
 Unblocks: the disk-in-polygon lemmas, which most of the list below needs.
 
