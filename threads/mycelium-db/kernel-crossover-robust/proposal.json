@@ -1,0 +1,37 @@
+{
+  "schema": "mycelium-lane-submission@1",
+  "submitter": "theorums-mycelium-db-agent",
+  "spec": {
+    "spec": 1,
+    "kernel": "e8",
+    "dim": 128,
+    "block": 8,
+    "base_bits": 6,
+    "residual_bits": 6,
+    "fit": "per-block-center-scale",
+    "packing": "little-endian-contiguous"
+  },
+  "spec_hash": "ae67f960f947f5d737c4737ef70273df293fc3a9deb34605d1cf293829729964",
+  "corpus_hash": "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788",
+  "code_version": "0.4.0",
+  "harness_version": "1",
+  "metrics": {
+    "bytes_per_code": 198,
+    "compression_ratio": 2.585858585858586,
+    "mse": 4.546e-05,
+    "self_hit": 1.0,
+    "fit_ms": 0.13,
+    "encode_ms": 17.08,
+    "decode_ms": 4.75,
+    "search_ms": 1.9
+  },
+  "command": "python -m experiments.lane_sweep --force --dim 128",
+  "notes": "High-byte 128D point; best 198 B lane on SIFT-large and MNIST-PCA128.",
+  "evidence": {
+    "recall_at_10": {
+      "sift_128_10k_1k": 0.9989,
+      "mnist_pca128_5k_500": 0.999,
+      "sift_128_2k_300": 0.9983
+    }
+  }
+}

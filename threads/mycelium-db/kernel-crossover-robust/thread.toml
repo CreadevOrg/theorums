@@ -1,0 +1,26 @@
+id = "kernel-crossover-robust"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "The d4-low / e8-high 128D crossover is stable at 5x SIFT sample and on a second real 128D corpus (MNIST PCA-128)"
+owner = "openhands"
+status = "verified"
+created = "2026-12-24"
+
+[claim]
+metric = "recall@10 and MSE"
+candidate_lane = "e8.v1.d128.b8.q6.r6"
+low_byte_lane = "d4.v1.d128.b4.q8"
+bytes_per_code = { candidate = 198, low_byte = 128, e8_4plus4 = 134 }
+recall_at_10 = { sift_large_d4q8 = 0.9864, sift_large_e8_4plus4 = 0.9791, sift_large_e8_6plus6_198b = 0.9989, mnist_d4q8 = 0.9894, mnist_e8_4plus4 = 0.9708, mnist_e8_6plus6_198b = 0.9990 }
+value = "at 5x SIFT sample and on MNIST-PCA128, d4 q8 beats e8 4+4 at matched low bytes and the crossover sits near 150 B; at 198 B e8 6+6 is the best lane on both larger corpora, though the 2k/300 SIFT high-byte winner was noise"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "1d8b33ee4b2ec085490c57f6c36aef533277e276", corpus = "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788", sift_large_corpus = "856898383f36ee39ccb6052d8f160e12dbfbe50b5ed558b9785faf9982378cbe", mnist_pca128_corpus = "e040d3bc3b7cb7964e660ed3e9ca9e82025902406d827d1c7852f8e7bd51735f", sift_2k_corpus = "bc3afdc8d2ec860de5a04040cebe9ca77fbd94225d132eace8b8f13a315fa767", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", h5py = "3.16.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

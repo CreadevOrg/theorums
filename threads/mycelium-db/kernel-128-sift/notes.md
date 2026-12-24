@@ -66,3 +66,10 @@ one modality; the crossover byte (~150 B) is specific to this data and 128D. A l
 Fetch a second real 128D corpus (e.g. GIST or a different ann-benchmarks set) and locate the
 crossover byte per corpus. If the crossover is stable, a lane chooser could switch kernel by
 byte budget; that is a policy change, and the maintainer's call.
+
+## Update (5x SIFT and MNIST-PCA128)
+
+`kernel-crossover-robust` repeats this at 5× the SIFT sample and on MNIST-784 → PCA-128. The
+crossover holds (d4 q8 0.9864 vs e8 4+4 0.9791 on SIFT 10k/1k; 0.9894 vs 0.9708 on MNIST), and
+d4 still owns ≤128 B. One result here was noise: `5+6` led 182 B on the 2k/300 subset, but `6+5`
+leads at 10k/1k, so the high-byte split ordering is not robust — only the crossover is.

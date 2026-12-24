@@ -1,0 +1,553 @@
+{
+  "schema": "mycelium-lane-real-recall@1",
+  "generated_at": "2026-12-24T00:47:25.807096+00:00",
+  "code_version": "0.4.0",
+  "harness_version": "1",
+  "corpus": {
+    "source": "mnist-784.hdf5",
+    "train": 5000,
+    "queries": 500,
+    "dim": 128,
+    "seed": 7,
+    "hash": "e040d3bc3b7cb7964e660ed3e9ca9e82025902406d827d1c7852f8e7bd51735f",
+    "pca": 128,
+    "pca_explained_variance": 0.9381188934282703,
+    "normalized": false
+  },
+  "lanes": [
+    {
+      "lane_id": "e8.v1.d128.b8.q2.r4",
+      "bytes_per_code": 102,
+      "mse": 142352.07629452,
+      "recall_at_10": 0.878,
+      "fit_ms": 4.58,
+      "encode_ms": 689.37,
+      "decode_ms": 138.83
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r6",
+      "bytes_per_code": 230,
+      "mse": 0.9237455,
+      "recall_at_10": 1.0,
+      "fit_ms": 3.92,
+      "encode_ms": 913.77,
+      "decode_ms": 204.99
+    },
+    {
+      "lane_id": "d4.v1.d128.b4.q6",
+      "bytes_per_code": 96,
+      "mse": 7266.44649296,
+      "recall_at_10": 0.9546,
+      "fit_ms": 6.98,
+      "encode_ms": 273.58,
+      "decode_ms": 59.69
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r3",
+      "bytes_per_code": 150,
+      "mse": 1259.79650502,
+      "recall_at_10": 0.9858,
+      "fit_ms": 3.92,
+      "encode_ms": 777.39,
+      "decode_ms": 378.88
+    },
+    {
+      "lane_id": "d4.v1.d128.b4.q3",
+      "bytes_per_code": 48,
+      "mse": 771766.07972193,
+      "recall_at_10": 0.6168,
+      "fit_ms": 7.03,
+      "encode_ms": 278.34,
+      "decode_ms": 74.94
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r4",
+      "bytes_per_code": 166,
+      "mse": 301.30997528,
+      "recall_at_10": 0.9914,
+      "fit_ms": 4.59,
+      "encode_ms": 843.57,
+      "decode_ms": 185.14
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q2.r6",
+      "bytes_per_code": 134,
+      "mse": 7601.36622607,
+      "recall_at_10": 0.9726,
+      "fit_ms": 6.95,
+      "encode_ms": 710.54,
+      "decode_ms": 141.09
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r4",
+      "bytes_per_code": 198,
+      "mse": 18.05310819,
+      "recall_at_10": 0.9984,
+      "fit_ms": 3.92,
+      "encode_ms": 924.89,
+      "decode_ms": 208.89
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r7",
+      "bytes_per_code": 230,
+      "mse": 0.90299966,
+      "recall_at_10": 0.9996,
+      "fit_ms": 3.91,
+      "encode_ms": 851.76,
+      "decode_ms": 190.76
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q3.r7",
+      "bytes_per_code": 166,
+      "mse": 399.338632,
+      "recall_at_10": 0.9926,
+      "fit_ms": 3.98,
+      "encode_ms": 858.03,
+      "decode_ms": 156.68
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r4",
+      "bytes_per_code": 182,
+      "mse": 72.86818657,
+      "recall_at_10": 0.998,
+      "fit_ms": 3.94,
+      "encode_ms": 839.46,
+      "decode_ms": 194.96
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q3.r8",
+      "bytes_per_code": 182,
+      "mse": 98.12948163,
+      "recall_at_10": 0.9972,
+      "fit_ms": 3.89,
+      "encode_ms": 664.74,
+      "decode_ms": 144.24
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q3.r5",
+      "bytes_per_code": 134,
+      "mse": 7045.20570948,
+      "recall_at_10": 0.9704,
+      "fit_ms": 3.93,
+      "encode_ms": 829.38,
+      "decode_ms": 149.96
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r7",
+      "bytes_per_code": 246,
+      "mse": 0.22345466,
+      "recall_at_10": 1.0,
+      "fit_ms": 4.01,
+      "encode_ms": 685.66,
+      "decode_ms": 201.83
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q4.r8",
+      "bytes_per_code": 198,
+      "mse": 18.05590375,
+      "recall_at_10": 0.9986,
+      "fit_ms": 3.94,
+      "encode_ms": 990.18,
+      "decode_ms": 164.49
+    },
+    {
+      "lane_id": "d4.v1.d128.b4.q4",
+      "bytes_per_code": 64,
+      "mse": 142881.76689616,
+      "recall_at_10": 0.8282,
+      "fit_ms": 7.06,
+      "encode_ms": 247.82,
+      "decode_ms": 59.22
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q4.r2",
+      "bytes_per_code": 102,
+      "mse": 70653.35523428,
+      "recall_at_10": 0.8816,
+      "fit_ms": 3.89,
+      "encode_ms": 689.77,
+      "decode_ms": 158.18
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r7",
+      "bytes_per_code": 214,
+      "mse": 3.7236498,
+      "recall_at_10": 0.9994,
+      "fit_ms": 3.93,
+      "encode_ms": 815.88,
+      "decode_ms": 180.44
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q2.r8",
+      "bytes_per_code": 166,
+      "mse": 452.96275426,
+      "recall_at_10": 0.9928,
+      "fit_ms": 3.85,
+      "encode_ms": 697.99,
+      "decode_ms": 133.26
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r4",
+      "bytes_per_code": 150,
+      "mse": 1274.90337498,
+      "recall_at_10": 0.9878,
+      "fit_ms": 3.86,
+      "encode_ms": 980.38,
+      "decode_ms": 169.58
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r6",
+      "bytes_per_code": 214,
+      "mse": 3.72649422,
+      "recall_at_10": 0.9994,
+      "fit_ms": 3.89,
+      "encode_ms": 672.18,
+      "decode_ms": 189.79
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r6",
+      "bytes_per_code": 182,
+      "mse": 65.12860606,
+      "recall_at_10": 0.9984,
+      "fit_ms": 3.87,
+      "encode_ms": 835.36,
+      "decode_ms": 173.11
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r8",
+      "bytes_per_code": 246,
+      "mse": 0.22209595,
+      "recall_at_10": 0.9996,
+      "fit_ms": 3.95,
+      "encode_ms": 677.44,
+      "decode_ms": 184.44
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r7",
+      "bytes_per_code": 198,
+      "mse": 15.77420544,
+      "recall_at_10": 0.9988,
+      "fit_ms": 3.93,
+      "encode_ms": 855.58,
+      "decode_ms": 176.2
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r2",
+      "bytes_per_code": 134,
+      "mse": 3614.09921371,
+      "recall_at_10": 0.9704,
+      "fit_ms": 3.89,
+      "encode_ms": 915.76,
+      "decode_ms": 187.91
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q4.r6",
+      "bytes_per_code": 166,
+      "mse": 302.78251343,
+      "recall_at_10": 0.9938,
+      "fit_ms": 3.87,
+      "encode_ms": 883.4,
+      "decode_ms": 165.75
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r5",
+      "bytes_per_code": 182,
+      "mse": 65.77753895,
+      "recall_at_10": 0.9958,
+      "fit_ms": 3.91,
+      "encode_ms": 673.06,
+      "decode_ms": 186.52
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r3",
+      "bytes_per_code": 134,
+      "mse": 5348.30312621,
+      "recall_at_10": 0.9716,
+      "fit_ms": 3.86,
+      "encode_ms": 801.94,
+      "decode_ms": 170.68
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q4.r4",
+      "bytes_per_code": 134,
+      "mse": 5939.18068643,
+      "recall_at_10": 0.9708,
+      "fit_ms": 3.88,
+      "encode_ms": 749.63,
+      "decode_ms": 160.75
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q4.r5",
+      "bytes_per_code": 150,
+      "mse": 1296.11311125,
+      "recall_at_10": 0.9856,
+      "fit_ms": 3.89,
+      "encode_ms": 874.43,
+      "decode_ms": 157.02
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q2.r2",
+      "bytes_per_code": 70,
+      "mse": 1773329.78170007,
+      "recall_at_10": 0.2484,
+      "fit_ms": 3.85,
+      "encode_ms": 822.18,
+      "decode_ms": 137.02
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q3.r6",
+      "bytes_per_code": 150,
+      "mse": 1648.75608751,
+      "recall_at_10": 0.9848,
+      "fit_ms": 3.89,
+      "encode_ms": 698.27,
+      "decode_ms": 146.95
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r5",
+      "bytes_per_code": 214,
+      "mse": 3.94037368,
+      "recall_at_10": 0.999,
+      "fit_ms": 3.87,
+      "encode_ms": 803.53,
+      "decode_ms": 200.3
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q3.r4",
+      "bytes_per_code": 118,
+      "mse": 32254.13335081,
+      "recall_at_10": 0.9426,
+      "fit_ms": 3.9,
+      "encode_ms": 741.82,
+      "decode_ms": 147.96
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q2.r3",
+      "bytes_per_code": 86,
+      "mse": 555527.01072098,
+      "recall_at_10": 0.7134,
+      "fit_ms": 3.92,
+      "encode_ms": 901.85,
+      "decode_ms": 142.18
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r8",
+      "bytes_per_code": 214,
+      "mse": 3.89028213,
+      "recall_at_10": 0.9992,
+      "fit_ms": 3.9,
+      "encode_ms": 663.16,
+      "decode_ms": 165.54
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r3",
+      "bytes_per_code": 182,
+      "mse": 75.21369982,
+      "recall_at_10": 0.9968,
+      "fit_ms": 3.92,
+      "encode_ms": 783.92,
+      "decode_ms": 220.45
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r6",
+      "bytes_per_code": 198,
+      "mse": 15.41653585,
+      "recall_at_10": 0.999,
+      "fit_ms": 3.91,
+      "encode_ms": 662.29,
+      "decode_ms": 179.32
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r2",
+      "bytes_per_code": 150,
+      "mse": 870.42377224,
+      "recall_at_10": 0.985,
+      "fit_ms": 4.15,
+      "encode_ms": 831.43,
+      "decode_ms": 246.41
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r2",
+      "bytes_per_code": 118,
+      "mse": 15303.32988644,
+      "recall_at_10": 0.9408,
+      "fit_ms": 4.28,
+      "encode_ms": 721.23,
+      "decode_ms": 173.71
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q4.r7",
+      "bytes_per_code": 182,
+      "mse": 73.41056715,
+      "recall_at_10": 0.997,
+      "fit_ms": 3.95,
+      "encode_ms": 683.42,
+      "decode_ms": 207.39
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r8",
+      "bytes_per_code": 230,
+      "mse": 0.91780201,
+      "recall_at_10": 1.0,
+      "fit_ms": 6.94,
+      "encode_ms": 730.38,
+      "decode_ms": 181.02
+    },
+    {
+      "lane_id": "d4.v1.d128.b4.q2",
+      "bytes_per_code": 32,
+      "mse": 3124508.3225913,
+      "recall_at_10": 0.0268,
+      "fit_ms": 6.99,
+      "encode_ms": 236.46,
+      "decode_ms": 61.56
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q4.r3",
+      "bytes_per_code": 118,
+      "mse": 24750.8116311,
+      "recall_at_10": 0.9396,
+      "fit_ms": 3.92,
+      "encode_ms": 818.2,
+      "decode_ms": 184.35
+    },
+    {
+      "lane_id": "d4.v1.d128.b4.q5",
+      "bytes_per_code": 80,
+      "mse": 31072.00809116,
+      "recall_at_10": 0.9142,
+      "fit_ms": 6.98,
+      "encode_ms": 291.98,
+      "decode_ms": 150.31
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q3.r2",
+      "bytes_per_code": 86,
+      "mse": 385335.9751532,
+      "recall_at_10": 0.7442,
+      "fit_ms": 3.9,
+      "encode_ms": 659.72,
+      "decode_ms": 150.65
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q2.r7",
+      "bytes_per_code": 150,
+      "mse": 1843.7631382,
+      "recall_at_10": 0.9858,
+      "fit_ms": 3.85,
+      "encode_ms": 843.42,
+      "decode_ms": 135.78
+    },
+    {
+      "lane_id": "d4.v1.d128.b4.q8",
+      "bytes_per_code": 128,
+      "mse": 434.1479734,
+      "recall_at_10": 0.9894,
+      "fit_ms": 7.04,
+      "encode_ms": 245.86,
+      "decode_ms": 53.89
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r3",
+      "bytes_per_code": 166,
+      "mse": 304.4130688,
+      "recall_at_10": 0.9952,
+      "fit_ms": 3.9,
+      "encode_ms": 674.67,
+      "decode_ms": 190.94
+    },
+    {
+      "lane_id": "d4.v1.d128.b4.q7",
+      "bytes_per_code": 112,
+      "mse": 1764.7559832,
+      "recall_at_10": 0.9768,
+      "fit_ms": 7.09,
+      "encode_ms": 517.27,
+      "decode_ms": 114.73
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r8",
+      "bytes_per_code": 262,
+      "mse": 0.05496749,
+      "recall_at_10": 0.9998,
+      "fit_ms": 3.85,
+      "encode_ms": 657.79,
+      "decode_ms": 197.73
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q3.r3",
+      "bytes_per_code": 102,
+      "mse": 134231.63696627,
+      "recall_at_10": 0.8704,
+      "fit_ms": 3.92,
+      "encode_ms": 743.55,
+      "decode_ms": 273.88
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q2.r5",
+      "bytes_per_code": 118,
+      "mse": 32461.26437507,
+      "recall_at_10": 0.9402,
+      "fit_ms": 3.86,
+      "encode_ms": 653.07,
+      "decode_ms": 135.8
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r5",
+      "bytes_per_code": 166,
+      "mse": 279.08668346,
+      "recall_at_10": 0.992,
+      "fit_ms": 3.93,
+      "encode_ms": 675.72,
+      "decode_ms": 266.39
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r5",
+      "bytes_per_code": 198,
+      "mse": 15.90700023,
+      "recall_at_10": 0.9986,
+      "fit_ms": 6.84,
+      "encode_ms": 722.95,
+      "decode_ms": 205.71
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r2",
+      "bytes_per_code": 166,
+      "mse": 214.76728122,
+      "recall_at_10": 0.9942,
+      "fit_ms": 3.88,
+      "encode_ms": 671.99,
+      "decode_ms": 346.77
+    }
+  ],
+  "pareto_recall": [
+    "d4.v1.d128.b4.q2",
+    "d4.v1.d128.b4.q3",
+    "d4.v1.d128.b4.q4",
+    "d4.v1.d128.b4.q5",
+    "d4.v1.d128.b4.q6",
+    "d4.v1.d128.b4.q7",
+    "d4.v1.d128.b4.q8",
+    "e8.v1.d128.b8.q7.r3",
+    "e8.v1.d128.b8.q5.r6",
+    "e8.v1.d128.b8.q6.r6",
+    "e8.v1.d128.b8.q6.r7",
+    "e8.v1.d128.b8.q8.r6"
+  ],
+  "pareto_mse": [
+    "d4.v1.d128.b4.q2",
+    "d4.v1.d128.b4.q3",
+    "d4.v1.d128.b4.q4",
+    "d4.v1.d128.b4.q5",
+    "d4.v1.d128.b4.q6",
+    "d4.v1.d128.b4.q7",
+    "d4.v1.d128.b4.q8",
+    "e8.v1.d128.b8.q8.r2",
+    "e8.v1.d128.b8.q5.r6",
+    "e8.v1.d128.b8.q6.r6",
+    "e8.v1.d128.b8.q6.r7",
+    "e8.v1.d128.b8.q7.r7",
+    "e8.v1.d128.b8.q7.r8",
+    "e8.v1.d128.b8.q8.r8"
+  ]
+}
