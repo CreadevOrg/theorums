@@ -20,4 +20,8 @@ receipt = "receipts/judge.json"
 pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
 
 [submit]
-status = "none"
+adapter = "agent_submit"
+payload = "contribution.json"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "not-submitted"
