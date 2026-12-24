@@ -22,6 +22,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -249,7 +250,7 @@ theorem cirinsqu_2_optimal :
     disjoint := ?_
     inside := ?_ }⟩
   · intro i j hij
-    fin_cases i <;> fin_cases j <;> simp_all [hdisj, disjoint_comm]
+    fin_cases i <;> fin_cases j <;> simp_all [disjoint_comm]
   · intro i
     have hs : (0:ℝ) ≤ √2 := Real.sqrt_nonneg 2
     fin_cases i
