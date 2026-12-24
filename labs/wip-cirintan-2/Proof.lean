@@ -173,5 +173,85 @@ theorem cirintan_2_lower_bound :
     linarith
   nlinarith [h4, hbound, hL, hsq2, hsq]
 
+lemma dist_eq_sqrt (q c : ℝ²) :
+    dist q c = Real.sqrt ((q 0 - c 0) ^ 2 + (q 1 - c 1) ^ 2) := by
+  rw [dist_eq_norm, EuclideanSpace.norm_eq, Fin.sum_univ_two]
+  simp only [Real.norm_eq_abs, sq_abs, PiLp.sub_apply]
+
+lemma coord_le_dist (q c : ℝ²) (j : Fin 2) : |q j - c j| ≤ dist q c := by
+  rw [dist_eq_norm]
+  have := PiLp.norm_apply_le (p := 2) (x := q - c) (i := j)
+  simpa [PiLp.sub_apply] using this
+
+lemma sum_le (q c : ℝ²) :
+    (q 0 - c 0) + (q 1 - c 1) ≤ √2 * dist q c := by
+  have hsq : dist q c = Real.sqrt ((q 0 - c 0) ^ 2 + (q 1 - c 1) ^ 2) := dist_eq_sqrt q c
+  rw [hsq]
+  set a := q 0 - c 0 with ha
+  set b := q 1 - c 1 with hb
+  by_cases hneg : a + b ≤ 0
+  · have : 0 ≤ √2 * Real.sqrt (a ^ 2 + b ^ 2) := by positivity
+    linarith
+  have h : (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2) := by nlinarith [sq_nonneg (a - b)]
+  have h0 : 0 ≤ a + b := le_of_lt (not_le.1 hneg)
+  calc a + b = Real.sqrt ((a + b) ^ 2) := (Real.sqrt_sq h0).symm
+    _ ≤ Real.sqrt (2 * (a ^ 2 + b ^ 2)) := Real.sqrt_le_sqrt h
+    _ = √2 * Real.sqrt (a ^ 2 + b ^ 2) := by
+        rw [Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]
+
+/-- a disk of radius one about a centre inside the tan stays inside, and the leg it needs -/
+lemma addLeft_subset {v : ℝ²} (hx1 : 1 ≤ v 0) (hy1 : 1 ≤ v 1) :
+    (IsometryEquiv.addLeft v) '' Circle 1 ⊆ Tan (v 0 + v 1 + √2) := by
+  have hsq : (0:ℝ) < √2 := Real.sqrt_pos.2 (by norm_num)
+  intro q hq
+  rw [image_circle_one] at hq
+  have hq' : dist q v < 1 := by simpa using hq
+  have hx := coord_le_dist q v 0
+  have hy := coord_le_dist q v 1
+  have hs := sum_le q v
+  rw [abs_le] at hx hy
+  constructor
+  · linarith [hx.2]
+  constructor
+  · linarith [hy.2]
+  · nlinarith [hs, hq', hsq]
+
+/-- the least leg is attained: two circles at `(1, 1+√2)` and `(1+√2, 1)` -/
+theorem cirintan_2_optimal :
+    IsLeast {s : ℝ | Nonempty (Packing 2 (Circle 1) (Tan s))} (2 + 2 * √2) := by
+  refine ⟨?_, cirintan_2_lower_bound⟩
+  set v0 : ℝ² := EuclideanSpace.single (0 : Fin 2) 1 + EuclideanSpace.single (1 : Fin 2) (1 + √2) with hv0
+  set v1 : ℝ² := EuclideanSpace.single (0 : Fin 2) (1 + √2) + EuclideanSpace.single (1 : Fin 2) 1 with hv1
+  have hv00 : v0 0 = 1 := by simp [hv0]
+  have hv01 : v0 1 = 1 + √2 := by simp [hv0]
+  have hv10 : v1 0 = 1 + √2 := by simp [hv1]
+  have hv11 : v1 1 = 1 := by simp [hv1]
+  have hsum0 : v0 0 + v0 1 + √2 = 2 + 2 * √2 := by rw [hv00, hv01]; ring
+  have hsum1 : v1 0 + v1 1 + √2 = 2 + 2 * √2 := by rw [hv10, hv11]; ring
+  have hd : dist v0 v1 = 2 := by
+    rw [dist_eq_sqrt, hv00, hv01, hv10, hv11]
+    rw [show (1 - (1 + √2)) ^ 2 + (1 + √2 - 1) ^ 2 = 4 from by
+      nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]]
+    norm_num
+  have hdisj : Disjoint ((IsometryEquiv.addLeft v0) '' Circle 1)
+      ((IsometryEquiv.addLeft v1) '' Circle 1) := by
+    rw [image_circle_one, image_circle_one, disjoint_left]
+    intro q hq0 hq1
+    have h0 : dist q v0 < 1 := by simpa using hq0
+    have h1 : dist q v1 < 1 := by simpa using hq1
+    have ht := dist_triangle v0 q v1
+    rw [hd, dist_comm v0 q] at ht
+    linarith
+  refine ⟨{
+    embeddings := fun i => if i = 0 then IsometryEquiv.addLeft v0 else IsometryEquiv.addLeft v1
+    disjoint := ?_
+    inside := ?_ }⟩
+  · intro i j hij
+    fin_cases i <;> fin_cases j <;> simp_all [hdisj, disjoint_comm]
+  · intro i
+    fin_cases i
+    · simpa [hsum0] using addLeft_subset (v := v0) (by simp [hv00]) (by simp [hv01])
+    · simpa [hsum1] using addLeft_subset (v := v1) (by simp [hv10]) (by simp [hv11])
+
 end SquarePacking
 
