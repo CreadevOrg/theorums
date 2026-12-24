@@ -17,7 +17,7 @@ Three codec threads became three PRs, and the three theorums issues are closed:
 | #1 control + budget | `control-throughput` | mycelium#238 |
 
 Two follow-ups came out of the same run: `agent-ergonomics` (mycelium#239) and
-`macos-runner-resilience` (mycelium#240).
+`macos-runner-resilience` (mycelium#240). The timing-free report is mycelium#242.
 
 All work is data-only; no submitted command was ever executed.
 

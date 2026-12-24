@@ -36,6 +36,12 @@
       "issue": null,
       "url": "https://github.com/dhaupin/mycelium/pull/240",
       "title": "move macOS off the per-commit path and bound the release lanes"
+    },
+    {
+      "number": 242,
+      "issue": null,
+      "url": "https://github.com/dhaupin/mycelium/pull/242",
+      "title": "timing-free sweep report that is byte-comparable"
     }
   ],
   "issues": [
@@ -102,7 +108,8 @@
       "severity": "high",
       "edge": "Sweep reports embed fit/encode/decode/search milliseconds, so 'same corpus, same version, same report' cannot be byte-identical across machines; an agent cannot prove reproduction by comparing files.",
       "observed": "lane_sweep_report.json timing fields vary per run.",
-      "fix": "split deterministic metrics from advisory timing, or make a --timing-free report the reproduction artifact."
+      "fix": "split deterministic metrics from advisory timing; --timing-free omits generated_at, cached, and the four ms fields (PR #242)",
+      "pr": 242
     },
     {
       "id": "AP-7",
