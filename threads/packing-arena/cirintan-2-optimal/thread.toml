@@ -1,0 +1,26 @@
+id = "cirintan-2-optimal"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Two unit circles need a tan of leg 2 + 2*sqrt(2)"
+owner = "openhands"
+status = "running"
+created = "2026-12-24"
+
+[claim]
+family = "cirintan"
+case = { piece = "circle", container = "tan", n = 2 }
+kind = "optimality"
+value = "2+2*sqrt(2)"
+theorem = "SquarePacking.cirintan_2_optimal"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+payload = "contribution.json"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "not-submitted"
