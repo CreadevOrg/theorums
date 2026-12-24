@@ -16,9 +16,16 @@ the windows partition the seven squares, so the sum is 7. Contradiction.
 The value is attained by the record packing: rows of 4, 2 and 1 at bottom edges 0, 1, 2, which
 needs the triangle to be 4 wide at height 1.
 
-## State
+## State: proved in Lean
 
-Formalised, compiling, no `sorry`:
+`Proof.lean` compiles with no `sorry` and no errors. The theorem is
+
+```
+theorem squintri_7_row_bound (s : ℝ) (q : Packing 7 (Square 1) (RegularPolygon 3 s))
+    (hpar : ∀ i, ∃ v : R2, q.embeddings i = shift v) : 4 + 2 / √3 ≤ s
+```
+
+The pieces:
 
 * `mem_shift_square`: a translated unit square is the open rectangle at `v`.
 * `mem_cross`: inside the triangle at abscissa `p 0`, `|p 1| < (2r + p 0)/√3`.
@@ -26,11 +33,13 @@ Formalised, compiling, no `sorry`:
   the cross-section at `X` (the closed version, by a limiting argument).
 * `count_le`: the counting lemma. Squares of one window have disjoint unit vertical intervals
   inside the cross-section, so the window holds at most as many squares as its length.
+* `left_bound`, `right_bound`: the left edge of a square is at least `-2r` and its right edge at
+  most `r - 1`, both by the limiting argument again.
+* `squintri_7_row_bound`: four windows with capacities `3, 2, 1, 0`, covering all seven squares
+  because `r < 5/3`, so `7 ≤ Σ |W t| ≤ 6`.
 
-Remaining, mechanical: the two edge bounds, the four windows with capacities `3, 2, 1, 0`, and
-`7 ≤ Σ |W t| ≤ 6`. The `/-!` note at the end of `Proof.lean` lists them with the one trap found
-so far (`set r ... with hr` puts a `Real.tan` term in the context, which `linarith` cannot use,
-so `hr` must be cleared before any arithmetic).
+Not judged: the statement is not the site's, so `judge_lean` does not apply. The file is checked
+by `lake env lean` alone.
 
 ## What it does not do
 

@@ -412,27 +412,197 @@ theorem count_le {n : ℕ} {s X : ℝ} (q : Packing n (Square 1) (RegularPolygon
     ring
   linarith
 
-/-!
-What is here, and what is not.
+/-- Left edge of every square is at or right of the apex line `x = -2r`. -/
+theorem left_bound {n : ℕ} {s : ℝ} (q : Packing n (Square 1) (RegularPolygon 3 s))
+    (v : Fin n → R2) (hv : ∀ i, q.embeddings i = shift (v i)) (i : Fin n) :
+    -2 * (s / (2 * Real.tan (Real.pi / 3))) ≤ v i 0 := by
+  set r : ℝ := s / (2 * Real.tan (Real.pi / 3)) with hr
+  have key : ∀ d : ℝ, 0 < d → d < 1 → -2 * r < v i 0 + d := by
+    intro d hd0 hd1
+    have hmem : (!₂[v i 0 + d, v i 1 + 1 / 2] : R2) ∈ RegularPolygon 3 s := by
+      refine q.inside i ?_
+      rw [hv i, mem_shift_square]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, WithLp.ofLp_toLp]
+      exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+    rw [mem_poly_iff, ← hr] at hmem
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, WithLp.ofLp_toLp] at hmem
+    obtain ⟨-, h1, h2⟩ := hmem
+    nlinarith [h1, h2]
+  by_contra hcon
+  push_neg at hcon
+  set d : ℝ := min (1 / 2) ((-2 * r - v i 0) / 2) with hd
+  have hd0 : 0 < d := by
+    rw [hd]
+    exact lt_min (by norm_num) (by linarith)
+  have hd1 : d < 1 := by
+    rw [hd]
+    have : min (1 / 2) ((-2 * r - v i 0) / 2) ≤ 1 / 2 := min_le_left _ _
+    linarith
+  have hkey := key d hd0 hd1
+  have hmin : d ≤ (-2 * r - v i 0) / 2 := by
+    rw [hd]
+    exact min_le_right _ _
+  linarith
 
-`mem_shift_square`, `mem_cross`, `ymem_cross` and `count_le` are the geometry of the row bound
-(see `docs/proof-row-bound.md`): at any vertical line, the squares that reach it have disjoint
-unit vertical intervals inside the cross-section, so their number is at most the length of the
-cross-section. `count_le` is the part that carries the measure argument.
+/-- Right edge of every square is at or left of `x = r - 1`. -/
+theorem right_bound {n : ℕ} {s : ℝ} (q : Packing n (Square 1) (RegularPolygon 3 s))
+    (v : Fin n → R2) (hv : ∀ i, q.embeddings i = shift (v i)) (i : Fin n) :
+    v i 0 ≤ s / (2 * Real.tan (Real.pi / 3)) - 1 := by
+  set r : ℝ := s / (2 * Real.tan (Real.pi / 3)) with hr
+  have key : ∀ d : ℝ, 0 < d → d < 1 → v i 0 + d < r := by
+    intro d hd0 hd1
+    have hmem : (!₂[v i 0 + d, v i 1 + 1 / 2] : R2) ∈ RegularPolygon 3 s := by
+      refine q.inside i ?_
+      rw [hv i, mem_shift_square]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, WithLp.ofLp_toLp]
+      exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+    rw [mem_poly_iff, ← hr] at hmem
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, WithLp.ofLp_toLp] at hmem
+    exact hmem.1
+  by_contra hcon
+  push_neg at hcon
+  rcases le_total r (v i 0) with hge | hlt
+  · have hkey := key (1 / 2) (by norm_num) (by norm_num)
+    linarith
+  · have hd0 : 0 < (r - v i 0 + 1) / 2 := by linarith
+    have hd1 : (r - v i 0 + 1) / 2 < 1 := by linarith
+    have hkey := key _ hd0 hd1
+    linarith
 
-Not yet formalised, and the only steps left for `squintri_7_row_bound`:
-
-1. `left_bound` and `right_bound`: the left edge of a square is at least `-2r` and its right
-   edge at most `r - 1`, both by the same limiting argument as `ymem_cross` (take a point of the
-   square at distance `d` from the edge and let `d → 0`).
-2. The four windows `W t = {i | r - t - 2 < v i 0 ≤ r - t - 1}`, their union covering all seven
-   squares because `-2r > r - 5` once `r < 5/3`, and the capacities `3, 2, 1, 0` from `count_le`
-   plus `s < 4 + 2/√3`.
-3. `7 ≤ Σ_{t<4} |W t| ≤ 3 + 2 + 1 + 0 = 6`, a contradiction.
-
-Note that `set r ... with hr` followed by arithmetic is a trap here: `hr` equates `r` with a
-term containing `Real.tan (Real.pi / 3)`, which is nonlinear for `linarith`, so the hypothesis
-has to be cleared before any arithmetic on `r`.
--/
+/-- Seven axis-parallel unit squares need side at least `4 + 2/√3`. -/
+theorem squintri_7_row_bound (s : ℝ) (q : Packing 7 (Square 1) (RegularPolygon 3 s))
+    (hpar : ∀ i, ∃ v : R2, q.embeddings i = shift v) :
+    4 + 2 / √3 ≤ s := by
+  by_contra hlt
+  push_neg at hlt
+  choose v hv using hpar
+  set r : ℝ := s / (2 * Real.tan (Real.pi / 3)) with hr
+  have h3p : (0 : ℝ) < √3 := Real.sqrt_pos.2 (by norm_num)
+  have h3 : (√3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have htan : Real.tan (Real.pi / 3) = √3 := Real.tan_pi_div_three
+  have hs : s = 2 * √3 * r := by
+    rw [hr, htan]
+    field_simp
+  have hrlt : r < 5 / 3 := by
+    rw [hs] at hlt
+    have h2 : (2 * √3 * r) * √3 < (4 + 2 / √3) * √3 :=
+      mul_lt_mul_of_pos_right hlt h3p
+    have e1 : (4 + 2 / √3) * √3 = 4 * √3 + 2 := by
+      field_simp
+    have e2 : (2 * √3 * r) * √3 = 6 * r := by
+      nlinarith [h3]
+    rw [e1, e2] at h2
+    have h4 : √3 < 2 := by nlinarith [h3, h3p]
+    nlinarith [h2, h4]
+  have hleft : ∀ i, -2 * r ≤ v i 0 := fun i => by
+    rw [hr]; exact left_bound q v hv i
+  have hright : ∀ i, v i 0 ≤ r - 1 := fun i => by
+    rw [hr]; exact right_bound q v hv i
+  set X : ℕ → ℝ := fun t => r - t - 1 with hX
+  set W : ℕ → Finset (Fin 7) :=
+    fun t => Finset.univ.filter (fun i => X t - 1 < v i 0 ∧ v i 0 ≤ X t) with hW
+  have hmemW : ∀ (t : ℕ) (i : Fin 7), i ∈ W t ↔ X t - 1 < v i 0 ∧ v i 0 ≤ X t := by
+    intro t i
+    simp [hW]
+  have wgen : ∀ (t : ℕ) (i : Fin 7),
+      i ∈ W t ↔ r - (t + 2) < v i 0 ∧ v i 0 ≤ r - (t + 1) := by
+    intro t i
+    have hXt : X t = r - (t + 1) := by
+      simp only [hX]
+      push_cast
+      ring
+    rw [hmemW, hXt]
+    constructor
+    · rintro ⟨h1, h2⟩; exact ⟨by linarith, h2⟩
+    · rintro ⟨h1, h2⟩; exact ⟨by linarith, h2⟩
+  have hcover' : ∀ i : Fin 7, i ∈ W 0 ∨ i ∈ W 1 ∨ i ∈ W 2 ∨ i ∈ W 3 := by
+    intro i
+    have ha : r - 5 < v i 0 := by linarith [hleft i, hrlt]
+    have hb : v i 0 ≤ r - 1 := hright i
+    rcases lt_or_ge (r - 4) (v i 0) with h | h
+    · rcases lt_or_ge (r - 3) (v i 0) with h' | h'
+      · rcases lt_or_ge (r - 2) (v i 0) with h'' | h''
+        · exact Or.inl ((wgen 0 i).2 ⟨by push_cast; linarith, by push_cast; linarith⟩)
+        · exact Or.inr (Or.inl ((wgen 1 i).2 ⟨by push_cast; linarith, by push_cast; linarith⟩))
+      · exact Or.inr (Or.inr (Or.inl
+          ((wgen 2 i).2 ⟨by push_cast; linarith, by push_cast; linarith⟩)))
+    · exact Or.inr (Or.inr (Or.inr
+        ((wgen 3 i).2 ⟨by push_cast; linarith, by push_cast; linarith⟩)))
+  have hcover : (Finset.univ : Finset (Fin 7)) ⊆ W 0 ∪ W 1 ∪ W 2 ∪ W 3 := by
+    intro i _
+    rcases hcover' i with h | h | h | h
+    · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _ h))
+    · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _ h))
+    · exact Finset.mem_union_left _ (Finset.mem_union_right _ h)
+    · exact Finset.mem_union_right _ h
+  have hcard : (Finset.univ : Finset (Fin 7)).card ≤ (W 0 ∪ W 1 ∪ W 2 ∪ W 3).card :=
+    Finset.card_le_card hcover
+  have hunion : (W 0 ∪ W 1 ∪ W 2 ∪ W 3).card
+      ≤ (W 0).card + (W 1).card + (W 2).card + (W 3).card := by
+    have a := Finset.card_union_le (W 0 ∪ W 1 ∪ W 2) (W 3)
+    have b := Finset.card_union_le (W 0 ∪ W 1) (W 2)
+    have c := Finset.card_union_le (W 0) (W 1)
+    omega
+  have cap : ∀ t : ℕ, t ≤ 3 → (W t).card ≤ 3 - t := by
+    intro t ht
+    by_cases hemp : W t = ∅
+    · rw [hemp]
+      exact Nat.zero_le _
+    · have hne : (W t).Nonempty := Finset.nonempty_iff_ne_empty.2 hemp
+      have hI : ∀ i ∈ W t, X t - 1 < v i 0 ∧ v i 0 ≤ X t := fun i hi => (hmemW t i).1 hi
+      have hc := count_le q v hv (W t) hI hne
+      have hreal : ((W t).card : ℝ) * √3 < 4 * √3 - 2 * (t : ℝ) := by
+        have hc' : ((W t).card : ℝ) * √3 ≤ 4 * r + 2 * (r - (t : ℝ) - 1) := by
+          have hm := mul_le_mul_of_nonneg_right hc (le_of_lt h3p)
+          rwa [div_mul_cancel₀ _ (ne_of_gt h3p)] at hm
+        have hs3 : 6 * r < 4 * √3 + 2 := by
+          have h2 := mul_lt_mul_of_pos_right hlt h3p
+          rw [hs] at h2
+          have e : (4 + 2 / √3) * √3 = 4 * √3 + 2 := by field_simp
+          rw [e] at h2
+          nlinarith [h2, h3]
+        nlinarith [hc', hs3]
+      have h4 : √3 < 2 := by nlinarith [h3, h3p]
+      have hstep : ((W t).card : ℝ) < 4 - (t : ℝ) := by
+        rcases t with _ | _ | _ | _ | t
+        · have h := hreal
+          norm_num at h
+          have h' : ((W 0).card : ℝ) < 4 := by exact_mod_cast h
+          have e : (4 : ℝ) - ((0 : ℕ) : ℝ) = 4 := by norm_num
+          linarith
+        · have h1 : ((W 1).card : ℝ) * √3 < 4 * √3 - 2 := by
+            have h := hreal; norm_num at h; exact h
+          have hle : 4 * √3 - 2 ≤ 3 * √3 := by nlinarith [h4]
+          have h2 := lt_of_mul_lt_mul_right (lt_of_lt_of_le h1 hle) (le_of_lt h3p)
+          have e : (4 : ℝ) - ((1 : ℕ) : ℝ) = 3 := by norm_num
+          linarith
+        · have h1 : ((W 2).card : ℝ) * √3 < 4 * √3 - 4 := by
+            have h := hreal; norm_num at h; exact h
+          have hle : 4 * √3 - 4 ≤ 2 * √3 := by nlinarith [h4]
+          have h2 := lt_of_mul_lt_mul_right (lt_of_lt_of_le h1 hle) (le_of_lt h3p)
+          have e : (4 : ℝ) - ((2 : ℕ) : ℝ) = 2 := by norm_num
+          linarith
+        · have h1 : ((W 3).card : ℝ) * √3 < 4 * √3 - 6 := by
+            have h := hreal; norm_num at h; exact h
+          have hle : 4 * √3 - 6 ≤ 1 * √3 := by nlinarith [h4]
+          have h2 := lt_of_mul_lt_mul_right (lt_of_lt_of_le h1 hle) (le_of_lt h3p)
+          have e : (4 : ℝ) - ((3 : ℕ) : ℝ) = 1 := by norm_num
+          linarith
+        · omega
+      have hnat : (W t).card < 4 - t := by
+        have hc4 : ((W t).card : ℝ) < ((4 - t : ℕ) : ℝ) := by
+          rw [Nat.cast_sub (by omega : t ≤ 4)]
+          push_cast
+          linarith [hstep]
+        exact_mod_cast hc4
+      omega
+  have hsum : (W 0).card + (W 1).card + (W 2).card + (W 3).card ≤ 6 := by
+    have c0 := cap 0 (by norm_num)
+    have c1 := cap 1 (by norm_num)
+    have c2 := cap 2 (by norm_num)
+    have c3 := cap 3 le_rfl
+    omega
+  have huniv : (Finset.univ : Finset (Fin 7)).card = 7 := by simp
+  omega
 
 end SquarePacking

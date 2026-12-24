@@ -57,8 +57,14 @@ cd /workspace/checker && nohup python3 tools/judge_lean.py squintri 7 lower_boun
 
 ## Lean traps found so far
 
-* `set r := ... with hr` where the term contains `Real.tan` leaves a nonlinear hypothesis in the
-  context and `linarith` silently gives up. `clear hr` once the value has been used.
+* `linarith` cannot use a term like `s / (2 * √3)` directly: it is a product of two atoms, so any
+  goal or hypothesis containing it is nonlinear. Introduce `r` with `set r := ... with hr` and
+  keep everything in terms of `r`; `hr` itself is fine to leave in context. `clear_value r` is
+  the thing that breaks it, because it disconnects the goal from the value.
+* `norm_num at h` on a real inequality whose left side is a `ℕ` cast can silently turn `h` into a
+  `ℕ` statement. State the real form with `have h' : (x : ℝ) < n := by exact_mod_cast h`.
+* `lt_of_mul_lt_mul_right h (le_of_lt hpos)` is the way to divide an inequality by an atom
+  (`mul_lt_mul_right` asks for `MulLeftStrictMono` and fails).
 * `!₂[x, y]` is a `WithLp`, so its coordinates do not reduce on their own. After a rewrite with
   `mem_shift_square`, add `simp only [Matrix.cons_val_zero, Matrix.cons_val_one]`.
 * Boundary points need a limit: to get a bound at the edge of a square, evaluate at distance `d`
