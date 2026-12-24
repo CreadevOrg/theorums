@@ -11,6 +11,9 @@ Verified results for packing problems, and the machinery that produces them.
   orientations, by summing the three width constraints.
 * [Two unit circles need a tan of leg 2 + 2√2](proof-cirintan-2.md) — with the Lean proof in
   [`threads/packing-arena/cirintan-2-optimal`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirintan-2-optimal).
+* [Two unit circles need a square of side 2 + √2](proof-cirinsqu-2.md) — the record has no
+  optimality proof at all, so this is a first proof as well as a first Lean proof, in
+  [`threads/packing-arena/cirinsqu-2-optimal`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirinsqu-2-optimal).
 
 ## What this is for
 

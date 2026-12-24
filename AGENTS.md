@@ -74,6 +74,31 @@ cd /workspace/checker && nohup python3 tools/judge_lean.py squintri 7 lower_boun
   inside and take `d → 0` (`le_of_forall_pos_le_add`, or `by_contra` with an explicit `min`).
 * `Real.sqrt_lt'` is an `↔`; for `√3 < 2` use `nlinarith [Real.sq_sqrt ..., Real.sqrt_pos.2 ...]`.
 
+## What the judge refuses that `lake env lean` accepts
+
+The judge compiles the proof in its own project, with its own Mathlib at `/opt/mathlib`, and then
+compares the constants it uses against the challenge. A proof can pass here and be refused there.
+Four things cost a run each on `cirinsqu/2`:
+
+* **Take the challenge's definitions verbatim.** `packing_verify.lean.challenge(family, n, kind,
+  value)` is the text the judge compares against; copy its definitions, in its order, docs and all.
+  Textually identical definitions still failed the constant comparison until the file was the
+  challenge's own preamble plus `Mathlib.Tactic`.
+* **No `import Mathlib`.** The judge's filesystem is read-only and the whole library would rebuild.
+  Import the modules used; `Mathlib.Tactic` is fine.
+* **No `subst`, no unused implicits.** `subst` elaborated to a synthetic `sorry` in the judge and
+  was refused. A `{s : Set ℝ²}` parameter that the type never mentions could not be synthesized
+  there, though it was left unassigned here.
+* **Do not `simpa` an isometry application.** Copy the certified pattern: `def shift`, then
+  `shift_apply` from `IsometryEquiv.addRight_apply`, then `rw`.
+* `dist_midpoint_left` lives in `Mathlib.Analysis.Normed.Affine.AddTorsor`; it is not in scope from
+  the basic imports.
+* `linarith` in the judge does not derive `√2 ≥ 0`; pass `Real.sqrt_nonneg 2` explicitly.
+
+The toolchain is installed under `/workspace/.elan` (`export PATH=/workspace/.elan/bin:$PATH`),
+because `$HOME` was wiped once. `/workspace/checker/lean` has the prebuilt Mathlib oleans, so
+`lake env lean Proof.lean` there is representative — but the judge is the verdict.
+
 ## Layout: labs is internal, docs is public
 
 `docs/` holds finished, public material: the proofs, and the decision records. `labs/` holds the

@@ -27,3 +27,18 @@ ledger is concerned both the `best_proof` and the `first_lean_proof` slots are o
 That is the shape of the vein: **13 unproved cases with a circle as the piece at n ≤ 3**, and the
 same containment-plus-separation argument covers the ones whose container is a polygon with
 parallel sides. `cirincir/3` (1+2/√3) and `cirintri/3` (2+2√3) are the next two.
+
+## The certification path took six runs
+
+The mathematics was one pass; the judge took six. Each refusal was a real difference between the
+judge's project and this one, now written into `AGENTS.md`:
+
+1. `linarith` needed `√2 ≥ 0` supplied — the judge does not derive it.
+2. `subst` inside a helper elaborated to a synthetic `sorry`, which the judge refuses.
+3. `simpa` on an isometry application — replaced by the certified `shift`/`shift_apply` pattern.
+4. An unused implicit parameter could not be synthesized there.
+5. `dist_midpoint_left` was out of scope — it lives in `Mathlib.Analysis.Normed.Affine.AddTorsor`.
+6. The constant comparison: definitions must be the challenge's own text, verbatim.
+
+The lesson for the vein: the proof is the easy half, and the file's preamble should be the
+challenge's from the start.
