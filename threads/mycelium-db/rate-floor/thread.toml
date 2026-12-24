@@ -1,0 +1,24 @@
+id = "rate-floor"
+project = "mycelium-db"
+kind = "theorem"
+title = "A crude bytes-per-code floor gives the lane frontier a scale"
+owner = "openhands"
+status = "verified"
+created = "2026-12-24"
+
+[claim]
+metric = "bytes per code over a crude information floor"
+value = "floor_bits = max(log2(N/10), (d/2)*log2(var/MSE)); frontier lanes sit at 1.6-3.4x the floor on 64D/128D and 2.0-7.3x at 384D/768D, so 'beats the previous lane' becomes 'is 1.7x the floor'"
+profiles = ["synthetic-64", "fixed-64", "fixed-128", "fixed-384", "fixed-768", "digits-64"]
+default_ratio = { synthetic_64 = 1.73, fixed_128 = 1.86, fixed_384 = 2.19, fixed_768 = 2.50 }
+low_byte_d4_ratio = { synthetic_64 = 1.95, fixed_128 = 2.18, fixed_384 = 2.76, fixed_768 = 3.38 }
+
+[verify]
+adapter = "floor"
+receipt = "receipts/check.json"
+analysis = "receipts/floor_analysis.py"
+data = "receipts/floor_data.json"
+pins = { repo = "dhaupin/mycelium", commit = "3ae1a21f09fdd1cd14d41d3986be2f3624631989", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", scikit_learn = "1.10.0" }
+
+[submit]
+status = "none"

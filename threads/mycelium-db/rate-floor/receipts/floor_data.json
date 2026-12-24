@@ -1,0 +1,320 @@
+{
+  "synthetic-64": {
+    "dim": 64,
+    "N": 128,
+    "var": 0.8993639922806149,
+    "cell_floor_bits": 3.6781,
+    "lanes": [
+      {
+        "lane_id": "d4.v1.d64.b4.q8",
+        "bytes": 64,
+        "mse": 0.00301211,
+        "recall_at_10": null,
+        "rd_floor_bits": 263.1036,
+        "floor_bits": 263.1036,
+        "ratio": 1.946
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q4.r4",
+        "bytes": 69,
+        "mse": 0.00718054,
+        "recall_at_10": null,
+        "rd_floor_bits": 222.9974,
+        "floor_bits": 222.9974,
+        "ratio": 2.4754
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q5.r6",
+        "bytes": 93,
+        "mse": 8.158e-05,
+        "recall_at_10": null,
+        "rd_floor_bits": 429.7089,
+        "floor_bits": 429.7089,
+        "ratio": 1.7314
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q6.r5",
+        "bytes": 93,
+        "mse": 8.068e-05,
+        "recall_at_10": null,
+        "rd_floor_bits": 430.221,
+        "floor_bits": 430.221,
+        "ratio": 1.7293
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q6.r6",
+        "bytes": 101,
+        "mse": 1.871e-05,
+        "recall_at_10": null,
+        "rd_floor_bits": 497.6899,
+        "floor_bits": 497.6899,
+        "ratio": 1.6235
+      }
+    ]
+  },
+  "fixed-64": {
+    "dim": 64,
+    "N": 128,
+    "var": 0.20708710313192996,
+    "cell_floor_bits": 3.6781,
+    "lanes": [
+      {
+        "lane_id": "d4.v1.d64.b4.q8",
+        "bytes": 64,
+        "mse": 0.00065448,
+        "recall_at_10": 0.99375,
+        "rd_floor_bits": 265.7815,
+        "floor_bits": 265.7815,
+        "ratio": 1.9264
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q4.r4",
+        "bytes": 69,
+        "mse": 0.00168778,
+        "recall_at_10": 0.984375,
+        "rd_floor_bits": 222.0469,
+        "floor_bits": 222.0469,
+        "ratio": 2.486
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q5.r6",
+        "bytes": 93,
+        "mse": 1.793e-05,
+        "recall_at_10": 0.996875,
+        "rd_floor_bits": 431.8584,
+        "floor_bits": 431.8584,
+        "ratio": 1.7228
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q6.r5",
+        "bytes": 93,
+        "mse": 1.909e-05,
+        "recall_at_10": 0.996875,
+        "rd_floor_bits": 428.9643,
+        "floor_bits": 428.9643,
+        "ratio": 1.7344
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q6.r6",
+        "bytes": 101,
+        "mse": 4.32e-06,
+        "recall_at_10": 1.0,
+        "rd_floor_bits": 497.5631,
+        "floor_bits": 497.5631,
+        "ratio": 1.6239
+      }
+    ]
+  },
+  "fixed-128": {
+    "dim": 128,
+    "N": 96,
+    "var": 0.2219382077505963,
+    "cell_floor_bits": 3.263,
+    "lanes": [
+      {
+        "lane_id": "d4.v1.d128.b4.q8",
+        "bytes": 128,
+        "mse": 0.00138521,
+        "recall_at_10": 0.9875,
+        "rd_floor_bits": 468.7302,
+        "floor_bits": 468.7302,
+        "ratio": 2.1846
+      },
+      {
+        "lane_id": "e8.v1.d128.b8.q4.r4",
+        "bytes": 134,
+        "mse": 0.0044111,
+        "recall_at_10": 0.9875,
+        "rd_floor_bits": 361.784,
+        "floor_bits": 361.784,
+        "ratio": 2.9631
+      },
+      {
+        "lane_id": "e8.v1.d128.b8.q5.r6",
+        "bytes": 182,
+        "mse": 4.554e-05,
+        "recall_at_10": 1.0,
+        "rd_floor_bits": 784.0471,
+        "floor_bits": 784.0471,
+        "ratio": 1.857
+      },
+      {
+        "lane_id": "e8.v1.d128.b8.q6.r5",
+        "bytes": 182,
+        "mse": 4.708e-05,
+        "recall_at_10": 0.991667,
+        "rd_floor_bits": 780.9764,
+        "floor_bits": 780.9764,
+        "ratio": 1.8643
+      },
+      {
+        "lane_id": "e8.v1.d128.b8.q6.r6",
+        "bytes": 198,
+        "mse": 1.106e-05,
+        "recall_at_10": 1.0,
+        "rd_floor_bits": 914.7212,
+        "floor_bits": 914.7212,
+        "ratio": 1.7317
+      }
+    ]
+  },
+  "fixed-384": {
+    "dim": 384,
+    "N": 64,
+    "var": 0.22443567800565087,
+    "cell_floor_bits": 2.6781,
+    "lanes": [
+      {
+        "lane_id": "d4.v1.d384.b4.q8",
+        "bytes": 384,
+        "mse": 0.0040331,
+        "recall_at_10": 0.99375,
+        "rd_floor_bits": 1113.2677,
+        "floor_bits": 1113.2677,
+        "ratio": 2.7594
+      },
+      {
+        "lane_id": "e8.v1.d384.b8.q4.r4",
+        "bytes": 394,
+        "mse": 0.01917711,
+        "recall_at_10": 0.98125,
+        "rd_floor_bits": 681.3782,
+        "floor_bits": 681.3782,
+        "ratio": 4.6259
+      },
+      {
+        "lane_id": "e8.v1.d384.b8.q5.r6",
+        "bytes": 538,
+        "mse": 0.00020328,
+        "recall_at_10": 0.99375,
+        "rd_floor_bits": 1940.8547,
+        "floor_bits": 1940.8547,
+        "ratio": 2.2176
+      },
+      {
+        "lane_id": "e8.v1.d384.b8.q6.r5",
+        "bytes": 538,
+        "mse": 0.00018681,
+        "recall_at_10": 0.99375,
+        "rd_floor_bits": 1964.2588,
+        "floor_bits": 1964.2588,
+        "ratio": 2.1912
+      },
+      {
+        "lane_id": "e8.v1.d384.b8.q6.r6",
+        "bytes": 586,
+        "mse": 4.324e-05,
+        "recall_at_10": 1.0,
+        "rd_floor_bits": 2369.5964,
+        "floor_bits": 2369.5964,
+        "ratio": 1.9784
+      }
+    ]
+  },
+  "fixed-768": {
+    "dim": 768,
+    "N": 48,
+    "var": 0.22644080193745797,
+    "cell_floor_bits": 2.263,
+    "lanes": [
+      {
+        "lane_id": "d4.v1.d768.b4.q8",
+        "bytes": 768,
+        "mse": 0.00850594,
+        "recall_at_10": 0.983333,
+        "rd_floor_bits": 1818.0555,
+        "floor_bits": 1818.0555,
+        "ratio": 3.3794
+      },
+      {
+        "lane_id": "e8.v1.d768.b8.q4.r4",
+        "bytes": 784,
+        "mse": 0.04772813,
+        "recall_at_10": 0.983333,
+        "rd_floor_bits": 862.5493,
+        "floor_bits": 862.5493,
+        "ratio": 7.2715
+      },
+      {
+        "lane_id": "e8.v1.d768.b8.q5.r6",
+        "bytes": 1072,
+        "mse": 0.00046245,
+        "recall_at_10": 0.991667,
+        "rd_floor_bits": 3431.2784,
+        "floor_bits": 3431.2784,
+        "ratio": 2.4994
+      },
+      {
+        "lane_id": "e8.v1.d768.b8.q6.r5",
+        "bytes": 1072,
+        "mse": 0.00057107,
+        "recall_at_10": 0.991667,
+        "rd_floor_bits": 3314.4002,
+        "floor_bits": 3314.4002,
+        "ratio": 2.5875
+      },
+      {
+        "lane_id": "e8.v1.d768.b8.q6.r6",
+        "bytes": 1168,
+        "mse": 0.00013293,
+        "recall_at_10": 0.991667,
+        "rd_floor_bits": 4121.9526,
+        "floor_bits": 4121.9526,
+        "ratio": 2.2669
+      }
+    ]
+  },
+  "digits-64": {
+    "dim": 64,
+    "N": 256,
+    "var": 18.695248126983643,
+    "cell_floor_bits": 4.6781,
+    "lanes": [
+      {
+        "lane_id": "d4.v1.d64.b4.q8",
+        "bytes": 64,
+        "mse": 0.06465494,
+        "recall_at_10": 1.0,
+        "rd_floor_bits": 261.6222,
+        "floor_bits": 261.6222,
+        "ratio": 1.957
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q4.r4",
+        "bytes": 69,
+        "mse": 0.15552114,
+        "recall_at_10": 0.99375,
+        "rd_floor_bits": 221.1013,
+        "floor_bits": 221.1013,
+        "ratio": 2.4966
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q5.r6",
+        "bytes": 93,
+        "mse": 0.00168336,
+        "recall_at_10": 1.0,
+        "rd_floor_bits": 430.0493,
+        "floor_bits": 430.0493,
+        "ratio": 1.73
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q6.r5",
+        "bytes": 93,
+        "mse": 0.00155731,
+        "recall_at_10": 1.0,
+        "rd_floor_bits": 433.6425,
+        "floor_bits": 433.6425,
+        "ratio": 1.7157
+      },
+      {
+        "lane_id": "e8.v1.d64.b8.q6.r6",
+        "bytes": 101,
+        "mse": 0.00039927,
+        "recall_at_10": 1.0,
+        "rd_floor_bits": 496.4783,
+        "floor_bits": 496.4783,
+        "ratio": 1.6275
+      }
+    ]
+  }
+}

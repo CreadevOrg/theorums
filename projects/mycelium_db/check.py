@@ -49,6 +49,9 @@ def _property_gate(folder, manifest):
 
 
 def run(folder, manifest):
+    if manifest.get("kind") == "theorem" or not (Path(folder) / "proposal.json").is_file():
+        from . import floor
+        return floor.validate(folder, manifest)
     code, _ = arena.validate(folder, manifest)
     if code != 0:
         return code
