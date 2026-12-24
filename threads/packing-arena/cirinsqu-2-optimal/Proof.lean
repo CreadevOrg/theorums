@@ -127,7 +127,7 @@ lemma contain_square {s : ℝ} {φ : ℝ² ≃ᵢ ℝ²} (h : φ '' Circle 1 ⊆
   exact ⟨(key 0).1, (key 0).2, (key 1).1, (key 1).2⟩
 
 /-- two disjoint unit disks have centres at distance at least two -/
-lemma two_centres_apart {s S : Set ℝ²} (P : Packing 2 (Circle 1) S) :
+lemma two_centres_apart {S : Set ℝ²} (P : Packing 2 (Circle 1) S) :
     2 ≤ dist (P.embeddings 0 0) (P.embeddings 1 0) := by
   by_contra h
   push_neg at h
@@ -200,8 +200,12 @@ theorem cirinsqu_2_optimal :
   have hdisj : Disjoint ((shift v0) '' Circle 1) ((shift v1) '' Circle 1) := by
     rw [image_circle_one, image_circle_one, disjoint_left]
     intro q hq0 hq1
-    have h0 : dist q v0 < 1 := by simpa using hq0
-    have h1 : dist q v1 < 1 := by simpa using hq1
+    have hs0 : shift v0 0 = v0 := by rw [shift_apply, zero_add]
+    have hs1 : shift v1 0 = v1 := by rw [shift_apply, zero_add]
+    rw [hs0] at hq0
+    rw [hs1] at hq1
+    have h0 : dist q v0 < 1 := hq0
+    have h1 : dist q v1 < 1 := hq1
     have ht := dist_triangle v0 q v1
     rw [hd, dist_comm v0 q] at ht
     linarith
