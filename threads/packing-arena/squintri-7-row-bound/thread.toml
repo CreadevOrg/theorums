@@ -1,0 +1,22 @@
+id = "squintri-7-row-bound"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Seven axis-parallel squares need side 4 + 2/sqrt(3)"
+owner = "openhands"
+status = "running"
+created = "2026-12-24"
+
+[claim]
+family = "squintri"
+case = { piece = "square", container = "triangle", n = 7 }
+kind = "lower_bound"
+value = "4+2/sqrt(3)"
+theorem = "SquarePacking.squintri_7_row_bound"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+status = "none"

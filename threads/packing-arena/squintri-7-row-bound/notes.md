@@ -1,0 +1,39 @@
+# Seven axis-parallel squares need side 4 + 2/√3
+
+This thread is **not submittable**: the site's statement quantifies over all packings, and the
+theorem here assumes every square is a translate of the standard one. It is the first half of
+route A for `squintri/7` (see `docs/prd-squintri-7.md`) and exists to be built on.
+
+## The argument
+
+`docs/proof-row-bound.md` has the full proof. In one paragraph: at any height, the squares
+meeting the horizontal line have disjoint unit horizontal intervals inside a cross-section of
+width `w(Y) = s - 2Y/√3`, so their number is at most `⌊w(Y)⌋`. Anchoring unit windows at the
+base, the seven squares are counted by the windows `t = 0, 1, 2, ...`, and if `s < 4 + 2/√3`
+then window `t` holds at most `4 - 2t/√3` squares, i.e. `3, 2, 1, 0, ...`, summing to 6. But
+the windows partition the seven squares, so the sum is 7. Contradiction.
+
+The value is attained by the record packing: rows of 4, 2 and 1 at bottom edges 0, 1, 2, which
+needs the triangle to be 4 wide at height 1.
+
+## State
+
+Formalised, compiling, no `sorry`:
+
+* `mem_shift_square`: a translated unit square is the open rectangle at `v`.
+* `mem_cross`: inside the triangle at abscissa `p 0`, `|p 1| < (2r + p 0)/√3`.
+* `ymem_cross`: a square whose left edge is at or left of `X` has its vertical interval inside
+  the cross-section at `X` (the closed version, by a limiting argument).
+* `count_le`: the counting lemma. Squares of one window have disjoint unit vertical intervals
+  inside the cross-section, so the window holds at most as many squares as its length.
+
+Remaining, mechanical: the two edge bounds, the four windows with capacities `3, 2, 1, 0`, and
+`7 ≤ Σ |W t| ≤ 6`. The `/-!` note at the end of `Proof.lean` lists them with the one trap found
+so far (`set r ... with hr` puts a `Real.tan` term in the context, which `linarith` cannot use,
+so `hr` must be cleared before any arithmetic).
+
+## What it does not do
+
+It says nothing about turned squares, and it cannot: `squintri/3` turns squares by 15° and beats
+the row value. At `n = 7` the record itself is rotation-free, so the remaining problem is exactly
+"turning a square cannot beat `4 + 2/√3` at `n = 7`".
