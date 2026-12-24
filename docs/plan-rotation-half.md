@@ -88,3 +88,24 @@ it needs a global optimisation over turns that is very unlikely to formalise wit
 If the corner constant turns out to be so small that the hexagon argument gives less than the
 area bound, A collapses and C has nothing to build on. Compute the constant first, in Python,
 before any Lean.
+
+## What the search says about the records
+
+`docs/packing-search.py` is a penalty-based packing search (positions and turns, triangle
+containment, separating-axis overlap). What it establishes and what it does not:
+
+* It reproduces the `squintri/7` record: with turns free it converges to 5.156 against 5.1547.
+  With one square forced to turn by at least 10° the best it finds is 5.2687, about 0.11 more, so
+  a turned square does appear to cost real room.
+* It is **too weak to test the small records**: at `n = 3` it finds 3.3047 while the true optimum
+  is 3.2321, and it never finds the turned optimum. "No improvement found" from this search is
+  therefore not evidence of anything.
+* Probing `n = 8, 9, 10, 12, 13` just below their records found no feasible packing, but given the
+  point above that is a null result, not a bound.
+
+The honest summary: the record at `n = 7` is corroborated, the natural proof route is provably too
+weak, and what remains is a search-based proof with interval arithmetic, a project in its own right.
+
+`docs/proof-square-in-triangle.md` proves the one case that goes through by hand, that a unit
+square needs a triangle of side `1 + 2/√3`; `squintri/1` is trivial on the site, so it is a lemma
+rather than a deposit.
