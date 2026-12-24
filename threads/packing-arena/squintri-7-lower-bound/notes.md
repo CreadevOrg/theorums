@@ -1,0 +1,54 @@
+# Lower bound for seven squares in an equilateral triangle
+
+The area bound: `n ≤ (√3/4) s²`, at `n = 7` giving `s ≥ √(28/√3) = 4.0207`. Weak against the
+record `4 + 2/√3 = 5.1547`, and deliberately so: the point is the measure of the container,
+which every route to the record needs. See `docs/prd-squintri-7.md` for the options.
+
+## State: compiles, two lemmas open
+
+`Proof.lean` compiles. Everything is proved except two lemmas, both marked `sorry`:
+
+```
+det_triMap   LinearMap.det (triMap r) = -6 * √3 * r ^ 2
+image_triMap shift !₂[-2r, 0] '' (triMap r '' Tan 1) = RegularPolygon 3 (2 * √3 * r)
+```
+
+Proved, given those two:
+
+* `mem_poly_iff`: the polygon as three half-planes.
+* `volume_polygon`: `volume (RegularPolygon 3 (2√3 r)) = ofReal (3√3 r²)`, from
+  `addHaar_image_linearMap`, `volume_tan_one` (area of the standard triangle, from the taninsqu
+  thread) and the determinant.
+* `area_le`: `n * volume (Square 1) ≤ volume (container)` for any packing, the same argument as
+  the taninsqu thread.
+* `polygon_empty_of_nonpos`: a triangle of side `≤ 0` is empty.
+* `squintri_7_lower_bound`: from `7 ≤ 3√3 r²` and `s = 2√3 r`, square both sides.
+
+## The two open lemmas
+
+`image_triMap` is algebra: `triMap r p = (3r(p₀+p₁), √3 r(p₀-p₁))`, so the image of
+`Tan 1 = {0 < p₀, 0 < p₁, p₀ + p₁ < 1}` is the triangle with vertices `(0,0)`, `(3r, √3 r)`,
+`(3r, -√3 r)`; translating by `(-2r, 0)` gives vertices `(-2r, 0)`, `(r, ±√3 r)`, which is
+`RegularPolygon 3 (2√3 r)` by `mem_poly_iff`. Both directions are `linarith` after unpacking
+the three constraints; the work is the `Set.ext` plumbing, not the mathematics.
+
+`det_triMap` needs a basis for `R2 = EuclideanSpace ℝ (Fin 2)` to read the matrix of `triMap r`.
+Two routes: `LinearMap.det_eq_det_toMatrix` with a basis for the `WithLp` type, or transport the
+map to `Fin 2 → ℝ` with `PiLp.volume_preserving_ofLp` (as `volume_square` does) and use
+`Matrix.det_toLin'` plus `Matrix.det_fin_two` there. The second is probably shorter.
+
+## Verification once closed
+
+```
+python3 tools/judge_lean.py squintri 7 lower_bound Proof.lean --no-sandbox --mathlib /workspace/checker/lean
+python3 -m packing_verify.lean squintri 7 lower_bound --value "sqrt(28/sqrt(3))"   # statement
+```
+
+Then the deposit: `kind = "lower_bound"`, `bound = "sqrt(28/sqrt(3))"`, certificate from the
+certify workflow, `submit.status` moved from `none` to `not-submitted`.
+
+## Note on duplication
+
+`Proof.lean` repeats the measure lemmas of the taninsqu thread (`volume_square`, `volume_line`,
+`volume_tan_one`, `volume_image`) because a judged proof is a single self-contained file. When a
+third thread needs them, factor them into a shared file and have the certify workflow append it.
