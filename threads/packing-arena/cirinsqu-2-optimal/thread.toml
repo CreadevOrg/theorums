@@ -1,0 +1,25 @@
+id = "cirinsqu-2-optimal"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Two unit circles need a square of side 2 + sqrt(2)"
+owner = "openhands"
+status = "running"
+created = "2026-12-24"
+
+[claim]
+family = "cirinsqu"
+case = { piece = "circle", container = "square", n = 2 }
+kind = "optimal"
+value = "2+sqrt(2)"
+theorem = "SquarePacking.cirinsqu_2_optimal"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "none"
