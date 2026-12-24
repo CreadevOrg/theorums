@@ -4,16 +4,20 @@ The area bound: `n ≤ (√3/4) s²`, at `n = 7` giving `s ≥ √(28/√3) = 4.
 record `4 + 2/√3 = 5.1547`, and deliberately so: the point is the measure of the container,
 which every route to the record needs. See `docs/prd-squintri-7.md` for the options.
 
-## State: compiles, two lemmas open
+## State: proved and judged
 
-`Proof.lean` compiles. Everything is proved except two lemmas, both marked `sorry`:
+`Proof.lean` has no `sorry`. `judge_lean.py squintri 7 lower_bound Proof.lean --value
+"sqrt(28/sqrt(3))"` returns accepted, checked by all six checkers (default, paranoid, con-leche,
+con-ron, lean4lean, nanoda); the verdict is in `receipts/judge.json`.
 
-```
-det_triMap   LinearMap.det (triMap r) = -6 * √3 * r ^ 2
-image_triMap shift !₂[-2r, 0] '' (triMap r '' Tan 1) = RegularPolygon 3 (2 * √3 * r)
-```
+The two lemmas that were open, now proved:
 
-Proved, given those two:
+* `det_triMap`: read the matrix in `EuclideanSpace.basisFun (Fin 2) ℝ` (an `OrthonormalBasis`,
+  `.toBasis` to pass it to `LinearMap.det_toMatrix`), where it is `[[3r, 3r], [√3 r, -√3 r]]`.
+* `image_triMap`: `Set.ext`; forward by `nlinarith` on the three constraints, backward with the
+  explicit witness `p = ((q₀ + 2r + q₁√3)/6r, (q₀ + 2r - q₁√3)/6r)`.
+
+The rest:
 
 * `mem_poly_iff`: the polygon as three half-planes.
 * `volume_polygon`: `volume (RegularPolygon 3 (2√3 r)) = ofReal (3√3 r²)`, from

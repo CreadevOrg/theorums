@@ -25,3 +25,27 @@ Each discovery is a thread under `threads/<project>/<id>/`. Everything a machine
 
 Write `projects/<project>/{check,judge,submit,publish}.py` with `run(folder, manifest, ...)`,
 add the project name to `PROJECTS` in `tools/theorums.py`, and document it in its README.
+
+## Environment
+
+`/tmp` is wiped between sessions; install nothing there. `$HOME/.elan` and `/workspace` survive.
+
+The Lean toolchain disappears when the container is rebuilt while `/workspace/checker/lean`
+keeps its 7 GB of Mathlib artifacts. Reinstall only the toolchain, not Mathlib:
+
+```sh
+curl -sSfL -o elan.tar.gz https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz
+tar xzf elan.tar.gz && ./elan-init -y --default-toolchain none
+export PATH=$HOME/.elan/bin:$PATH   # `lake` then fetches leanprover/lean4:v4.37.1
+```
+
+Compile a proof with `cp Proof.lean /workspace/checker/lean/X.lean && cd /workspace/checker/lean && lake env lean X.lean`.
+Judge it in the background, never in the foreground, because the six checkers take minutes:
+
+```sh
+cd /workspace/checker && nohup python3 tools/judge_lean.py squintri 7 lower_bound PROOF \
+  --value "sqrt(28/sqrt(3))" --no-sandbox --mathlib /workspace/checker/lean > /workspace/judge.log 2>&1 &
+```
+
+`--value` is required for `lower_bound` (the statement is not the record's), and optional for
+`arrangement` and `optimal`.

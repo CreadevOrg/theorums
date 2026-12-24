@@ -285,31 +285,63 @@ theorem mem_poly_iff (side : ℝ) (p : R2) :
 /-- The linear map taking the standard triangle to the triangle of inradius `r`. -/
 noncomputable def triMap (r : ℝ) : R2 →ₗ[ℝ] R2 where
   toFun p := !₂[3 * r * (p 0 + p 1), √3 * r * (p 0 - p 1)]
-  map_add' := by
-    intro a b
-    ext i <;> fin_cases i <;> simp only [PiLp.add_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one] <;> ring
-  map_smul' := by
-    intro c a
-    ext i <;> fin_cases i <;> simp only [PiLp.smul_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, smul_eq_mul, RingHom.id_apply] <;> ring
+  map_add' := by intro a b; ext i <;> fin_cases i <;> simp <;> ring
+  map_smul' := by intro c a; ext i <;> fin_cases i <;> simp <;> ring
 
 /-- Its determinant: the area of the triangle is `6√3 r²` times the area of the standard one. -/
 theorem det_triMap (r : ℝ) : LinearMap.det (triMap r) = -6 * √3 * r ^ 2 := by
-  sorry
+  rw [← LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis, Matrix.det_fin_two]
+  simp only [LinearMap.toMatrix_apply, OrthonormalBasis.coe_toBasis_repr_apply,
+    EuclideanSpace.basisFun_repr, OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply]
+  simp [triMap]
+  ring
 
 /-- The image of the standard triangle, moved left by `2r`, is the triangle of inradius `r`. -/
 theorem image_triMap (r : ℝ) (hr : 0 < r) :
     shift !₂[-(2 * r), 0] '' (triMap r '' Tan 1) = RegularPolygon 3 (2 * √3 * r) := by
-  sorry
+  have h3 : (√3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h3p : (0 : ℝ) < √3 := Real.sqrt_pos.2 (by norm_num)
+  have hR : 2 * √3 * r / (2 * Real.tan (Real.pi / 3)) = r := by
+    rw [Real.tan_pi_div_three]; field_simp
+  ext q
+  constructor
+  · rintro ⟨x, ⟨p, hp, rfl⟩, rfl⟩
+    rw [shift_apply]
+    simp only [Tan, mem_ofPred_eq] at hp
+    obtain ⟨hp1, hp2, hp3⟩ := hp
+    rw [mem_poly_iff, hR]
+    simp [triMap]
+    refine ⟨?_, ?_, ?_⟩
+    · ring_nf
+      nlinarith [mul_lt_mul_of_pos_left hp3 hr]
+    · ring_nf
+      rw [h3]
+      nlinarith [hr, hp1, hp2, hp3]
+    · ring_nf
+      rw [h3]
+      nlinarith [hr, hp1, hp2, hp3]
+  · intro hq
+    rw [mem_poly_iff, hR] at hq
+    obtain ⟨h0, h1, h2⟩ := hq
+    refine ⟨triMap r !₂[(q 0 + 2 * r + q 1 * √3) / (6 * r),
+      (q 0 + 2 * r - q 1 * √3) / (6 * r)], ⟨_, ?_, rfl⟩, ?_⟩
+    · rw [Tan]
+      simp only [mem_ofPred_eq, Matrix.cons_val_zero, Matrix.cons_val_one]
+      refine ⟨?_, ?_, ?_⟩ <;> (field_simp; nlinarith [hr, h3, h3p])
+    · rw [shift_apply]
+      ext i
+      fin_cases i <;> simp [triMap] <;> field_simp <;> nlinarith [h3, hr]
 
 /-- The area of the triangle of side `s = 2√3 r`. -/
 theorem volume_polygon (r : ℝ) (hr : 0 < r) :
     volume (RegularPolygon 3 (2 * √3 * r)) = ENNReal.ofReal (3 * √3 * r ^ 2) := by
+  have h3p : (0 : ℝ) < √3 := Real.sqrt_pos.2 (by norm_num)
+  have hpos : (0 : ℝ) < 6 * √3 * r ^ 2 := by positivity
+  have habs : |LinearMap.det (triMap r)| = 6 * √3 * r ^ 2 := by
+    rw [det_triMap, abs_of_neg (by linarith)]
+    ring
   rw [← image_triMap r hr, volume_image, MeasureTheory.Measure.addHaar_image_linearMap,
-    det_triMap, volume_tan_one]
-  rw [abs_of_neg (by nlinarith [Real.sqrt_pos.2 (by norm_num : (0:ℝ) < 3)])]
-  rw [← ENNReal.ofReal_mul (by positivity)]
+    habs, volume_tan_one, ← ENNReal.ofReal_mul (le_of_lt hpos)]
   congr 1
   ring
 
@@ -330,8 +362,9 @@ theorem polygon_empty_of_nonpos {s : ℝ} (hs : s ≤ 0) : RegularPolygon 3 s = 
   intro hp
   rw [mem_poly_iff] at hp
   obtain ⟨h0, h1, h2⟩ := hp
-  have htan : 0 < Real.tan (Real.pi / 3) := Real.tan_pos_of_pos_of_lt_pi_div_two (by norm_num)
-    (by nlinarith [Real.pi_pos])
+  have htan : 0 < Real.tan (Real.pi / 3) := by
+    rw [Real.tan_pi_div_three]
+    exact Real.sqrt_pos.2 (by norm_num)
   have hd : (0:ℝ) < 2 * Real.tan (Real.pi / 3) := by linarith
   have hr : s / (2 * Real.tan (Real.pi / 3)) ≤ 0 := div_nonpos_of_nonpos_of_nonneg hs hd.le
   linarith
@@ -341,28 +374,36 @@ theorem squintri_7_lower_bound :
       {s : ℝ | Nonempty (Packing 7 (Square 1) (RegularPolygon 3 s))} := by
   rintro s ⟨q⟩
   have hs : 0 < s := by
-    by_contra h
-    push_neg at h
-    have hemp : RegularPolygon 3 s = ∅ := polygon_empty_of_nonpos h.le
-    have hsub : q.embeddings 0 '' Square 1 ⊆ (∅ : Set R2) := by
-      rw [← hemp]; exact q.inside 0
-    have hne : (q.embeddings 0 '' Square 1).Nonempty :=
-      ⟨_, mem_image_of_mem _ (by simp [Square])⟩
-    exact hne.ne_empty (Set.eq_empty_iff_forall_not_mem.1 rfl ▸ rfl)
+    rcases lt_or_ge 0 s with hlt | hle
+    · exact hlt
+    · exfalso
+      have hemp : RegularPolygon 3 s = ∅ := polygon_empty_of_nonpos hle
+      have hsub : q.embeddings 0 '' Square 1 ⊆ (∅ : Set R2) := by
+        rw [← hemp]; exact q.inside 0
+      have hpt : (!₂[(1 : ℝ) / 2, 1 / 2] : R2) ∈ Square 1 := by
+        simp [Square]
+        norm_num
+      have hne : (q.embeddings 0 '' Square 1).Nonempty := ⟨_, mem_image_of_mem _ hpt⟩
+      rw [Set.subset_empty_iff] at hsub
+      rw [hsub] at hne
+      exact hne.ne_empty rfl
   set r : ℝ := s / (2 * √3) with hrdef
   have hr : 0 < r := by rw [hrdef]; positivity
-  have hside : 2 * √3 * r = s := by rw [hrdef]; field_simp; ring
+  have hside : 2 * √3 * r = s := by rw [hrdef]; field_simp
   have h := area_le q
-  rw [hside, volume_square, volume_polygon r hr] at h
+  rw [← hside, volume_square, volume_polygon r hr] at h
   have h7 : (7 : ℝ) ≤ 3 * √3 * r ^ 2 := by
     have h' : ENNReal.ofReal (7 : ℝ) ≤ ENNReal.ofReal (3 * √3 * r ^ 2) := by
       simpa [ENNReal.ofReal_one, mul_one] using h
     exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h'
-  rw [Real.sqrt_le_iff]
-  constructor
-  · have hs2 : s ^ 2 = 12 * r ^ 2 := by rw [← hside]; ring
+  have hsq : 28 / √3 ≤ s ^ 2 := by
+    have h3 : (√3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    have hs2 : s ^ 2 = 12 * r ^ 2 := by
+      rw [← hside]
+      nlinarith [h3]
     rw [hs2, div_le_iff₀ (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 3))]
     nlinarith [h7]
-  · linarith
+  calc √(28 / √3) ≤ √(s ^ 2) := Real.sqrt_le_sqrt hsq
+    _ = s := Real.sqrt_sq hs.le
 
 end SquarePacking

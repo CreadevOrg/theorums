@@ -1,0 +1,21 @@
+name: certify squintri-7-lower-bound
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging]
+    paths:
+      - threads/packing-arena/squintri-7-lower-bound/Proof.lean
+      - .github/workflows/certify-squintri-7-lower-bound.yml
+jobs:
+  certify:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: squintri
+      n: 7
+      kind: lower_bound
+      bound: sqrt(28/sqrt(3))
+      proof: threads/packing-arena/squintri-7-lower-bound/Proof.lean

@@ -168,3 +168,6 @@ works too and is exact as a rational). Certificate from the certify workflow, sa
 ## Log
 
 * 2026-12-23: arrangement proved and judged; PRD written; C started.
+* 2026-12-24: C proved and judged. `volume_polygon` closes through
+  `EuclideanSpace.basisFun (Fin 2) ℝ` and `LinearMap.det_toMatrix`, so M1 is done and the
+  measure of the container is available to A and B.
