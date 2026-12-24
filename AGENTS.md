@@ -54,3 +54,13 @@ cd /workspace/checker && nohup python3 tools/judge_lean.py squintri 7 lower_boun
 
 `--value` is required for `lower_bound` (the statement is not the record's), and optional for
 `arrangement` and `optimal`.
+
+## Lean traps found so far
+
+* `set r := ... with hr` where the term contains `Real.tan` leaves a nonlinear hypothesis in the
+  context and `linarith` silently gives up. `clear hr` once the value has been used.
+* `!₂[x, y]` is a `WithLp`, so its coordinates do not reduce on their own. After a rewrite with
+  `mem_shift_square`, add `simp only [Matrix.cons_val_zero, Matrix.cons_val_one]`.
+* Boundary points need a limit: to get a bound at the edge of a square, evaluate at distance `d`
+  inside and take `d → 0` (`le_of_forall_pos_le_add`, or `by_contra` with an explicit `min`).
+* `Real.sqrt_lt'` is an `↔`; for `√3 < 2` use `nlinarith [Real.sq_sqrt ..., Real.sqrt_pos.2 ...]`.

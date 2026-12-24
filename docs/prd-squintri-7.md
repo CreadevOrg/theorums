@@ -107,7 +107,10 @@ So route A splits cleanly:
   **Proved**, see `docs/proof-row-bound.md`: no compaction is needed, only that at any height the
   squares meeting the line have disjoint unit horizontal intervals, and that the counts in
   successive unit windows, `3, 2, 1, 0, ...`, sum to 6. Not submittable on its own, because the
-  statement allows rotations; the Lean formalisation is the next piece of work.
+  statement allows rotations. Formalisation is half done in
+  `threads/packing-arena/squintri-7-row-bound/`: `count_le`, the measure argument that a window
+  holds at most as many squares as the cross-section is long, compiles, and what remains is the
+  two edge bounds, the four windows with capacities 3, 2, 1, 0, and the final `7 ≤ 6`.
 * **A2, rotations at n = 7.** Show that turning a square cannot beat `4 + 2/√3`. This is the crux
   and the part Hosono's method presumably settled by search.
 
