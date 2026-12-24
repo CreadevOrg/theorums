@@ -1,4 +1,14 @@
-import Mathlib
+/-
+Two unit circles in a tan of leg s need s at least 2 + 2*sqrt(2).
+-/
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Geometry.Euclidean.Volume.Measure
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Set Metric
 open scoped NNReal
