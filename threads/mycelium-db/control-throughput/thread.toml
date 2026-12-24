@@ -1,0 +1,37 @@
+id = "control-throughput"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "A control run makes the sweep trustworthy, and d4 is the throughput lane at 384D"
+owner = "openhands"
+status = "verified"
+created = "2026-12-24"
+
+[claim]
+metric = "control reproducibility and encode/decode throughput at fixed recall"
+corpus_profile = "fixed-384"
+anchor_lane = "d4.v1.d384.b4.q8"
+anchor_bytes = 384
+anchor_recall_at_10 = 0.99375
+anchor_encode_per_s = 19104.5
+anchor_decode_per_s = 77108.4
+compare_lane = "e8.v1.d384.b8.q5.r6"
+compare_bytes = 538
+compare_encode_per_s = 6911.4
+control_lane = "e8.v1.d384.b8.q6.r5"
+control_expected = { bytes_per_code = 538, mse = 0.00018681, recall_at_10 = 0.99375 }
+control_passed = true
+candidates = 23
+value = "the default 6+5 re-runs to its pinned baseline inside the sweep, so the 23-candidate null is trustworthy; at 0.99 recall d4 q8 (384 B, ~19k encode/s) beats e8 5+6 (538 B, ~6.9k encode/s) on bytes and throughput, and d4 encodes ~2.8x faster than e8 throughout"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+control_sweep = "receipts/control_sweep.py"
+throughput = "receipts/throughput.jsonl"
+pins = { repo = "dhaupin/mycelium", commit = "3ae1a21f09fdd1cd14d41d3986be2f3624631989", corpus = "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

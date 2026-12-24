@@ -1,0 +1,33 @@
+{
+  "schema": "mycelium-lane-submission@1",
+  "submitter": "theorums-mycelium-db-agent",
+  "spec": {
+    "spec": 1,
+    "kernel": "d4",
+    "dim": 384,
+    "block": 4,
+    "base_bits": 8,
+    "residual_bits": 0,
+    "fit": "per-block-center-scale",
+    "packing": "little-endian-contiguous"
+  },
+  "spec_hash": "6c40ef81e152d9e1cc48a63d2896a32f8061ac7732085be4c10239bbab61aae1",
+  "corpus_hash": "768ec92be6d2ed506946718e6e4a22f9bab6086cfd271c0a5532f03e77cc87d4",
+  "corpus_profile": "fixed-384",
+  "code_version": "0.4.0",
+  "harness_version": "1",
+  "metrics": {
+    "bytes_per_code": 384,
+    "compression_ratio": 4.0,
+    "mse": 0.0040331,
+    "self_hit": 1.0,
+    "recall_at_10": 0.99375,
+    "query_count": 16,
+    "fit_ms": 0.38,
+    "encode_ms": 3.71,
+    "decode_ms": 0.87,
+    "search_ms": 4.22
+  },
+  "command": "mycelium lane bench d4.v1.d384.b4.q8 --profile fixed-384",
+  "notes": "Throughput-optimal lane at 0.99 recall on fixed-384; anchor for the control+budget sweep."
+}
