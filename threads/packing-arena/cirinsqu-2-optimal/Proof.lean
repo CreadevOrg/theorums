@@ -202,10 +202,17 @@ theorem cirinsqu_2_optimal :
   · intro i j hij
     fin_cases i <;> fin_cases j <;> simp_all [hdisj, disjoint_comm]
   · intro i
+    have hs : (0:ℝ) ≤ √2 := Real.sqrt_nonneg 2
     fin_cases i
-    · simpa using addLeft_subset_square (v := v0) (by rw [hv00]) (by rw [hv00]; linarith)
-        (by rw [hv01]) (by rw [hv01]; linarith)
-    · simpa using addLeft_subset_square (v := v1) (by rw [hv10]; linarith) (by rw [hv10])
-        (by rw [hv11]; linarith) (by rw [hv11])
+    · have h1 : 1 ≤ v0 0 := by rw [hv00]
+      have h2 : v0 0 + 1 ≤ 2 + √2 := by rw [hv00]; linarith
+      have h3 : 1 ≤ v0 1 := by rw [hv01]
+      have h4 : v0 1 + 1 ≤ 2 + √2 := by rw [hv01]; linarith
+      simpa using addLeft_subset_square (v := v0) h1 h2 h3 h4
+    · have h1 : 1 ≤ v1 0 := by rw [hv10]; linarith
+      have h2 : v1 0 + 1 ≤ 2 + √2 := by rw [hv10]; linarith
+      have h3 : 1 ≤ v1 1 := by rw [hv11]; linarith
+      have h4 : v1 1 + 1 ≤ 2 + √2 := by rw [hv11]; linarith
+      simpa using addLeft_subset_square (v := v1) h1 h2 h3 h4
 
 end SquarePacking
