@@ -4,8 +4,8 @@
   "payload": "threads/mycelium-db/t42b-repro/proposal.json",
   "report": "threads/mycelium-db/t42b-repro/report.json",
   "repo": "/workspace/mycelium",
-  "head": "8f087c32d6352b8919335032c318f034d3313314",
-  "pin": "8f087c32d6352b8919335032c318f034d3313314",
+  "head": "1d8b33ee4b2ec085490c57f6c36aef533277e276",
+  "pin": "1d8b33ee4b2ec085490c57f6c36aef533277e276",
   "validator": {
     "valid": true,
     "status": "reproduced",

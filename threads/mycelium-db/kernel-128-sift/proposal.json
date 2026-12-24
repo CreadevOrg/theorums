@@ -1,0 +1,36 @@
+{
+  "schema": "mycelium-lane-submission@1",
+  "submitter": "theorums-mycelium-db-agent",
+  "spec": {
+    "spec": 1,
+    "kernel": "d4",
+    "dim": 128,
+    "block": 4,
+    "base_bits": 8,
+    "residual_bits": 0,
+    "fit": "per-block-center-scale",
+    "packing": "little-endian-contiguous"
+  },
+  "spec_hash": "d47437bdb2555067c0e98a4c907219f215cb239eb9508ef597d2c4b1e460fa6b",
+  "corpus_hash": "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788",
+  "code_version": "0.4.0",
+  "harness_version": "1",
+  "metrics": {
+    "bytes_per_code": 128,
+    "compression_ratio": 4.0,
+    "mse": 0.00631983,
+    "self_hit": 1.0,
+    "fit_ms": 0.22,
+    "encode_ms": 6.13,
+    "decode_ms": 1.8,
+    "search_ms": 2.14
+  },
+  "command": "python -m experiments.lane_sweep --force",
+  "notes": "Low-byte 128D kernel point; wins real SIFT recall at matched bytes.",
+  "evidence": {
+    "recall_at_10": {
+      "sift_128_train2000_q300": 0.9893
+    },
+    "e8_4plus4_sift": 0.984
+  }
+}

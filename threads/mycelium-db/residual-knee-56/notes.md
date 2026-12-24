@@ -82,3 +82,10 @@ effect is consistent across all three seeds; the text corpus is a single determi
 The recall-optimal base keeps falling as the budget grows: `low-base-e8-48` tests base 4 at
 101 B. The 5..8 grid boundary is where the interesting base lives; a wider base 2..8 sweep is
 the obvious follow-up.
+
+## Update (third corpus)
+
+`wide-base-3corpora` widens the base to 2..8 and adds a fetched AG News corpus. On text the
+5+6 ≥ 6+5 result holds on AG News too (0.9985 vs 0.9983), but on digits the low-base 3+8 wins
+at 93 B, so 5+6 is the text-optimal split, not a universal one. The claim in this thread is
+unchanged and reproduced; the third corpus only narrows where it applies.

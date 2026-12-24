@@ -18,7 +18,7 @@ value = "e8 4+8 matches 7+5's 101 B and beats it on recall@10 on both real corpo
 [verify]
 adapter = "arena"
 receipt = "receipts/check.json"
-pins = { repo = "dhaupin/mycelium", commit = "8f087c32d6352b8919335032c318f034d3313314", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+pins = { repo = "dhaupin/mycelium", commit = "1d8b33ee4b2ec085490c57f6c36aef533277e276", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
 
 [submit]
 adapter = "arena"

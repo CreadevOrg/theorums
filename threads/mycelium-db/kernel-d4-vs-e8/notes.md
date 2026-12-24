@@ -79,3 +79,10 @@ conclusion.
 `abandoned` — the hypothesis is refuted, not the thread. The useful output is negative: a
 kernel swap is not a free frontier step, and the MSE harness and recall disagree about which
 kernel is better at low bytes. The constructive follow-up is `low-base-e8-48`.
+
+## Update (128D real recall)
+
+`kernel-128-sift` answers the 128D recall question this thread left open, on real SIFT-128:
+d4 q8 (128 B) scores 0.9893 vs e8 4+4 (134 B) 0.9840, so d4 wins at matched low bytes, and e8
+takes over above ~150 B. The 128D conclusion is the same crossover as 64D; there is no universal
+kernel dominance in either direction.

@@ -1,0 +1,27 @@
+id = "second-text-agnews"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "A fetched second text corpus (AG News): 5+6 >= 6+5 at 93 B holds, but the low-base 4+8 win does not extend to it"
+owner = "openhands"
+status = "verified"
+created = "2026-12-24"
+
+[claim]
+metric = "recall@10"
+baseline_lane = "e8.v1.d64.b8.q6.r5"
+candidate_lane = "e8.v1.d64.b8.q5.r6"
+bytes_per_code = { baseline = 93, candidate = 93, delta = 0 }
+recall_at_10 = { agnews_baseline = 0.9983, agnews_candidate = 0.9985, repo_baseline = 0.9997, repo_candidate = 1.0000, digits_baseline = 0.9902, digits_candidate = 0.9913 }
+recall_at_10_101b = { agnews_7plus5 = 0.9995, agnews_4plus8 = 0.9992 }
+value = "on AG News, 5+6 >= 6+5 at 93 B (0.9985 vs 0.9983), corroborating the text result; at 101 B 7+5 (0.9995) edges 4+8 (0.9992), so the low-base win is not universal"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "1d8b33ee4b2ec085490c57f6c36aef533277e276", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", repo_text_corpus = "b1d888f4c453f8f558c0e441fbc48faba1e08ec86b5d6572d5f9524e8087c7f4", agnews_corpus = "b070c420179cac42d02abf536cb0c818c10faaafdc5627cd0520df799ee20153", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

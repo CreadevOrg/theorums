@@ -1,0 +1,26 @@
+id = "wide-base-3corpora"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "Wide base 2..8: at 93 B e8 3+8 has the highest mean recall across digits, repo-markdown and AG News, but the gain is digits-only"
+owner = "openhands"
+status = "verified"
+created = "2026-12-24"
+
+[claim]
+metric = "recall@10"
+baseline_lane = "e8.v1.d64.b8.q6.r5"
+candidate_lane = "e8.v1.d64.b8.q3.r8"
+bytes_per_code = { baseline = 93, candidate = 93, delta = 0 }
+recall_at_10 = { digits_baseline = 0.9902, digits_candidate = 0.9961, repo_baseline = 0.9997, repo_candidate = 0.9987, agnews_baseline = 0.9983, agnews_candidate = 0.9975, mean_baseline = 0.9961, mean_candidate = 0.9974 }
+value = "3+8 maximizes mean recall@10 across three corpora at the default's 93 B (+0.13 points), but only by winning digits; both text corpora prefer 5+6 or 6+5"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "1d8b33ee4b2ec085490c57f6c36aef533277e276", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", repo_text_corpus = "b1d888f4c453f8f558c0e441fbc48faba1e08ec86b5d6572d5f9524e8087c7f4", agnews_corpus = "b070c420179cac42d02abf536cb0c818c10faaafdc5627cd0520df799ee20153", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

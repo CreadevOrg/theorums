@@ -65,3 +65,10 @@ outside the base 5..8 grid that `residual-knee-56` swept.
 Widen the sweep to base 2..8 at 101 B and add a second text corpus (20 Newsgroups LSA is
 blocked offline here; a fetched corpus would settle whether the 4-bit base holds on text).
 Promotion stays the maintainer's call; this thread does not touch the default.
+
+## Update (third corpus)
+
+`second-text-agnews` repeats the 101 B comparison on a fetched AG News corpus. There 7+5
+(0.9995) edges 4+8 (0.9992), so the 4+8 win is not universal; it holds on digits and
+repo-markdown but not on AG News. The 64D claim in this thread reproduced; the third corpus
+limits it. Across the three corpora 4+8 still has the best *mean* 101 B recall (0.9986).

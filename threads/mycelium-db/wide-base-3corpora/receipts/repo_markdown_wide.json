@@ -1,0 +1,95 @@
+{
+  "schema": "mycelium-lane-real-recall@1",
+  "generated_at": "2026-12-24T00:39:21.105437+00:00",
+  "code_version": "0.4.0",
+  "corpus": {
+    "source": "repository-markdown",
+    "documents": 2225,
+    "dim": 64,
+    "modality": "text-lsa",
+    "sha256": "1aa3cb609184d40f86a12a71326f79c677a36e68b865e4a694db5fcb461a5907",
+    "files": 101,
+    "train": 900,
+    "queries": 300
+  },
+  "lanes": [
+    {
+      "lane_id": "e8.v1.d64.b8.q3.r8",
+      "bytes_per_code": 93,
+      "mse": 4.04e-06,
+      "recall_at_10": 0.998667
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q4.r7",
+      "bytes_per_code": 93,
+      "mse": 3.02e-06,
+      "recall_at_10": 0.999333
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q5.r6",
+      "bytes_per_code": 93,
+      "mse": 2.75e-06,
+      "recall_at_10": 1.0
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q6.r5",
+      "bytes_per_code": 93,
+      "mse": 2.71e-06,
+      "recall_at_10": 0.999667
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q2.r8",
+      "bytes_per_code": 85,
+      "mse": 2.911e-05,
+      "recall_at_10": 0.995667
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q3.r7",
+      "bytes_per_code": 85,
+      "mse": 1.632e-05,
+      "recall_at_10": 0.996667
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q2.r7",
+      "bytes_per_code": 77,
+      "mse": 0.00011871,
+      "recall_at_10": 0.993333
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q4.r8",
+      "bytes_per_code": 101,
+      "mse": 7.4e-07,
+      "recall_at_10": 0.999333
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q5.r5",
+      "bytes_per_code": 85,
+      "mse": 1.172e-05,
+      "recall_at_10": 0.998
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q3.r6",
+      "bytes_per_code": 77,
+      "mse": 6.777e-05,
+      "recall_at_10": 0.996667
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q4.r4",
+      "bytes_per_code": 69,
+      "mse": 0.00024444,
+      "recall_at_10": 0.990667
+    },
+    {
+      "lane_id": "d4.v1.d64.b4.q7",
+      "bytes_per_code": 56,
+      "mse": 0.00038645,
+      "recall_at_10": 0.989
+    },
+    {
+      "lane_id": "d4.v1.d64.b4.q8",
+      "bytes_per_code": 64,
+      "mse": 9.605e-05,
+      "recall_at_10": 0.995333
+    }
+  ]
+}
