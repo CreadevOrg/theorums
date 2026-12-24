@@ -24,6 +24,18 @@
       "issue": 1,
       "url": "https://github.com/dhaupin/mycelium/pull/238",
       "title": "control+budget sweep so negative results are evidence"
+    },
+    {
+      "number": 239,
+      "issue": null,
+      "url": "https://github.com/dhaupin/mycelium/pull/239",
+      "title": "agent preflight, schema print, spec constructors, golden guard"
+    },
+    {
+      "number": 240,
+      "issue": null,
+      "url": "https://github.com/dhaupin/mycelium/pull/240",
+      "title": "move macOS off the per-commit path and bound the release lanes"
     }
   ],
   "issues": [
@@ -155,6 +167,14 @@
       "edge": "staging advanced during one session (3ae1a21 -> cc0ed05d, PR #234) while a thread pinned 3ae1a21; a pin by branch would have silently changed the harness mid-run.",
       "observed": "origin/staging moved to cc0ed05d; the PR base and mergeable state changed during the session.",
       "fix": "Keep pin-by-commit as the rule and surface the resolved staging head in every report header so a reader sees the harness moved."
+    },
+    {
+      "id": "AP-15",
+      "area": "ci",
+      "severity": "high",
+      "edge": "A job that never gets a runner sits queued; timeout-minutes does not fire while queued, so a scarce macOS pool blocks every PR.",
+      "observed": "native-wheel-matrix (macos-latest) stayed queued long after the other jobs finished on PRs #236/#237/#238.",
+      "fix": "Keep scarce runners off the per-commit path: build macOS nightly and on demand, and bound release/publish lanes (PR #240)."
     }
   ],
   "worked": [
@@ -193,6 +213,11 @@
     {
       "rank": 5,
       "action": "Explicit Node setup for the conformance job (AP-11) and a PR template targeting staging (AP-9).",
+      "effort": "small"
+    },
+    {
+      "rank": 6,
+      "action": "Keep scarce runners off the per-commit path; macOS nightly + on demand (AP-15, PR #240).",
       "effort": "small"
     }
   ]

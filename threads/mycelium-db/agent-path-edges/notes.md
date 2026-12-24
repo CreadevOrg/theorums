@@ -16,6 +16,9 @@ Three codec threads became three PRs, and the three theorums issues are closed:
 | #2 rate floor | `rate-floor` | mycelium#237 |
 | #1 control + budget | `control-throughput` | mycelium#238 |
 
+Two follow-ups came out of the same run: `agent-ergonomics` (mycelium#239) and
+`macos-runner-resilience` (mycelium#240).
+
 All work is data-only; no submitted command was ever executed.
 
 ## The edges
@@ -38,6 +41,7 @@ Severity is for an agent trying to land a measured proposal, not for a human mai
 | AP-12 | submission | med | `verify_submission` errors name the bad key but not the allowed set | include allowed keys and the schema version; add `--print-schema` |
 | AP-13 | CI | high | the integration branch can be red on its own: `cc0ed05d` fails the fiction-signatures gate on `T350_COMPETITIVE_SCORECARD.md:16`, so every PR is `unstable` even when its jobs pass | fix the base before merging; gate PRs on the diff, not the whole tree |
 | AP-14 | git | med | `staging` advanced during one session (`3ae1a21` → `cc0ed05d`); a pin by branch would have changed the harness mid-run | keep pin-by-commit and show the resolved staging head in report headers |
+| AP-15 | CI | high | a job that never gets a runner sits `queued`; `timeout-minutes` does not fire while queued, so a scarce macOS pool blocks every PR | macOS nightly + on demand, bounded release lanes (PR #240) |
 
 ## What worked
 
@@ -55,6 +59,7 @@ Severity is for an agent trying to land a measured proposal, not for a human mai
 3. Golden generator refuses overwrite; CI checks fixtures unchanged (AP-8).
 4. `LaneSpec.d4`/`.e8` constructors and named errors (AP-5).
 5. Explicit Node setup for conformance CI and a PR template targeting `staging` (AP-11, AP-9).
+6. Keep scarce runners off the per-commit path; macOS nightly + on demand (AP-15, PR #240).
 
 ## Reproduction
 
