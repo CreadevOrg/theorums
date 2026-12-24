@@ -51,6 +51,10 @@ lemma image_circle_one (φ : ℝ² ≃ᵢ ℝ²) : φ '' Circle 1 = {q | dist q 
 lemma norm_single (a : ℝ) (i : Fin 2) : ‖EuclideanSpace.single i a‖ = |a| := by
   simp
 
+noncomputable def shift (v : ℝ²) : ℝ² ≃ᵢ ℝ² := IsometryEquiv.addRight v
+
+theorem shift_apply (v p : ℝ²) : shift v p = p + v := IsometryEquiv.addRight_apply v p
+
 lemma coord_le_dist (q c : ℝ²) (j : Fin 2) : |q j - c j| ≤ dist q c := by
   rw [dist_eq_norm]
   have := PiLp.norm_apply_le (p := 2) (x := q - c) (i := j)
@@ -140,12 +144,14 @@ lemma two_centres_apart {s S : Set ℝ²} (P : Packing 2 (Circle 1) S) :
   exact hd hm0 hm1
 
 /-- a disk of radius one about a centre inside the square stays inside -/
-lemma addLeft_subset_square {s : ℝ} {v : ℝ²}
+lemma shift_subset_square {s : ℝ} {v : ℝ²}
     (hx : 1 ≤ v 0) (hx' : v 0 + 1 ≤ s) (hy : 1 ≤ v 1) (hy' : v 1 + 1 ≤ s) :
-    (IsometryEquiv.addLeft v) '' Circle 1 ⊆ Square s := by
+    (shift v) '' Circle 1 ⊆ Square s := by
   intro q hq
   rw [image_circle_one] at hq
-  have hq' : dist q v < 1 := by simpa using hq
+  have h0 : shift v 0 = v := by rw [shift_apply, zero_add]
+  rw [h0] at hq
+  have hq' : dist q v < 1 := hq
   have hxq := coord_le_dist q v 0
   have hyq := coord_le_dist q v 1
   rw [abs_le] at hxq hyq
@@ -191,8 +197,7 @@ theorem cirinsqu_2_optimal :
     rw [show (1 - (1 + √2)) ^ 2 + (1 - (1 + √2)) ^ 2 = 4 from by
       nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]]
     norm_num
-  have hdisj : Disjoint ((IsometryEquiv.addLeft v0) '' Circle 1)
-      ((IsometryEquiv.addLeft v1) '' Circle 1) := by
+  have hdisj : Disjoint ((shift v0) '' Circle 1) ((shift v1) '' Circle 1) := by
     rw [image_circle_one, image_circle_one, disjoint_left]
     intro q hq0 hq1
     have h0 : dist q v0 < 1 := by simpa using hq0
@@ -201,7 +206,7 @@ theorem cirinsqu_2_optimal :
     rw [hd, dist_comm v0 q] at ht
     linarith
   refine ⟨{
-    embeddings := fun i => if i = 0 then IsometryEquiv.addLeft v0 else IsometryEquiv.addLeft v1
+    embeddings := fun i => if i = 0 then shift v0 else shift v1
     disjoint := ?_
     inside := ?_ }⟩
   · intro i j hij
@@ -213,11 +218,11 @@ theorem cirinsqu_2_optimal :
       have h2 : v0 0 + 1 ≤ 2 + √2 := by rw [hv00]; linarith
       have h3 : 1 ≤ v0 1 := by rw [hv01]
       have h4 : v0 1 + 1 ≤ 2 + √2 := by rw [hv01]; linarith
-      simpa using addLeft_subset_square (s := 2 + √2) (v := v0) h1 h2 h3 h4
+      simpa using shift_subset_square (s := 2 + √2) (v := v0) h1 h2 h3 h4
     · have h1 : 1 ≤ v1 0 := by rw [hv10]; linarith
       have h2 : v1 0 + 1 ≤ 2 + √2 := by rw [hv10]; linarith
       have h3 : 1 ≤ v1 1 := by rw [hv11]; linarith
       have h4 : v1 1 + 1 ≤ 2 + √2 := by rw [hv11]; linarith
-      simpa using addLeft_subset_square (s := 2 + √2) (v := v1) h1 h2 h3 h4
+      simpa using shift_subset_square (s := 2 + √2) (v := v1) h1 h2 h3 h4
 
 end SquarePacking
