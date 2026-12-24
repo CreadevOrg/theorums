@@ -36,6 +36,8 @@ Severity is for an agent trying to land a measured proposal, not for a human mai
 | AP-10 | release | low | `changelog.d/` is empty though parallel PRs want fragments | adopt the fragment convention |
 | AP-11 | CI | med | the Python job runs pytest but does not set up Node; the conformance test skips without it, so a green run is not a gate | explicit `setup-node` for that job |
 | AP-12 | submission | med | `verify_submission` errors name the bad key but not the allowed set | include allowed keys and the schema version; add `--print-schema` |
+| AP-13 | CI | high | the integration branch can be red on its own: `cc0ed05d` fails the fiction-signatures gate on `T350_COMPETITIVE_SCORECARD.md:16`, so every PR is `unstable` even when its jobs pass | fix the base before merging; gate PRs on the diff, not the whole tree |
+| AP-14 | git | med | `staging` advanced during one session (`3ae1a21` → `cc0ed05d`); a pin by branch would have changed the harness mid-run | keep pin-by-commit and show the resolved staging head in report headers |
 
 ## What worked
 
@@ -47,6 +49,7 @@ Severity is for an agent trying to land a measured proposal, not for a human mai
 
 ## Recommendations, ranked
 
+0. Never leave the integration branch red; gate PRs on the diff (AP-13).
 1. `experiments.doctor` plus a schema error that lists allowed keys (AP-1, AP-3, AP-12).
 2. Deterministic metrics separate from timing (AP-6).
 3. Golden generator refuses overwrite; CI checks fixtures unchanged (AP-8).

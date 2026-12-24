@@ -1,14 +1,7 @@
 {
-  "schema": "mycelium-rate-floor-check@1",
-  "thread": "rate-floor",
+  "schema": "mycelium-agent-path-check@1",
+  "thread": "agent-path-edges",
   "status": "reproduced",
-  "profiles": [
-    "synthetic-64",
-    "fixed-64",
-    "fixed-128",
-    "fixed-384",
-    "fixed-768",
-    "digits-64"
-  ],
-  "mismatches": []
+  "findings": 14,
+  "incomplete": []
 }

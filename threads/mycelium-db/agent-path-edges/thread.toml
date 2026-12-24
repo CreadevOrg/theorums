@@ -8,11 +8,11 @@ created = "2026-12-24"
 
 [claim]
 metric = "contributor-path friction"
-findings = 12
+findings = 14
 prs = [236, 237, 238]
 issues_closed = [1, 2, 3]
-severity = { high = 4, medium = 7, low = 1 }
-value = "the data-only lane path works end to end, but a third-party agent hits 12 edges, four of them high severity: schema drift under a pin, missing deps, timing in reports, and numpy-sensitive fixtures"
+severity = { high = 5, medium = 8, low = 1 }
+value = "the data-only lane path works end to end, but a third-party agent hits 14 edges, five of them high severity: schema drift under a pin, missing deps, timing in reports, numpy-sensitive fixtures, and a red integration base"
 
 [verify]
 adapter = "agents"
