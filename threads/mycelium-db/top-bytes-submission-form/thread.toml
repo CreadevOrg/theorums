@@ -1,0 +1,22 @@
+id = "top-bytes-submission-form"
+project = "mycelium-db"
+kind = "theorem"
+title = "A delta submission preserves 98 of 182 code bytes on a residual bump and none on a base change"
+owner = "openhands"
+status = "verified"
+created = "2026-12-25"
+
+[claim]
+design = "mycelium-lane-delta-submission@1"
+invariant = "a residual increase preserves the top 98 of 182 code bytes only when kernel, block, dim, fit, packing and base_bits match"
+measured = { same_base_common_prefix = 98, base_change_common_prefix = 0, vectors = 16, code_bytes = [182, 198] }
+value = "a data-only delta form can accept 6+5 -> 6+6 and must refuse 6+5 -> 5+6; block framing would be needed to preserve the full base"
+refuted_by = "a same-base pair whose common prefix is unstable on the pinned corpus"
+
+[verify]
+adapter = "design"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "513e77ae", corpus = "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462" }
+
+[submit]
+status = "none"

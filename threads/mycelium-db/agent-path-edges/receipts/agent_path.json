@@ -42,6 +42,12 @@
       "issue": null,
       "url": "https://github.com/dhaupin/mycelium/pull/242",
       "title": "timing-free sweep report that is byte-comparable"
+    },
+    {
+      "number": 266,
+      "issue": null,
+      "url": "https://github.com/dhaupin/mycelium/pull/266",
+      "title": "fixed-128-lg profile and a pinned-hash guard on every profile"
     }
   ],
   "issues": [
@@ -189,7 +195,7 @@
       "severity": "high",
       "edge": "A registered profile's hash changed between pins (digits-64 fccc407a -> d86da8d), so a thread pinned to the old commit does not reproduce, and a number that names only the profile looks fixed but is not.",
       "observed": "residual-knee-56 pins digits_corpus fccc407a...; at f70edfa5 digits-64 hashes to d86da8d..., and its digits recall gap no longer reproduces.",
-      "fix": "pin the corpus hash in the submission and assert it; print the hash beside the profile name in reports."
+      "fix": "pin the corpus hash in the submission and assert it; print the hash beside the profile name in reports. Landed in PR #266: build_profile asserts every named digest and raises ProfileHashMismatch, and check_profiles() audits the set."
     }
   ],
   "worked": [
@@ -244,7 +250,8 @@
     "240": "f1b15466",
     "242": "89aa3aa5",
     "follow_up": "bcd2b214",
-    "staging_head": "f70edfa5",
-    "note": "weisync cherry-picked all six under T366-OPS-K28D6; bcd2b214 corrected the macOS comment: timeout-minutes bounds run time only."
+    "staging_head": "513e77ae",
+    "note": "weisync cherry-picked all six under T366-OPS-K28D6; bcd2b214 corrected the macOS comment: timeout-minutes bounds run time only. PR #266 (T402) added fixed-128-lg and ProfileHashMismatch.",
+    "266": "513e77ae"
   }
 }

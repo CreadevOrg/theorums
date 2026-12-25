@@ -1,0 +1,99 @@
+{
+  "schema": "mycelium-lane-sweep-evidence@1",
+  "pins": {
+    "repo": "dhaupin/mycelium",
+    "commit": "513e77ae",
+    "code_version": "0.4.0",
+    "harness_version": "1",
+    "numpy": "2.5.5",
+    "sklearn": "1.10.0"
+  },
+  "fixed_128_lg": {
+    "hash": "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462",
+    "train": 512,
+    "queries": 128,
+    "rows": [
+      {
+        "lane": "e8.v1.d128.b8.q6.r5",
+        "bytes": 182,
+        "mse": 5.12e-05,
+        "recall_at_10": 0.995313
+      },
+      {
+        "lane": "e8.v1.d128.b8.q5.r6",
+        "bytes": 182,
+        "mse": 5.101e-05,
+        "recall_at_10": 0.997656
+      },
+      {
+        "lane": "e8.v1.d128.b8.q6.r6",
+        "bytes": 198,
+        "mse": 1.205e-05,
+        "recall_at_10": 0.999219
+      },
+      {
+        "lane": "e8.v1.d128.b8.q7.r4",
+        "bytes": 182,
+        "mse": 5.628e-05,
+        "recall_at_10": 0.994531
+      },
+      {
+        "lane": "e8.v1.d128.b8.q4.r4",
+        "bytes": 134,
+        "mse": 0.00464374,
+        "recall_at_10": 0.974219
+      },
+      {
+        "lane": "d4.v1.d128.b4.q8",
+        "bytes": 128,
+        "mse": 0.00162421,
+        "recall_at_10": 0.979688
+      }
+    ]
+  },
+  "fixed_128": {
+    "hash": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6",
+    "train": 96,
+    "queries": 24,
+    "rows": [
+      {
+        "lane": "e8.v1.d128.b8.q6.r5",
+        "bytes": 182,
+        "mse": 4.708e-05,
+        "recall_at_10": 0.991667
+      },
+      {
+        "lane": "e8.v1.d128.b8.q5.r6",
+        "bytes": 182,
+        "mse": 4.554e-05,
+        "recall_at_10": 1.0
+      },
+      {
+        "lane": "e8.v1.d128.b8.q6.r6",
+        "bytes": 198,
+        "mse": 1.106e-05,
+        "recall_at_10": 1.0
+      }
+    ]
+  },
+  "profile_guard": [
+    {
+      "name": "fixed-128-lg",
+      "ok": true,
+      "hash": "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462",
+      "pinned": "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462"
+    },
+    {
+      "name": "fixed-128",
+      "ok": true,
+      "hash": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6",
+      "pinned": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6"
+    },
+    {
+      "name": "synthetic-64",
+      "ok": true,
+      "hash": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+      "pinned": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a"
+    }
+  ]
+}
