@@ -17,6 +17,9 @@ Verified results for packing problems, and the machinery that produces them.
 * [Two unit circles need a circle of radius 2](proof-cirincir-2.md) — the lower bound on file was
   `1.7071`; this proves the value, in
   [`threads/packing-arena/cirincir-2-lower-bound`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-2-lower-bound).
+* [Four unit circles need a circle of radius 1 + √2](proof-cirincir-4.md) — four plane vectors
+  cannot be pairwise obtuse, which replaces the angular argument for four circles, in
+  [`threads/packing-arena/cirincir-4-optimal`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-4-optimal).
 * [Three unit circles need a circle of radius 1 + 2/√3](proof-cirincir-3.md) — tight from one
   sum-of-squares identity, in
   [`threads/packing-arena/cirincir-3-lower-bound`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-3-lower-bound).

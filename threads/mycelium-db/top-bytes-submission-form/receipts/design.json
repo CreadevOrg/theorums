@@ -1,0 +1,73 @@
+{
+  "schema": "mycelium-lane-design@1",
+  "claim": "A data-only delta submission can preserve the top bytes of each code when the base bits do not change: on fixed-128-lg, e8 6+5 -> 6+6 shares 98 of 182 code bytes for every measured vector, while changing the base (6+5 -> 5+6) shares none.",
+  "invariants": [
+    "target.kernel == base.kernel and target.block == base.block and target.dim == base.dim",
+    "target.fit == base.fit and target.packing == base.packing",
+    "target.base_bits == base.base_bits",
+    "target.residual_bits >= base.residual_bits",
+    "the form emits data only: no command, path, or credential field is accepted",
+    "the store recomputes the preserved prefix on the corpus and refuses the delta on mismatch"
+  ],
+  "refutations": [
+    "A same-base pair on the pinned corpus whose common prefix is not stable across vectors would refute the prefix invariant.",
+    "A base-changing pair that still shares the full base prefix would show the base_bits guard is unnecessary or the layout differs from this note.",
+    "A target code whose decoded base values differ from the base lane (not only its residual) would refute the delta claim."
+  ],
+  "prototype": {
+    "format": "mycelium-lane-delta-submission@1",
+    "fields": [
+      "base_lane",
+      "target_lane",
+      "corpus_profile",
+      "corpus_hash",
+      "preserved_prefix_bytes",
+      "prefix_sha256",
+      "appendix_bits",
+      "metrics",
+      "refuse_reason"
+    ],
+    "example": {
+      "format": "mycelium-lane-delta-submission@1",
+      "base_lane": "e8.v1.d128.b8.q6.r5",
+      "target_lane": "e8.v1.d128.b8.q6.r6",
+      "corpus_profile": "fixed-128-lg",
+      "corpus_hash": "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462",
+      "preserved_prefix_bytes": 98,
+      "prefix_sha256": "recomputed by the store over header||base for every vector; never trusted from the form",
+      "appendix_bits": 8,
+      "metrics": {
+        "bytes_per_code": 198,
+        "recall_at_10": 0.999219,
+        "mse": 1.205e-05
+      },
+      "refuse_reason": null
+    }
+  },
+  "measurement": {
+    "pins": {
+      "repo": "dhaupin/mycelium",
+      "commit": "513e77ae",
+      "corpus_profile": "fixed-128-lg",
+      "corpus_hash": "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462",
+      "vectors": 16
+    },
+    "cases": [
+      {
+        "base": "e8.v1.d128.b8.q6.r5",
+        "target": "e8.v1.d128.b8.q6.r6",
+        "common_prefix_bytes": 98,
+        "code_bytes": [182, 198],
+        "preserved": true
+      },
+      {
+        "base": "e8.v1.d128.b8.q6.r5",
+        "target": "e8.v1.d128.b8.q5.r6",
+        "common_prefix_bytes": 0,
+        "code_bytes": [182, 182],
+        "preserved": false
+      }
+    ]
+  },
+  "status": "design only; no PR and no submission"
+}

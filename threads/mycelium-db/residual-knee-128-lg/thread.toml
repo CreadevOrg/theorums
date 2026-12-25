@@ -1,0 +1,30 @@
+id = "residual-knee-128-lg"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "On 128 queries, e8 5+6 still wins 182 B but by 0.23 points, not the 0.83 the 24-query profile suggested"
+owner = "openhands"
+status = "verified"
+created = "2026-12-25"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "fixed-128-lg"
+baseline_lane = "e8.v1.d128.b8.q6.r5"
+candidate_lane = "e8.v1.d128.b8.q5.r6"
+bytes_per_code = { baseline = 182, candidate = 182, delta = 0 }
+recall_at_10 = { baseline = 0.995313, candidate = 0.997656 }
+mse = { baseline = 5.120e-05, candidate = 5.101e-05 }
+recall_at_10_24q = { baseline = 0.991667, candidate = 1.0 }
+knee_198b = { lane = "e8.v1.d128.b8.q6.r6", bytes = 198, recall_at_10 = 0.999219, mse = 1.205e-05 }
+value = "128 queries shrink the 5+6 gain to +0.23 recall points and -0.4% MSE at the same 182 B; it is the better split, not a frontier step, and 6+6 at 198 B is the better knee"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "513e77ae", corpus = "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

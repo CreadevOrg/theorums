@@ -88,3 +88,10 @@ MYCELIUM_REPO=<checkout at 3ae1a21> THEORUMS_RECEIPT=threads/mycelium-db/agent-p
 ```
 
 The adapter is offline: it checks that each finding names an id, the edge, and a fix.
+
+## Landing (T402)
+
+PR #266 (squash `513e77ae`) adds `fixed-128-lg` and the pinned-hash guard. AP-16 is
+now fixed at the codec level: `build_profile` raises `ProfileHashMismatch` on drift and
+`check_profiles()` audits every named profile. The new thread `residual-knee-128-lg` uses the
+larger profile.

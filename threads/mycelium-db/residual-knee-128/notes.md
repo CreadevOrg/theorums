@@ -117,3 +117,9 @@ python -m experiments.lane_sweep --dim 128 --force --timing-free --out /tmp/s128
 
 The arena check re-runs `mycelium.lane_lab.verify_submission` on the proposal in the pinned
 checkout and confirms `report.json` describes the same corpus.
+
+## Follow-up on a larger corpus
+
+`residual-knee-128-lg` repeats this pair on `fixed-128-lg` (512 fit / 128 queries, PR #266):
+5+6 still wins 182 B but by 0.23 points, not 0.83. The one-query gap here was mostly small-corpus
+noise; treat this thread's recall gap as an upper bound.
