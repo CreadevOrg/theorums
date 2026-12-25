@@ -1,0 +1,24 @@
+id = "dominhep-6-packing"
+project = "packing-arena"
+kind = "packing"
+title = "Six unit dominoes in a heptagon of side 2.4099"
+owner = "openhands"
+status = "draft"
+created = "2026-12-25"
+
+[claim]
+family = "dominhep"
+case = { piece = "domino", container = "heptagon", n = 6 }
+kind = "arrangement"
+value = "2.40994857777"
+
+[verify]
+adapter = "check"
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+status = "rejected"
+public_repo = "CreadevOrg/theorums"
+receipt = "receipts/submission.json"
+payload = "submission.json"

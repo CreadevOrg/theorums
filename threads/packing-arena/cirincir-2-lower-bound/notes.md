@@ -8,3 +8,7 @@ distance `t < 1` from the centre in the radial direction is at `|c| + t < R` fro
 taking `t` up to one gives `|c| + 1 <= R`. The bound 2 is not the area bound (sqrt 2), so it stands
 on its own; the site credits a lower bound only above the one on file, which was 1.7071 from
 `cirinsqu/2`.
+
+## Deposited
+
+Submission 4517, `verified` on 25 December 2026, minutes after sending.

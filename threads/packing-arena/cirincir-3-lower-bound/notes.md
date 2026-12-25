@@ -14,3 +14,8 @@ side two.
 The same identity with `k` points gives `rho * sqrt(2 - 2 cos(2 pi / k))` for the largest angular
 gap, which for `k = 3` is exactly `2/sqrt(3)`. For four points it is too weak (it gives only
 `rho >= sqrt(1.5)` where `sqrt 2` is true), so a fourth circle needs an argument about the angles.
+
+## Deposited
+
+Submission 4516, `approved` on 25 December 2026. The bound is above the 2.12196 on file by 0.0328,
+well past the 1e-6 the site asks for.
