@@ -1,0 +1,4 @@
+# pinned dhaupin/mycelium f70edfa5; d4 q2..q8 and e8 base/residual 2..8 at dims 64/128/384/768
+# through the Node parity gate: 224 cases, 0 failed
+.                                                                        [100%]
+1 passed in 0.99s

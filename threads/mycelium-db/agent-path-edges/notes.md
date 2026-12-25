@@ -60,6 +60,7 @@ Severity is for an agent trying to land a measured proposal, not for a human mai
 | AP-13 | CI | high | the integration branch can be red on its own: `cc0ed05d` fails the fiction-signatures gate on `T350_COMPETITIVE_SCORECARD.md:16`, so every PR is `unstable` even when its jobs pass | fix the base before merging; gate PRs on the diff, not the whole tree |
 | AP-14 | git | med | `staging` advanced during one session (`3ae1a21` → `cc0ed05d`); a pin by branch would have changed the harness mid-run | keep pin-by-commit and show the resolved staging head in report headers |
 | AP-15 | CI | high | a job that never gets a runner sits `queued`; `timeout-minutes` bounds run time only, not queue time, so a scarce macOS pool blocks every PR | macOS nightly + on demand; recover a queued image with `gh run rerun --failed` (PR #240, `f1b15466` + `bcd2b214`) |
+| AP-16 | corpus | high | a registered profile's hash changed between pins (`digits-64` `fccc407a` → `d86da8d`), so a thread pinned to the old commit does not reproduce, and a number that names only the profile looks fixed but is not | pin the corpus hash in the submission, assert it, and print it beside the profile name |
 
 ## What worked
 

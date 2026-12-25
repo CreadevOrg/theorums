@@ -1,0 +1,33 @@
+id = "kernel-match-f70e"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "Refuted at f70edfa5: e8 does not dominate d4 at equal bits per coordinate, at 64D or 128D"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-25"
+
+[claim]
+metric = "MSE and recall@10"
+corpus_profile = "synthetic-64"
+hypothesis = "at equal 8 bits per coordinate, residual e8 beats d4 on MSE and recall@10 at 64D and 128D"
+refuted_by = "d4 q8 has lower MSE at both dimensions and at least the recall at 64D, using 5-6 fewer bytes"
+d4_lane = "d4.v1.d64.b4.q8"
+e8_lane = "e8.v1.d64.b8.q4.r4"
+bytes_per_code = { d4 = 64, e8 = 69 }
+mse_64d = { d4 = 0.00301211, e8 = 0.00718054 }
+recall_at_10_digits = { d4 = 1.0, e8 = 0.99375 }
+bytes_per_code_128 = { d4 = 128, e8 = 134 }
+mse_128d = { d4 = 0.00631983, e8 = 0.01825841 }
+recall_at_10_fixed128 = { d4 = 0.9875, e8 = 0.9875 }
+value = "no e8 dominance at matched bits per coordinate; d4 holds the low-byte frontier at both dimensions on this pin, reproducing the 3ae1a21 result"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "f70edfa5312a9d2858b33f55ede092f31f69fd8a", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "d86da8d18c2adca62990317dec6d75b22d4c22165129b6833c21a74b8818889a", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

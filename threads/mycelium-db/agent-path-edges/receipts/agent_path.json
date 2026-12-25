@@ -182,6 +182,14 @@
       "edge": "A job that never gets a runner sits queued; timeout-minutes does not fire while queued, so a scarce macOS pool blocks every PR.",
       "observed": "native-wheel-matrix (macos-latest) stayed queued long after the other jobs finished on PRs #236/#237/#238.",
       "fix": "macOS nightly + on demand; timeout-minutes bounds run time only, so recover a queued image with gh run rerun --failed (PR #240, f1b15466 + bcd2b214)"
+    },
+    {
+      "id": "AP-16",
+      "area": "corpus",
+      "severity": "high",
+      "edge": "A registered profile's hash changed between pins (digits-64 fccc407a -> d86da8d), so a thread pinned to the old commit does not reproduce, and a number that names only the profile looks fixed but is not.",
+      "observed": "residual-knee-56 pins digits_corpus fccc407a...; at f70edfa5 digits-64 hashes to d86da8d..., and its digits recall gap no longer reproduces.",
+      "fix": "pin the corpus hash in the submission and assert it; print the hash beside the profile name in reports."
     }
   ],
   "worked": [

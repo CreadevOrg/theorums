@@ -1,0 +1,449 @@
+{
+  "schema": "mycelium-lane-sweep-evidence@1",
+  "pins": {
+    "repo": "dhaupin/mycelium",
+    "commit": "f70edfa5312a9d2858b33f55ede092f31f69fd8a",
+    "code_version": "0.4.0",
+    "harness_version": "1",
+    "numpy": "2.5.5",
+    "sklearn": "1.10.0"
+  },
+  "synthetic_knee": {
+    "64": [
+      {
+        "lane": "e8.v1.d64.b8.q5.r4",
+        "base": 5,
+        "residual": 4,
+        "bytes": 77,
+        "mse": 0.00159927
+      },
+      {
+        "lane": "e8.v1.d64.b8.q5.r5",
+        "base": 5,
+        "residual": 5,
+        "bytes": 85,
+        "mse": 0.00035187
+      },
+      {
+        "lane": "e8.v1.d64.b8.q6.r4",
+        "base": 6,
+        "residual": 4,
+        "bytes": 85,
+        "mse": 0.0003664
+      },
+      {
+        "lane": "e8.v1.d64.b8.q5.r6",
+        "base": 5,
+        "residual": 6,
+        "bytes": 93,
+        "mse": 8.158e-05
+      },
+      {
+        "lane": "e8.v1.d64.b8.q6.r5",
+        "base": 6,
+        "residual": 5,
+        "bytes": 93,
+        "mse": 8.068e-05
+      },
+      {
+        "lane": "e8.v1.d64.b8.q7.r4",
+        "base": 7,
+        "residual": 4,
+        "bytes": 93,
+        "mse": 9.557e-05
+      },
+      {
+        "lane": "e8.v1.d64.b8.q5.r7",
+        "base": 5,
+        "residual": 7,
+        "bytes": 101,
+        "mse": 1.991e-05
+      },
+      {
+        "lane": "e8.v1.d64.b8.q6.r6",
+        "base": 6,
+        "residual": 6,
+        "bytes": 101,
+        "mse": 1.871e-05
+      },
+      {
+        "lane": "e8.v1.d64.b8.q7.r5",
+        "base": 7,
+        "residual": 5,
+        "bytes": 101,
+        "mse": 2.096e-05
+      },
+      {
+        "lane": "e8.v1.d64.b8.q8.r4",
+        "base": 8,
+        "residual": 4,
+        "bytes": 101,
+        "mse": 2.177e-05
+      },
+      {
+        "lane": "e8.v1.d64.b8.q6.r7",
+        "base": 6,
+        "residual": 7,
+        "bytes": 109,
+        "mse": 4.5e-06
+      },
+      {
+        "lane": "e8.v1.d64.b8.q7.r6",
+        "base": 7,
+        "residual": 6,
+        "bytes": 109,
+        "mse": 4.82e-06
+      },
+      {
+        "lane": "e8.v1.d64.b8.q8.r5",
+        "base": 8,
+        "residual": 5,
+        "bytes": 109,
+        "mse": 4.76e-06
+      },
+      {
+        "lane": "e8.v1.d64.b8.q7.r7",
+        "base": 7,
+        "residual": 7,
+        "bytes": 117,
+        "mse": 1.19e-06
+      },
+      {
+        "lane": "e8.v1.d64.b8.q8.r6",
+        "base": 8,
+        "residual": 6,
+        "bytes": 117,
+        "mse": 1.11e-06
+      },
+      {
+        "lane": "e8.v1.d64.b8.q8.r7",
+        "base": 8,
+        "residual": 7,
+        "bytes": 125,
+        "mse": 2.7e-07
+      }
+    ],
+    "128": [
+      {
+        "lane": "e8.v1.d128.b8.q5.r4",
+        "base": 5,
+        "residual": 4,
+        "bytes": 150,
+        "mse": 0.00400834
+      },
+      {
+        "lane": "e8.v1.d128.b8.q5.r5",
+        "base": 5,
+        "residual": 5,
+        "bytes": 166,
+        "mse": 0.00086383
+      },
+      {
+        "lane": "e8.v1.d128.b8.q6.r4",
+        "base": 6,
+        "residual": 4,
+        "bytes": 166,
+        "mse": 0.00089628
+      },
+      {
+        "lane": "e8.v1.d128.b8.q5.r6",
+        "base": 5,
+        "residual": 6,
+        "bytes": 182,
+        "mse": 0.00020342
+      },
+      {
+        "lane": "e8.v1.d128.b8.q6.r5",
+        "base": 6,
+        "residual": 5,
+        "bytes": 182,
+        "mse": 0.00019547
+      },
+      {
+        "lane": "e8.v1.d128.b8.q7.r4",
+        "base": 7,
+        "residual": 4,
+        "bytes": 182,
+        "mse": 0.00021164
+      },
+      {
+        "lane": "e8.v1.d128.b8.q5.r7",
+        "base": 5,
+        "residual": 7,
+        "bytes": 198,
+        "mse": 4.897e-05
+      },
+      {
+        "lane": "e8.v1.d128.b8.q6.r6",
+        "base": 6,
+        "residual": 6,
+        "bytes": 198,
+        "mse": 4.546e-05
+      },
+      {
+        "lane": "e8.v1.d128.b8.q7.r5",
+        "base": 7,
+        "residual": 5,
+        "bytes": 198,
+        "mse": 4.659e-05
+      },
+      {
+        "lane": "e8.v1.d128.b8.q8.r4",
+        "base": 8,
+        "residual": 4,
+        "bytes": 198,
+        "mse": 5.717e-05
+      },
+      {
+        "lane": "e8.v1.d128.b8.q6.r7",
+        "base": 6,
+        "residual": 7,
+        "bytes": 214,
+        "mse": 1.103e-05
+      },
+      {
+        "lane": "e8.v1.d128.b8.q7.r6",
+        "base": 7,
+        "residual": 6,
+        "bytes": 214,
+        "mse": 1.095e-05
+      },
+      {
+        "lane": "e8.v1.d128.b8.q8.r5",
+        "base": 8,
+        "residual": 5,
+        "bytes": 214,
+        "mse": 1.249e-05
+      },
+      {
+        "lane": "e8.v1.d128.b8.q7.r7",
+        "base": 7,
+        "residual": 7,
+        "bytes": 230,
+        "mse": 2.63e-06
+      },
+      {
+        "lane": "e8.v1.d128.b8.q8.r6",
+        "base": 8,
+        "residual": 6,
+        "bytes": 230,
+        "mse": 2.91e-06
+      },
+      {
+        "lane": "e8.v1.d128.b8.q8.r7",
+        "base": 8,
+        "residual": 7,
+        "bytes": 246,
+        "mse": 7e-07
+      }
+    ]
+  },
+  "heldout": {
+    "digits-64": [
+      {
+        "lane": "e8.v1.d64.b8.q6.r5",
+        "metrics": {
+          "bytes_per_code": 93,
+          "compression_ratio": 2.752688172043011,
+          "mse": 0.00155731,
+          "self_hit": 1.0,
+          "recall_at_10": 1.0,
+          "query_count": 64,
+          "fit_ms": 0.13,
+          "encode_ms": 31.26,
+          "decode_ms": 9.27,
+          "search_ms": 4.43,
+          "candidates_scanned": 16384,
+          "bytes_read": 1523712
+        }
+      },
+      {
+        "lane": "e8.v1.d64.b8.q5.r6",
+        "metrics": {
+          "bytes_per_code": 93,
+          "compression_ratio": 2.752688172043011,
+          "mse": 0.00168336,
+          "self_hit": 1.0,
+          "recall_at_10": 1.0,
+          "query_count": 64,
+          "fit_ms": 0.15,
+          "encode_ms": 32.35,
+          "decode_ms": 8.91,
+          "search_ms": 4.39,
+          "candidates_scanned": 16384,
+          "bytes_read": 1523712
+        }
+      },
+      {
+        "lane": "e8.v1.d64.b8.q6.r6",
+        "metrics": {
+          "bytes_per_code": 101,
+          "compression_ratio": 2.5346534653465347,
+          "mse": 0.00039927,
+          "self_hit": 1.0,
+          "recall_at_10": 1.0,
+          "query_count": 64,
+          "fit_ms": 0.12,
+          "encode_ms": 32.09,
+          "decode_ms": 9.25,
+          "search_ms": 4.54,
+          "candidates_scanned": 16384,
+          "bytes_read": 1654784
+        }
+      },
+      {
+        "lane": "d4.v1.d64.b4.q8",
+        "metrics": {
+          "bytes_per_code": 64,
+          "compression_ratio": 4.0,
+          "mse": 0.06465494,
+          "self_hit": 1.0,
+          "recall_at_10": 1.0,
+          "query_count": 64,
+          "fit_ms": 0.22,
+          "encode_ms": 11.36,
+          "decode_ms": 2.74,
+          "search_ms": 4.33,
+          "candidates_scanned": 16384,
+          "bytes_read": 1048576
+        }
+      },
+      {
+        "lane": "e8.v1.d64.b8.q4.r4",
+        "metrics": {
+          "bytes_per_code": 69,
+          "compression_ratio": 3.710144927536232,
+          "mse": 0.15552114,
+          "self_hit": 1.0,
+          "recall_at_10": 0.99375,
+          "query_count": 64,
+          "fit_ms": 0.13,
+          "encode_ms": 32.09,
+          "decode_ms": 9.47,
+          "search_ms": 4.43,
+          "candidates_scanned": 16384,
+          "bytes_read": 1130496
+        }
+      }
+    ],
+    "fixed-128": [
+      {
+        "lane": "e8.v1.d128.b8.q6.r5",
+        "metrics": {
+          "bytes_per_code": 182,
+          "compression_ratio": 2.8131868131868134,
+          "mse": 4.708e-05,
+          "self_hit": 1.0,
+          "recall_at_10": 0.991667,
+          "query_count": 24,
+          "fit_ms": 0.11,
+          "encode_ms": 12.43,
+          "decode_ms": 3.52,
+          "search_ms": 1.18,
+          "candidates_scanned": 2304,
+          "bytes_read": 419328
+        }
+      },
+      {
+        "lane": "e8.v1.d128.b8.q5.r6",
+        "metrics": {
+          "bytes_per_code": 182,
+          "compression_ratio": 2.8131868131868134,
+          "mse": 4.554e-05,
+          "self_hit": 1.0,
+          "recall_at_10": 1.0,
+          "query_count": 24,
+          "fit_ms": 0.1,
+          "encode_ms": 15.15,
+          "decode_ms": 3.97,
+          "search_ms": 1.23,
+          "candidates_scanned": 2304,
+          "bytes_read": 419328
+        }
+      },
+      {
+        "lane": "e8.v1.d128.b8.q6.r6",
+        "metrics": {
+          "bytes_per_code": 198,
+          "compression_ratio": 2.585858585858586,
+          "mse": 1.106e-05,
+          "self_hit": 1.0,
+          "recall_at_10": 1.0,
+          "query_count": 24,
+          "fit_ms": 0.1,
+          "encode_ms": 12.21,
+          "decode_ms": 3.53,
+          "search_ms": 1.17,
+          "candidates_scanned": 2304,
+          "bytes_read": 456192
+        }
+      },
+      {
+        "lane": "d4.v1.d128.b4.q8",
+        "metrics": {
+          "bytes_per_code": 128,
+          "compression_ratio": 4.0,
+          "mse": 0.00138521,
+          "self_hit": 1.0,
+          "recall_at_10": 0.9875,
+          "query_count": 24,
+          "fit_ms": 0.17,
+          "encode_ms": 4.43,
+          "decode_ms": 1.07,
+          "search_ms": 1.18,
+          "candidates_scanned": 2304,
+          "bytes_read": 294912
+        }
+      },
+      {
+        "lane": "e8.v1.d128.b8.q4.r4",
+        "metrics": {
+          "bytes_per_code": 134,
+          "compression_ratio": 3.8208955223880596,
+          "mse": 0.0044111,
+          "self_hit": 1.0,
+          "recall_at_10": 0.9875,
+          "query_count": 24,
+          "fit_ms": 0.1,
+          "encode_ms": 12.17,
+          "decode_ms": 3.11,
+          "search_ms": 1.19,
+          "candidates_scanned": 2304,
+          "bytes_read": 308736
+        }
+      }
+    ]
+  },
+  "seed_mse": {
+    "e8.d64.q6.r5": [
+      8.068e-05,
+      0.00011311,
+      0.00011763
+    ],
+    "e8.d64.q5.r6": [
+      8.158e-05,
+      0.00010632,
+      0.00010495
+    ],
+    "e8.d64.q6.r6": [
+      1.871e-05,
+      2.622e-05,
+      2.754e-05
+    ],
+    "e8.d128.q6.r5": [
+      0.00019547,
+      0.00025659,
+      0.00022455
+    ],
+    "e8.d128.q5.r6": [
+      0.00020342,
+      0.00023659,
+      0.00021769
+    ],
+    "e8.d128.q6.r6": [
+      4.546e-05,
+      6.037e-05,
+      5.147e-05
+    ]
+  }
+}

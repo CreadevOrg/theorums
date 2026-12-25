@@ -2,6 +2,6 @@
   "schema": "mycelium-agent-path-check@1",
   "thread": "agent-path-edges",
   "status": "reproduced",
-  "findings": 15,
+  "findings": 16,
   "incomplete": []
 }
