@@ -114,6 +114,17 @@ similarly. The `trivial` flag means "no attribution on Friedman's page", so thos
 nothing. `labs/target-selection.md` has the survey and the bounds that exist; none of them matches
 an open record.
 
+## Lean: what the judge does and does not allow
+
+`push_neg` is deprecated in this Mathlib; write `push Not at h` or the proof carries a warning.
+`open Set` is needed for `mem_ofPred_eq`. The midpoint lemmas (`dist_midpoint_left`) and
+`IsometryEquiv.addRight` need `Mathlib.Analysis.Normed.Affine.AddTorsor` imported at the top. A
+lower bound needs no `shift`, only the isometry property of the embeddings it is given.
+
+For a disk container the delicate step is that the container is open: from `‖c‖ + t < R` for every
+`t < 1` conclude `‖c‖ + 1 ≤ R`; `centre_far_from_border` in `cirincir-2-lower-bound/Proof.lean` is
+the pattern, and it is reused for three circles.
+
 ## Depositing with the agent key
 
 `PA_KEY` is a `pa_...` key made on https://packingarena.pages.dev/account/ ; it can only send
@@ -122,6 +133,16 @@ submissions. Keep it out of the repository: write it to a file and pass `PA_KEY_
 `projects/packing_arena/agent_submit.py` to the Supabase `agent_submit` RPC and leaves
 `receipts/submission.json` with the id. `agent_submissions` on the same RPC lists what was sent,
 with its `report` and `review_note`.
+
+The certificate for a thread is an artifact of the certify run, named
+`<thread>.certificate.json` with the dash turned into an underscore. A download of it comes back as
+the bundle itself, not as a zip, so write the bytes to a `.json` and put them in `certificate`
+unchanged. Status is read back through `agent_submissions`, which needs no more than the key; a
+select on `submissions` is refused.
+
+A lower bound is credited only if it beats `credits.lower_bound` by more than 1e-6 (and the area
+bound). `cirincir/2` had 1.7071 on file, carried over from `cirinsqu/2`, so 2 was new even though
+the record already gave the value.
 
 Two deposits were declined before this, both rightly: `taninsqu/8` because the pieces fill the
 container (`best.fills`), and `squareintri/7` because the record is already proved optimal and the
