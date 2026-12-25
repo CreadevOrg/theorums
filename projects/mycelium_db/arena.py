@@ -37,6 +37,22 @@ print(json.dumps({k: receipt.get(k) for k in keep}))
 """
 
 
+TIMING_FIELDS = {"fit_ms", "encode_ms", "decode_ms", "search_ms"}
+
+
+def _strip_timing(node) -> None:
+    """A receipt is a reproduction artifact; milliseconds would make it differ each run."""
+    if isinstance(node, dict):
+        for key in list(node):
+            if key in TIMING_FIELDS:
+                del node[key]
+            else:
+                _strip_timing(node[key])
+    elif isinstance(node, list):
+        for item in node:
+            _strip_timing(item)
+
+
 def _candidates():
     env = os.environ.get("MYCELIUM_REPO")
     if env:
@@ -125,6 +141,7 @@ def validate(folder, manifest):
     receipt["validator"] = {k: verdict.get(k) for k in
                             ("valid", "status", "lane_id", "spec_hash", "corpus_hash",
                              "corpus_profile", "checks", "errors")}
+    _strip_timing(receipt["validator"])
     if done.returncode != 0 or not verdict.get("valid") or verdict.get("status") != "reproduced":
         receipt.update(status="failed")
         print("     lane verify rejected or did not reproduce: %s"

@@ -25,10 +25,6 @@
         "self_hit": 1.0,
         "recall_at_10": 1.0,
         "query_count": 24,
-        "fit_ms": 0.16,
-        "encode_ms": 13.16,
-        "decode_ms": 3.35,
-        "search_ms": 3.99,
         "candidates_scanned": 2304,
         "bytes_read": 419328
       },

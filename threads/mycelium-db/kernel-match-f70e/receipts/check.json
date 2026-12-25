@@ -22,11 +22,7 @@
         "bytes_per_code": 64,
         "compression_ratio": 4.0,
         "mse": 0.00301211,
-        "self_hit": 1.0,
-        "fit_ms": 0.12,
-        "encode_ms": 5.9,
-        "decode_ms": 1.37,
-        "search_ms": 1.64
+        "self_hit": 1.0
       },
       "mismatched_metrics": [],
       "reproduced_metrics": true
