@@ -1,0 +1,1252 @@
+{
+ "note": "cases with a lower bound and no packing and no value: any valid packing is the first one",
+ "count": 178,
+ "cases": [
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 11,
+   "lower_bound": "4.073096719376",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 12,
+   "lower_bound": "4.073096719376",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 13,
+   "lower_bound": "4.398142896306",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 14,
+   "lower_bound": "4.493592302182",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 15,
+   "lower_bound": "4.694347239376",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 16,
+   "lower_bound": "4.79157312259",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 17,
+   "lower_bound": "4.79157312259",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 18,
+   "lower_bound": "5.049791989868",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 19,
+   "lower_bound": "5.049791989868",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 20,
+   "lower_bound": "5.049791989868",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 21,
+   "lower_bound": "5.049791989868",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "circle",
+   "n": 22,
+   "lower_bound": "5.049791989868",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 6,
+   "lower_bound": "3.709164309763",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 7,
+   "lower_bound": "4.013942235325",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 8,
+   "lower_bound": "4.153042793144",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 9,
+   "lower_bound": "4.493801176719",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 10,
+   "lower_bound": "4.660795545586",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 11,
+   "lower_bound": "4.912530493941",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 12,
+   "lower_bound": "5.120547740649",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 13,
+   "lower_bound": "5.19130349143",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 14,
+   "lower_bound": "5.19130349143",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 15,
+   "lower_bound": "5.662968886237",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 16,
+   "lower_bound": "5.662968886237",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "domino",
+   "n": 17,
+   "lower_bound": "5.662968886237",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "heptagon",
+   "n": 12,
+   "lower_bound": "3.404251817116",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "heptagon",
+   "n": 13,
+   "lower_bound": "3.675922026467",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "heptagon",
+   "n": 14,
+   "lower_bound": "3.755697645801",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "heptagon",
+   "n": 15,
+   "lower_bound": "3.923486531463",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "heptagon",
+   "n": 16,
+   "lower_bound": "4.004746912055",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "heptagon",
+   "n": 17,
+   "lower_bound": "4.004746912055",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "heptagon",
+   "n": 18,
+   "lower_bound": "4.220563551999",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "heptagon",
+   "n": 19,
+   "lower_bound": "4.220563551999",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "heptagon",
+   "n": 20,
+   "lower_bound": "4.220563551999",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 7,
+   "lower_bound": "2.702906603707",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 9,
+   "lower_bound": "3.255313978518",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 10,
+   "lower_bound": "3.435394293311",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 11,
+   "lower_bound": "3.534500868781",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 12,
+   "lower_bound": "3.534500868781",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 13,
+   "lower_bound": "3.816565370045",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 14,
+   "lower_bound": "3.899393260281",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 15,
+   "lower_bound": "4.073601865874",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 16,
+   "lower_bound": "4.157971325369",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 17,
+   "lower_bound": "4.157971325369",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 18,
+   "lower_bound": "4.382045260659",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "heptagon",
+   "n": 19,
+   "lower_bound": "4.382045260659",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 8,
+   "lower_bound": "2.483559488298",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 9,
+   "lower_bound": "2.715295500778",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 10,
+   "lower_bound": "2.865502599621",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 11,
+   "lower_bound": "2.948168554502",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 12,
+   "lower_bound": "2.948168554502",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 13,
+   "lower_bound": "3.183441857251",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 14,
+   "lower_bound": "3.252529570197",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 15,
+   "lower_bound": "3.397839007653",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 16,
+   "lower_bound": "3.468212561566",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "heptagon",
+   "n": 18,
+   "lower_bound": "3.655115254318",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 7,
+   "lower_bound": "3.142464022412",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 8,
+   "lower_bound": "3.461701569843",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 9,
+   "lower_bound": "3.784706080897",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 10,
+   "lower_bound": "3.994071772486",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 11,
+   "lower_bound": "4.109295453307",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 12,
+   "lower_bound": "4.109295453307",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 13,
+   "lower_bound": "4.437230405261",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 14,
+   "lower_bound": "4.533528096333",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 15,
+   "lower_bound": "4.736067198024",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 16,
+   "lower_bound": "4.834157154477",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 17,
+   "lower_bound": "4.834157154477",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 18,
+   "lower_bound": "5.094670884047",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "heptagon",
+   "n": 19,
+   "lower_bound": "5.094670884047",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "heptagon",
+   "n": 6,
+   "lower_bound": "1.791569202323",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "heptagon",
+   "n": 8,
+   "lower_bound": "1.973571654579",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "heptagon",
+   "n": 9,
+   "lower_bound": "2.157721713287",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "heptagon",
+   "n": 10,
+   "lower_bound": "2.277084456153",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "heptagon",
+   "n": 11,
+   "lower_bound": "2.342775326905",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "heptagon",
+   "n": 13,
+   "lower_bound": "2.529736309145",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "heptagon",
+   "n": 14,
+   "lower_bound": "2.584637169218",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "heptagon",
+   "n": 15,
+   "lower_bound": "2.700107963559",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "heptagon",
+   "n": 16,
+   "lower_bound": "2.756030622907",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 8,
+   "lower_bound": "3.431207482597",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 9,
+   "lower_bound": "3.75136665082",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 10,
+   "lower_bound": "3.958888042565",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 11,
+   "lower_bound": "4.073096719376",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 13,
+   "lower_bound": "4.398142896306",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 14,
+   "lower_bound": "4.493592302182",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 15,
+   "lower_bound": "4.694347239376",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 16,
+   "lower_bound": "4.79157312259",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 18,
+   "lower_bound": "5.049791989868",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 19,
+   "lower_bound": "5.351922980433",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "hexagon",
+   "n": 20,
+   "lower_bound": "5.351922980433",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "l-tromino",
+   "n": 6,
+   "lower_bound": "3.330740320102",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "l-tromino",
+   "n": 7,
+   "lower_bound": "3.330740320102",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "l-tromino",
+   "n": 8,
+   "lower_bound": "3.694131564502",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "l-tromino",
+   "n": 9,
+   "lower_bound": "3.804291635789",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "l-tromino",
+   "n": 10,
+   "lower_bound": "3.959926303263",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "l-tromino",
+   "n": 11,
+   "lower_bound": "3.959926303263",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "l-tromino",
+   "n": 12,
+   "lower_bound": "4.153042793144",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "l-tromino",
+   "n": 13,
+   "lower_bound": "4.153042793144",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "l-tromino",
+   "n": 14,
+   "lower_bound": "4.153042793144",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 8,
+   "lower_bound": "2.626132513194",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 9,
+   "lower_bound": "2.93664472159",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 10,
+   "lower_bound": "3.154215236179",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 11,
+   "lower_bound": "3.154215236179",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 12,
+   "lower_bound": "3.154215236179",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 13,
+   "lower_bound": "3.366192839181",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 14,
+   "lower_bound": "3.439246651697",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 15,
+   "lower_bound": "3.592897828556",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 16,
+   "lower_bound": "3.667311297962",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 17,
+   "lower_bound": "3.669286104527",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 18,
+   "lower_bound": "3.864943462825",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 19,
+   "lower_bound": "3.864943462825",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 21,
+   "lower_bound": "4.02451703776",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 22,
+   "lower_bound": "4.069673512323",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "octagon",
+   "n": 23,
+   "lower_bound": "4.183384658732",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "pentagon",
+   "n": 7,
+   "lower_bound": "3.949778410872",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "pentagon",
+   "n": 9,
+   "lower_bound": "4.409995986588",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "pentagon",
+   "n": 10,
+   "lower_bound": "4.653952013793",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "square",
+   "n": 31,
+   "lower_bound": "126/13+5*sqrt(10)/13",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "square",
+   "n": 32,
+   "lower_bound": "126/13+5*sqrt(10)/13",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "square",
+   "n": 33,
+   "lower_bound": "126/13+5*sqrt(10)/13",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "square",
+   "n": 34,
+   "lower_bound": "126/13+5*sqrt(10)/13",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "square",
+   "n": 35,
+   "lower_bound": "126/13+5*sqrt(10)/13",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "square",
+   "n": 36,
+   "lower_bound": "126/13+5*sqrt(10)/13",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "square",
+   "n": 37,
+   "lower_bound": "126/13+5*sqrt(10)/13",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 7,
+   "lower_bound": "5.951363074078",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 9,
+   "lower_bound": "6.229564189717",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 10,
+   "lower_bound": "7.005144931336",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 11,
+   "lower_bound": "7.290666623365",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 12,
+   "lower_bound": "7.418328619526",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 13,
+   "lower_bound": "7.748539591309",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 14,
+   "lower_bound": "8.02788447065",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 15,
+   "lower_bound": "8.164574084726",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 16,
+   "lower_bound": "8.306085586289",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 17,
+   "lower_bound": "8.858440277777",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 18,
+   "lower_bound": "8.987602353439",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 19,
+   "lower_bound": "9.247788039634",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 20,
+   "lower_bound": "9.321591091172",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 21,
+   "lower_bound": "9.716043614561",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 22,
+   "lower_bound": "9.825060987882",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 23,
+   "lower_bound": "10.099583979736",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 24,
+   "lower_bound": "10.241095481299",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 25,
+   "lower_bound": "10.382606982861",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 26,
+   "lower_bound": "10.382606982861",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 27,
+   "lower_bound": "10.382606982861",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 28,
+   "lower_bound": "10.382606982861",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 29,
+   "lower_bound": "10.382606982861",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 30,
+   "lower_bound": "11.325937772474",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 31,
+   "lower_bound": "11.325937772474",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 32,
+   "lower_bound": "11.325937772474",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 33,
+   "lower_bound": "11.325937772474",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 34,
+   "lower_bound": "11.325937772474",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "square",
+   "n": 35,
+   "lower_bound": "11.325937772474",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "t-tetromino",
+   "n": 8,
+   "lower_bound": "2.727142082708",
+   "fills": false
+  },
+  {
+   "piece": "circle",
+   "container": "t-tetromino",
+   "n": 9,
+   "lower_bound": "2.727142082708",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "t-tetromino",
+   "n": 7,
+   "lower_bound": "2.595651745715",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "t-tetromino",
+   "n": 8,
+   "lower_bound": "2.831484443118",
+   "fills": false
+  },
+  {
+   "piece": "hexagon",
+   "container": "t-tetromino",
+   "n": 8,
+   "lower_bound": "2.361774323355",
+   "fills": false
+  },
+  {
+   "piece": "octagon",
+   "container": "t-tetromino",
+   "n": 8,
+   "lower_bound": "3.291951701296",
+   "fills": false
+  },
+  {
+   "piece": "pentagon",
+   "container": "t-tetromino",
+   "n": 8,
+   "lower_bound": "1.876794528598",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 7,
+   "lower_bound": "8.494010772679",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 8,
+   "lower_bound": "8.494010772679",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 9,
+   "lower_bound": "8.987602353439",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 10,
+   "lower_bound": "9.321591091172",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 11,
+   "lower_bound": "9.825060987882",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 12,
+   "lower_bound": "10.241095481299",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 13,
+   "lower_bound": "10.382606982861",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 14,
+   "lower_bound": "10.382606982861",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 15,
+   "lower_bound": "11.325937772474",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 16,
+   "lower_bound": "11.325937772474",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "tan",
+   "n": 17,
+   "lower_bound": "11.325937772474",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 7,
+   "lower_bound": "9.269802520306",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 8,
+   "lower_bound": "9.649397708268",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 9,
+   "lower_bound": "9.826204751584",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 10,
+   "lower_bound": "9.826204751584",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 11,
+   "lower_bound": "11.140628596061",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 12,
+   "lower_bound": "11.346323916879",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 13,
+   "lower_bound": "11.346323916879",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 14,
+   "lower_bound": "11.346323916879",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 15,
+   "lower_bound": "11.902726148156",
+   "fills": false
+  },
+  {
+   "piece": "heptagon",
+   "container": "triangle",
+   "n": 16,
+   "lower_bound": "11.902726148156",
+   "fills": false
+  }
+ ]
+}
