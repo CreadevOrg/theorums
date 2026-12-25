@@ -42,3 +42,10 @@ judge's project and this one, now written into `AGENTS.md`:
 
 The lesson for the vein: the proof is the easy half, and the file's preamble should be the
 challenge's from the start.
+
+## Deposited
+
+Sent on 25 December 2026, submission 3733, status `verified` within minutes, `review_note` empty.
+The live record still shows `credits.proved: null`; the site publishes verified deposits on its own
+schedule. Credit on a proof goes to the GitHub account that holds the repository, so it is
+`CreadevOrg`, not the site account name.

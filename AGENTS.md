@@ -113,3 +113,16 @@ working material: plans, the PRD, scoping notes, the survey, the scripts, work i
 similarly. The `trivial` flag means "no attribution on Friedman's page", so those cases earn
 nothing. `labs/target-selection.md` has the survey and the bounds that exist; none of them matches
 an open record.
+
+## Depositing with the agent key
+
+`PA_KEY` is a `pa_...` key made on https://packingarena.pages.dev/account/ ; it can only send
+submissions. Keep it out of the repository: write it to a file and pass `PA_KEY_FILE`.
+`python3 -m tools.theorums submit <thread> [--send]` goes through
+`projects/packing_arena/agent_submit.py` to the Supabase `agent_submit` RPC and leaves
+`receipts/submission.json` with the id. `agent_submissions` on the same RPC lists what was sent,
+with its `report` and `review_note`.
+
+Two deposits were declined before this, both rightly: `taninsqu/8` because the pieces fill the
+container (`best.fills`), and `squareintri/7` because the record is already proved optimal and the
+bound follows from the areas alone. Read `best.fills` and `best.proved` before writing a proof.
