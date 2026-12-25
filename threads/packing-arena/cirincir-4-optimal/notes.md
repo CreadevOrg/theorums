@@ -28,3 +28,8 @@ radius `1 + √2`.
 The same argument gives `√2` for every `n ≥ 4`, which is sharp only at `n = 4`. For five and six
 circles the values `1 + 1/sin(π/5)` and `3` need the smallest gap between consecutive centres,
 which is at most `2π/n`; that is the next proof, and it needs the points sorted by angle.
+
+## Deposited
+
+Submission 4721, `verified` on 25 December 2026. The value was on the record with no proof at all,
+so this is the first proof of it, and the first Lean proof too.
