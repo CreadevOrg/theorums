@@ -125,6 +125,15 @@ For a disk container the delicate step is that the container is open: from `‖c
 `t < 1` conclude `‖c‖ + 1 ≤ R`; `centre_far_from_border` in `cirincir-2-lower-bound/Proof.lean` is
 the pattern, and it is reused for three circles.
 
+## The arena's solver fills packings; we do proofs
+
+On 25 December 2026 the 178 cases that had a lower bound and no packing were rechecked one by one
+against the live site: all 178 had a certificate by then, added within a day or two of the census.
+A packing deposit for `dominhep/6` came back `PT409: the record of this case is 2.075325527557: this
+packing is not smaller, and brings nothing`. So: read the live record
+(`/data/records/<family>/<n>.json`), never the copy in the checker tarball, and prefer the lanes a
+solver cannot reach: Lean proofs of optimality and of lower bounds.
+
 ## Depositing with the agent key
 
 `PA_KEY` is a `pa_...` key made on https://packingarena.pages.dev/account/ ; it can only send
