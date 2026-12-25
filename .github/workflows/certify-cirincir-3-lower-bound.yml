@@ -1,0 +1,21 @@
+name: certify cirincir-3-lower-bound
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging]
+    paths:
+      - threads/packing-arena/cirincir-3-lower-bound/Proof.lean
+      - .github/workflows/certify-cirincir-3-lower-bound.yml
+jobs:
+  certify:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: cirincir
+      n: 3
+      kind: lower_bound
+      bound: 1+2/sqrt(3)
+      proof: threads/packing-arena/cirincir-3-lower-bound/Proof.lean

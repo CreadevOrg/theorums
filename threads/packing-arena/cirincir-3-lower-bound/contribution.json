@@ -1,0 +1,11 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "circle",
+  "n": 3
+ },
+ "kind": "lower_bound",
+ "bound": "1+2/sqrt(3)",
+ "certificate": {}
+}

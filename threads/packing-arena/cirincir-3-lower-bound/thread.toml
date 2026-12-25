@@ -1,0 +1,26 @@
+id = "cirincir-3-lower-bound"
+project = "packing-arena"
+kind = "lean-proof"
+title = "3 unit circles need a circle of radius 1 + 2/sqrt(3)"
+owner = "openhands"
+status = "draft"
+created = "2026-12-25"
+
+[claim]
+family = "cirincir"
+case = { piece = "circle", container = "circle", n = 3 }
+kind = "lower_bound"
+value = "1+2/sqrt(3)"
+theorem = "SquarePacking.cirincir_3_lower_bound"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "596462046f5a1d831668aceebe611e585554d70b", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "dry-run"
+payload = "contribution.json"
