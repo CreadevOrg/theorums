@@ -2,7 +2,7 @@
   "schema": "mycelium-lane-arena-check@1",
   "thread": "residual-knee-56",
   "payload": "threads/mycelium-db/residual-knee-56/proposal.json",
-  "repo": "/workspace/mycelium",
+  "repo": "/workspace/mycelium-pin",
   "head": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "pin": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "validator": {
@@ -22,10 +22,10 @@
         "compression_ratio": 2.752688172043011,
         "mse": 8.158e-05,
         "self_hit": 1.0,
-        "fit_ms": 0.08,
-        "encode_ms": 16.47,
-        "decode_ms": 4.25,
-        "search_ms": 1.59
+        "fit_ms": 0.13,
+        "encode_ms": 20.78,
+        "decode_ms": 4.65,
+        "search_ms": 1.68
       },
       "mismatched_metrics": [],
       "reproduced_metrics": true

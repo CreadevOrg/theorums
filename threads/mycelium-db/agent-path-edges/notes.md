@@ -21,6 +21,24 @@ Two follow-ups came out of the same run: `agent-ergonomics` (mycelium#239) and
 
 All work is data-only; no submitted command was ever executed.
 
+## Landing
+
+`weisync` reviewed and cherry-picked all six onto `staging` under T366-OPS-K28D6:
+
+| PR | commit |
+| --- | --- |
+| #236 conformance grid | `16db2853` |
+| #237 rate floor | `67eff4ad` |
+| #238 control + budget | `8ac4998c` |
+| #239 agent ergonomics | `30198bbb` |
+| #240 macOS resilience | `f1b15466` |
+| #242 timing-free report | `89aa3aa5` |
+
+`bcd2b214` followed with review fixes: `lane_control --baseline` accepts a report or a metrics
+object, `coverage.grid` reports the selected extent, `repeats` is clamped to at least 1, and the
+macOS comments now say the 90-minute bound is run time only. A queued macOS job still needs
+`gh run rerun --failed`; `timeout-minutes` cannot rescue it. Staging head at landing: `f70edfa5`.
+
 ## The edges
 
 Severity is for an agent trying to land a measured proposal, not for a human maintainer.
@@ -41,7 +59,7 @@ Severity is for an agent trying to land a measured proposal, not for a human mai
 | AP-12 | submission | med | `verify_submission` errors name the bad key but not the allowed set | include allowed keys and the schema version; add `--print-schema` |
 | AP-13 | CI | high | the integration branch can be red on its own: `cc0ed05d` fails the fiction-signatures gate on `T350_COMPETITIVE_SCORECARD.md:16`, so every PR is `unstable` even when its jobs pass | fix the base before merging; gate PRs on the diff, not the whole tree |
 | AP-14 | git | med | `staging` advanced during one session (`3ae1a21` → `cc0ed05d`); a pin by branch would have changed the harness mid-run | keep pin-by-commit and show the resolved staging head in report headers |
-| AP-15 | CI | high | a job that never gets a runner sits `queued`; `timeout-minutes` does not fire while queued, so a scarce macOS pool blocks every PR | macOS nightly + on demand, bounded release lanes (PR #240) |
+| AP-15 | CI | high | a job that never gets a runner sits `queued`; `timeout-minutes` bounds run time only, not queue time, so a scarce macOS pool blocks every PR | macOS nightly + on demand; recover a queued image with `gh run rerun --failed` (PR #240, `f1b15466` + `bcd2b214`) |
 
 ## What worked
 
@@ -59,7 +77,7 @@ Severity is for an agent trying to land a measured proposal, not for a human mai
 3. Golden generator refuses overwrite; CI checks fixtures unchanged (AP-8).
 4. `LaneSpec.d4`/`.e8` constructors and named errors (AP-5).
 5. Explicit Node setup for conformance CI and a PR template targeting `staging` (AP-11, AP-9).
-6. Keep scarce runners off the per-commit path; macOS nightly + on demand (AP-15, PR #240).
+6. Keep scarce runners off the per-commit path; macOS nightly + on demand, and remember `timeout-minutes` bounds run time only (AP-15, PR #240).
 
 ## Reproduction
 

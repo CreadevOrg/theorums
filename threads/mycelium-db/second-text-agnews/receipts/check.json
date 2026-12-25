@@ -2,7 +2,7 @@
   "schema": "mycelium-lane-arena-check@1",
   "thread": "second-text-agnews",
   "payload": "threads/mycelium-db/second-text-agnews/proposal.json",
-  "repo": "/workspace/mycelium",
+  "repo": "/workspace/mycelium-pin",
   "head": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "pin": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "validator": {
@@ -22,10 +22,10 @@
         "compression_ratio": 2.752688172043011,
         "mse": 8.158e-05,
         "self_hit": 1.0,
-        "fit_ms": 0.11,
-        "encode_ms": 19.24,
-        "decode_ms": 4.38,
-        "search_ms": 1.57
+        "fit_ms": 0.09,
+        "encode_ms": 16.77,
+        "decode_ms": 4.37,
+        "search_ms": 1.7
       },
       "mismatched_metrics": [],
       "reproduced_metrics": true

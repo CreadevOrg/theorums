@@ -2,7 +2,7 @@
   "schema": "mycelium-lane-arena-check@1",
   "thread": "wide-base-3corpora",
   "payload": "threads/mycelium-db/wide-base-3corpora/proposal.json",
-  "repo": "/workspace/mycelium",
+  "repo": "/workspace/mycelium-pin",
   "head": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "pin": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "validator": {
@@ -23,9 +23,9 @@
         "mse": 0.00011433,
         "self_hit": 1.0,
         "fit_ms": 0.09,
-        "encode_ms": 16.03,
-        "decode_ms": 3.64,
-        "search_ms": 1.56
+        "encode_ms": 16.32,
+        "decode_ms": 3.8,
+        "search_ms": 1.72
       },
       "mismatched_metrics": [],
       "reproduced_metrics": true

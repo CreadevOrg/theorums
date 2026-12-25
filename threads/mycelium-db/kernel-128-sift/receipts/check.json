@@ -2,7 +2,7 @@
   "schema": "mycelium-lane-arena-check@1",
   "thread": "kernel-128-sift",
   "payload": "threads/mycelium-db/kernel-128-sift/proposal.json",
-  "repo": "/workspace/mycelium",
+  "repo": "/workspace/mycelium-pin",
   "head": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "pin": "3ae1a21f09fdd1cd14d41d3986be2f3624631989",
   "validator": {
@@ -24,10 +24,10 @@
         "self_hit": 1.0,
         "recall_at_10": 0.9875,
         "query_count": 24,
-        "fit_ms": 0.24,
-        "encode_ms": 4.54,
-        "decode_ms": 1.06,
-        "search_ms": 4.0
+        "fit_ms": 0.23,
+        "encode_ms": 5.27,
+        "decode_ms": 1.1,
+        "search_ms": 4.29
       },
       "mismatched_metrics": [],
       "reproduced_metrics": true

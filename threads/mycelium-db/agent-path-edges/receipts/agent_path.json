@@ -181,7 +181,7 @@
       "severity": "high",
       "edge": "A job that never gets a runner sits queued; timeout-minutes does not fire while queued, so a scarce macOS pool blocks every PR.",
       "observed": "native-wheel-matrix (macos-latest) stayed queued long after the other jobs finished on PRs #236/#237/#238.",
-      "fix": "Keep scarce runners off the per-commit path: build macOS nightly and on demand, and bound release/publish lanes (PR #240)."
+      "fix": "macOS nightly + on demand; timeout-minutes bounds run time only, so recover a queued image with gh run rerun --failed (PR #240, f1b15466 + bcd2b214)"
     }
   ],
   "worked": [
@@ -227,5 +227,16 @@
       "action": "Keep scarce runners off the per-commit path; macOS nightly + on demand (AP-15, PR #240).",
       "effort": "small"
     }
-  ]
+  ],
+  "landed": {
+    "236": "16db2853",
+    "237": "67eff4ad",
+    "238": "8ac4998c",
+    "239": "30198bbb",
+    "240": "f1b15466",
+    "242": "89aa3aa5",
+    "follow_up": "bcd2b214",
+    "staging_head": "f70edfa5",
+    "note": "weisync cherry-picked all six under T366-OPS-K28D6; bcd2b214 corrected the macOS comment: timeout-minutes bounds run time only."
+  }
 }
