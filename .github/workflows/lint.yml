@@ -14,4 +14,6 @@ jobs:
         run: python3 -m tools.theorums lint
       - name: cheap project checks
         run: python3 projects/packing_arena/fetch_checker.py
+      - name: the checker needs numpy
+        run: pip install numpy
       - run: PACKING_ARENA_CHECKER=vendor/packing-arena-verify python3 -m tools.theorums check

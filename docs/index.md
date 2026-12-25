@@ -14,6 +14,12 @@ Verified results for packing problems, and the machinery that produces them.
 * [Two unit circles need a square of side 2 + √2](proof-cirinsqu-2.md) — the record has no
   optimality proof at all, so this is a first proof as well as a first Lean proof, in
   [`threads/packing-arena/cirinsqu-2-optimal`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirinsqu-2-optimal).
+* [Two unit circles need a circle of radius 2](proof-cirincir-2.md) — the lower bound on file was
+  `1.7071`; this proves the value, in
+  [`threads/packing-arena/cirincir-2-lower-bound`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-2-lower-bound).
+* [Three unit circles need a circle of radius 1 + 2/√3](proof-cirincir-3.md) — tight from one
+  sum-of-squares identity, in
+  [`threads/packing-arena/cirincir-3-lower-bound`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-3-lower-bound).
 
 ## What this is for
 
