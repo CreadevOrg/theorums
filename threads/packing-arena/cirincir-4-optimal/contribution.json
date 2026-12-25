@@ -1,0 +1,12 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "circle",
+  "n": 4
+ },
+ "kind": "optimality",
+ "value": "1+sqrt(2)",
+ "certificate": {},
+ "paper": "https://creadevorg.github.io/theorums/proof-cirincir-4.html"
+}
