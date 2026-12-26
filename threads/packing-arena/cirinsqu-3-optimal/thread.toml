@@ -1,0 +1,22 @@
+id = "cirinsqu-3-optimal"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Three unit circles in a square need side 2 + (sqrt(2) + sqrt(6))/2"
+owner = "openhands"
+status = "draft"
+created = "2026-12-26"
+
+[claim]
+family = "cirinsqu"
+case = { piece = "circle", container = "square", n = 3 }
+kind = "optimal"
+value = "2+1/sqrt(2)+sqrt(6)/2"
+theorem = "SquarePacking.cirinsqu_3_optimal"
+
+[verify]
+adapter = "judge"
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+# The Lean file comes next: `proofs = ["Proof.lean"]` and a `[submit]` block once it compiles.
+[submit]
+status = "none"
