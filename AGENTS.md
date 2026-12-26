@@ -325,24 +325,34 @@ After ten rounds, every easy cast is done. What is left, measured against
   value on one of them is a new theorem, not a formalisation. `cirindom/3`, `/4` and `/6` are such
   cases, and a one-row argument closes them (see below).
 
-## The domino row bound (mathematics done, Lean in progress)
+## The domino row bound (proved and deposited)
 
 For `n` unit circles in a `Domino side` the centres lie in `[1, 2s−1] × [1, s−1]`, and any two are
-at least two apart. Write `H = s − 2`. If `H ≤ 2`, consecutive centres (in x order) are at least
-`√(4 − H²)` apart in x, so `(n−1)√(4−H²) ≤ 2H + 2`. Solving gives the record exactly:
+at least two apart. Write `H = s − 2`. If `H ≤ 2`, any two centres differ by at least
+`√(4 − H²)` in x, so `(n−1)√(4−H²) ≤ 2H + 2`. Solving gives the record exactly:
 
-| case | bound from the quadratic |
-|---|---|
-| `cirindom/3` | `H = (√7−1)/2`, so `s = 3/2 + √7/2` |
-| `cirindom/4` | `H = (12√3−4)/13`, so `s = (22+12√3)/13` |
-| `cirindom/6` | `H = (20√7−4)/29`, so `s = (54+20√7)/29` |
+| case | bound from the quadratic | deposit |
+|---|---|---|
+| `cirindom/3` | `H = (√7−1)/2`, so `s = 3/2 + √7/2` | 12804 |
+| `cirindom/4` | `H = (12√3−4)/13`, so `s = (22+12√3)/13` | 12929 |
+| `cirindom/6` | `H = (20√7−4)/29`, so `s = (54+20√7)/29` | 12930 |
 
 All three are the recorded values, so the packing is optimal. The arrangements are one row with
 centres alternating between `y = 1` and `y = 1 + H`, spaced `g = (2H+2)/(n−1)` in x; then
 `g² + H² = 4` holds exactly, and the last centre sits on `x = 2s−1` and `y = s−1`.
 
-Lean pieces already verified in isolation: `two_apart3` (three reals pairwise `g` apart have two
-`2g` apart, by the middle-element case split) and `circle_images_disjoint`. Still to do: the centre
-bounds for `Domino` (`shift_mem` plus four `by_contra` steps, as for `Tan`), the row bound, and the
-arrangement. `n = 5` has a decimal record value, so its lower bound is exact but the arrangement is
-truncated; leave it alone.
+Reusable pieces, all in `threads/packing-arena/cirindom-*/Proof.lean` (`n`-generic, no `sorry`):
+
+* `finset_span`: `n` reals pairwise `g` apart inside `[A, B]` leave `(n−1)g` of room. Induction on
+  the minimum of the finset (`Finset.exists_min_image`, then `Finset.strongInductionOn`).
+* `cirindom_row_bound`: the inequality above, for any `n` and any `side`.
+* `cirindom_arrangement`: the one-row packing for any `n ≥ 1` given `H, g` with `g² + H² = 4` and
+  `(n−1)g = 2H + 2`. Distance case split on `j − i = 1` versus `j − i ≥ 2`, not on parity.
+
+Two traps when reusing this: state the theorem with the challenge's own expression
+(`22 / 13 + 12 * √3 / 13`, not `(22 + 12 * √3) / 13`), and in the far branch the naturals to reals
+step needs `omega` on `ℕ` first (`i + 2 ≤ j`), never `linarith` on cast differences. `n = 5` has a
+decimal record value, so its lower bound is exact but the arrangement is truncated; leave it alone.
+
+Certificates land as the artifact body itself (a sigstore bundle JSON, not a zip):
+`curl -sL -H "Authorization: Bearer $GITHUB_TOKEN" .../actions/artifacts/<id>/zip`.
