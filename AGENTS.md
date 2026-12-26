@@ -325,6 +325,24 @@ After ten rounds, every easy cast is done. What is left, measured against
   value on one of them is a new theorem, not a formalisation. `cirindom/3`, `/4` and `/6` are such
   cases, and a one-row argument closes them (see below).
 
+## The sum of squares identity (proved and deposited)
+
+For three centres `a, b, d` the identity
+
+    |a-b|^2 + |b-d|^2 + |d-a|^2 = 3(|a|^2 + |b|^2 + |d|^2) - |a+b+d|^2
+
+with the three constraints `|a-b|, |b-d|, |d-a| >= 2` and `|a|, |b|, |d| <= R - 1` gives
+`(R-1)^2 >= 4/3`. It proves `cirincir/3` (`1 + 2/sqrt(3)`, submission 12942), it is the same
+argument as the `cirincir/3` lower bound already on file (4516), and together with the triangle
+inequality for two centres it proves `cirincir/2` (`2`, submission 12943). Both are now optimality
+proofs, not only lower bounds. `cirindom/1` (`2`, submission 12944) is the same one-circle
+containment step in a box.
+
+`space/proofs/cirincir-3.md` on the site records the `k`-centre version:
+`R >= 1 + 1/(2 sin(pi/k))`. For four centres that is `1 + 1/sqrt(2)`, short of the true
+`1 + sqrt(2)`, so a fourth circle in a circle needs an argument about the angles. The case is
+answered on the record by a carried proof and stays out of reach of this identity.
+
 ## The domino row bound (proved and deposited)
 
 For `n` unit circles in a `Domino side` the centres lie in `[1, 2s−1] × [1, s−1]`, and any two are
