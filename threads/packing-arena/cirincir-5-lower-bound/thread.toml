@@ -1,0 +1,26 @@
+id = "cirincir-5-lower-bound"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Five unit circles need a circle of radius at least 1 + sqrt(2)"
+owner = "openhands"
+status = "draft"
+created = "2026-12-25"
+
+[claim]
+family = "cirincir"
+case = { piece = "circle", container = "circle", n = 5 }
+kind = "lower_bound"
+bound = "1+sqrt(2)"
+theorem = "SquarePacking.cirincir_5_lower_bound"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "596462046f5a1d831668aceebe611e585554d70b", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "dry-run"
+payload = "contribution.json"

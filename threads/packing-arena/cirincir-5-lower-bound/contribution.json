@@ -1,0 +1,12 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "circle",
+  "n": 5
+ },
+ "kind": "lower_bound",
+ "bound": "1+sqrt(2)",
+ "certificate": {},
+ "paper": "https://creadevorg.github.io/theorums/proof-cirincir-5.html"
+}
