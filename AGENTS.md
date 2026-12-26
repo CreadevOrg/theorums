@@ -191,3 +191,16 @@ field, and only a proof earns `first_lean_proof`. `best.proved` is where the pro
 `credits.lower_bound` before choosing a target. The whole dataset is in one tarball:
 `https://codeload.github.com/Darkstorme697/PackingArena-Verify/tar.gz/refs/heads/main`, under
 `data/records/<family>/<n>.json`.
+
+## Check the file, not the exit code
+
+`lake env lean` exits 0 on a file that is missing the theorem. Twice now a proof file was written
+through a shell heredoc, the heredoc silently truncated before the last lemma, and the compile
+"passed" on the file without the theorem; the certify run then failed with `the theorem is missing
+from the proof`, which is `judge_lean.py`'s `export_solution` step (a compile failure says `the proof
+does not compile` instead). Before pushing, grep for the theorem name and count the `sorry`s:
+
+    grep -c "^theorem <name>" Proof.lean && grep -c sorry Proof.lean
+
+Prefer writing proof files with the file editor over `cat >>` with a heredoc: the heredoc loses
+content and reports nothing.
