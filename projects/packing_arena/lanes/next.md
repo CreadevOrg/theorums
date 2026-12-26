@@ -1,8 +1,9 @@
 # Next: the smallest angular gap, for five, six and seven circles
 
-`cirincir/4` is proved (submission 4721, verified). The records for `cirincir/5`, `/6`, `/7` and
-`/8` have **no proof attributed and no lower bound at all**, so a proof of any of them is a first
-proof:
+`cirincir/4` is proved (submission 4721, verified). Of the rest: `cirincir/5` is **closed** — a
+submission of a `1 + √2` bound was declined with "no bound is needed: 1+sqrt(50+10*sqrt(5))/5 is
+already proved optimal", so that value already has an optimality proof on file from someone else.
+`cirincir/6`, `/7` and `/8` still have **no proof attributed and no lower bound at all**:
 
 | n | value on the record | radius `ρ = R - 1` needed |
 |---|---|---|
@@ -27,13 +28,15 @@ that is, `R ≥ 1 + min(2, 1/sin(π/n))`. The second corner is why the ring boun
 centre near the origin is at distance `≈ ρ` from every other one, and `2ρ sin(φ/2)` says nothing
 about it. `ρ ≥ 2` covers that corner.
 
-- n = 5: `min(2, 1.7013) = 1.7013` — exactly the recorded value.
-- n = 6: `min(2, 2) = 2` — exactly the recorded value.
-- n = 7: `min(2, 2.3048) = 2` — exactly the recorded value.
+- n = 5: `min(2, 1.7013) = 1.7013` — the recorded value, but the case is closed.
+- n = 6: `min(2, 2) = 2` — exactly the recorded value, and this route is the way in.
+- n = 7: `min(2, 2.3048) = 2` — exactly the recorded value, and this route is the way in.
 - n = 8: `min(2, 2.6131) = 2` — only `R ≥ 3`, short of 3.30476. Eight circles need the ring of
   seven about a centre, which is a different argument. Leave it.
 
-So one formalisation gives three exact values.
+So one formalisation gives two exact values that are still open, `n = 6` and `n = 7`. Note that a
+bound below the area bound is refused by the reviewer: `sqrt 6` and `sqrt 7` are both above
+`1 + sqrt 2`, so the `n = 6, 7` deposits have to reach the value, not just improve on nothing.
 
 ## What has to be built
 
