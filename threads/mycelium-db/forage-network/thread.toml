@@ -16,7 +16,7 @@ refuted_by = "a duplicate rate that costs more than a coordinator, a receipt set
 [verify]
 adapter = "design"
 receipt = "receipts/check.json"
-pins = { gistory = "ea08fbd", gistory_relay = "27125938", gistory_npm = "1.2.0", mycelium = "e9e44d8b", mycelium_sync = "6ab7a93", p0_pr = 269, p1_pr = 270, p1b_pr = 271, mycelium_pr = 273, sync_pr = 1, gistory_issue = 136, coreforge = "1.10.4" }
+pins = { gistory = "ea08fbd", gistory_relay = "27125938", gistory_npm = "1.2.0", mycelium = "e9e44d8b", mycelium_sync = "2a97618", p0_pr = 269, p1_pr = 270, p1b_pr = 271, mycelium_pr = 273, sync_pr = 1, gistory_issue = 136, coreforge = "1.10.4" }
 
 [submit]
 status = "none"

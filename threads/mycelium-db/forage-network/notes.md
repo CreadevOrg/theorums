@@ -111,7 +111,7 @@ and no npm are needed for the forager. The browser page can use `gistory-sync`
 - **Upstream ask** (Gistory #136): transport-only Python client + shared
   conformance vectors. Issue, not a PR, because another agent is working there.
 
-Local evidence (2026-12-26, `mycelium-sync` main `6ab7a93`):
+Local evidence (2026-12-26, `mycelium-sync` main `2a97618`):
 
 - `coreforge doctor`: 47 gates, 0 fail; `npm run build`: 5/5 pages, including a
   clean build after removing `web/node_modules` (`prebuild` installs them).
@@ -126,7 +126,11 @@ Live (2026-12-26, `mycelium-sync.creadev.org`): the Pages deploy serves the site
 and `functions/` (root at `web`; the web prebuild copies the functions into
 `web/functions`). `GET /api/health` answers 503 with
 `detail: "chains table not found"`; the binding is present, but the production D1
-has no schema yet. Applying the migrations is the one remaining step.
+has no schema yet. The Migrate D1 workflow (`2a97618`) mirrors Gistory's lane:
+manual dispatch (dry run default) and a push touching `migrations/`. Its first
+run passed `verify` and stopped at `Configure wrangler` because
+`CLOUDFLARE_API_TOKEN` is not set in the `production` environment. Applying the
+migrations is the one remaining step.
 
 ## Relay decision
 

@@ -6,7 +6,7 @@
   "pins": {
     "gistory": "v1.2.0 / 27125938",
     "coreforge": "1.10.4",
-    "mycelium_sync": "6ab7a93",
+    "mycelium_sync": "2a97618",
     "mycelium": "e9e44d8b",
     "wrangler": "4.177.0",
     "typescript": "5.9.3"
@@ -21,7 +21,8 @@
     "local_two_device": "handshake, push, pull, decrypt; status head 1, devices 2",
     "local_cli": "forage join and forage status against http://127.0.0.1:8788",
     "clean_pages_build": "npm run build after removing web/node_modules: 5/5 pages, SEO clean",
-    "live_health": "GET https://mycelium-sync.creadev.org/api/health -> 503; relay route ok, d1 detail \"chains table not found\""
+    "live_health": "GET https://mycelium-sync.creadev.org/api/health -> 503; relay route ok, d1 detail \"chains table not found\"",
+    "migrate_workflow": "verify passed; migrate blocked at Configure wrangler: CLOUDFLARE_API_TOKEN missing in production"
   },
   "not_done": [
     "apply the migrations to the production D1",
