@@ -23,8 +23,14 @@ Verified results for packing problems, and the machinery that produces them.
 * [Three unit circles need a circle of radius 1 + 2/√3](proof-cirincir-3.md) — tight from one
   sum-of-squares identity, in
   [`threads/packing-arena/cirincir-3-lower-bound`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-3-lower-bound).
-* [Five unit circles need a circle of radius at least 1 + √2](proof-cirincir-5.md) — the first
-  bound recorded for the case; the four-vector lemma applied to any four of the five centres.
+* [Five unit circles need a circle of radius 1 + √(50+10√5)/5](proof-cirincir-5.md) — Graham's
+  1968 value, the `n = 5` case of `cos(2π/n) ≤ 1/2` making `(ρ, ρ)` the binding corner, in
+  [`threads/packing-arena/cirincir-5-optimal`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-5-optimal).
+* [Six unit circles need a circle of radius 3](proof-cirincir-6.md) and [seven need the same](proof-cirincir-7.md) —
+  an angular pigeonhole into sectors `[2πk/n, 2π(k+1)/n)`, in
+  [`threads/packing-arena/cirincir-6-optimal`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-6-optimal).
+* [Three unit circles need a triangle of leg 4 + √2](proof-cirintan-3.md) — eroding the triangle
+  turns the three side distances into one sum.
 * [Two or three unit circles in an equilateral triangle need side 2 + 2√3](proof-cirintri-2.md) — the distances to the three sides sum to a constant, and two centres two apart inside the eroded triangle force the side ([/3](proof-cirintri-3.md)).
 
 ## What this is for

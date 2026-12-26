@@ -1,7 +1,8 @@
 # Forage: a colony of Python foragers over a Gistory chain
 
-Status: design only. No code, no PR, no submission. This is the protocol the `mycelium forage`
-client and the `/network` page would implement.
+Status: the protocol is implemented and the relay is built; the production Pages/D1
+deployment is the remaining step. No submission. The client is `mycelium forage`
+(P1/P1b); the self-hosted relay is `dhaupin/mycelium-sync` (P0).
 
 ## The idea
 
@@ -88,9 +89,71 @@ The relay model is generic even though the app merge is not. Pinned at `ea08fbd`
 - `POST /sync/handshake`, `POST /sync/push`, `GET /sync/pull`, `GET /sync/status`
 - pairing token `GS1-<chainId>.<writeSecret>`; the relay stores only `SHA-256(writeSecret)`
 
-A Python port is small: `hashlib.pbkdf2_hmac`, `cryptography` AESGCM, `zlib` raw deflate, and
-`urllib`. No Node and no npm are needed for the forager. The browser page can use
-`gistory-sync` once the current version is published; until then it pins the repo commit.
+The Python transport is implemented in `mycelium/gistory.py` (`GistoryClient`,
+`hashlib.pbkdf2_hmac`, `cryptography` AESGCM, `zlib` raw deflate, `urllib`). No Node
+and no npm are needed for the forager. The browser page can use `gistory-sync`
+1.2.0; the client and the relay both pin the same protocol.
+
+## Implementation (2026-12-26)
+
+- **P1** (mycelium #270, `9814c70f`): `mycelium.gistory` + `mycelium.colony`; the
+  `forage join/status/publish` commands.
+- **P1b** (mycelium #271, `56f81038`): Ed25519 receipt signatures via
+  `MYCELIUM_FORAGE_KEY`, `--require-signature`, and shard claims with expiry.
+- **P0 relay** (mycelium-sync #1, `d3f87fa9`): `mycelium-sync.creadev.org` is a
+  coreforge 1.10.4 site with Gistory `v1.2.0` (`27125938`) sync routes only:
+  handshake, push, pull, status, the shared sync/guards/fan-out modules, D1
+  migrations, schema, migration and maintenance runners. `api/health.ts` is the
+  only local fork (`mycelium-sync-relay`; no secrets/object-storage capability).
+- **Relay client** (mycelium #273, `e9e44d8b`): `MYCELIUM_FORAGE_RELAY` overrides
+  the default relay; `--relay` still wins. `join/status` now read Gistory's
+  `serverSeq` and `devices`, not the fake relay's `head`/`roster`.
+- **Upstream ask** (Gistory #136): transport-only Python client + shared
+  conformance vectors. Issue, not a PR, because another agent is working there.
+
+Local evidence (2026-12-26, `mycelium-sync` main `7817ffe`):
+
+- `coreforge doctor`: 47 gates, 0 fail; `npm run build`: 5/5 pages, including a
+  clean build after removing `web/node_modules` (`prebuild` installs them).
+- `tsc -p tsconfig.json` and `wrangler pages functions build`: pass.
+- `relay:migrate:local`: 15 migrations applied; `relay:migrate:check`: `schema.sql`
+  matches the migration-built shape.
+- `GET /api/health`: `ok:true`, `service:mycelium-sync-relay`, `sync:true`.
+- Two clients handshake, push, pull, decrypt; `forage join`/`forage status` work
+  against the local relay. Status sees two devices and head `1`.
+
+Live (2026-12-26, `mycelium-sync.creadev.org`): the Pages deploy serves the site
+and `functions/` (root at `web`; the web prebuild copies the functions into
+`web/functions`). `GET /api/health` answers 503 with
+the production D1 had no schema. The Migrate D1 workflow now mirrors Gistory's
+lane (manual dispatch, dry run default; a main push touching `migrations/`).
+With the `production` secrets in place it ran the 15 migrations, re-checked
+schema parity, and `/api/health` now returns 200 with `capabilities.sync:true`.
+
+The live two-device smoke (`smoke-5d0c66355abd`) handshook, pushed one encrypted
+record, pulled it from the second device, and read a two-device roster. The first
+Python attempt was refused by Cloudflare with 1010; the client now sends a real
+`User-Agent`, and mycelium PR #274 (`a8e838bd`) is merged.
+
+The companion Maintain D1 lane is now in `mycelium-sync` (`7817ffe`): daily at
+03:17 UTC, manual dry run by default, with the same `verify` gate and the
+maintenance SQL self-check. A dry run against production passed. Gistory has
+open issues #137 (normalize pasted Cloudflare ids in both workflows) and #138
+(decide whether migrations, schema, and the DB runners ship in the release
+tarball, which currently includes `DEPLOY.md` but not those files).
+
+## Relay decision
+
+Use one subdomain, `mycelium-sync.creadev.org`. Cloudflare's free tier does not
+allow a second-level subdomain, so the relay is not `sync.mycelium.creadev.org`.
+The relay is a Cloudflare Pages project: build `npm run build`, output
+`web/dist`, functions at the repo root `functions/`, one D1 database bound as
+`GISTRY_DB`. The site shell is coreforge; the relay code stays upstream-shaped
+so Gistory's own coreforge migration has a working reference.
+
+Not done yet: create the production D1, bind it in Pages, attach the custom
+domain, and run a remote two-device `live-test-*` smoke. These need Cloudflare
+credentials and are deliberately outside this thread.
 
 ## Website
 

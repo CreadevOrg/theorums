@@ -156,3 +156,51 @@ the record already gave the value.
 Two deposits were declined before this, both rightly: `taninsqu/8` because the pieces fill the
 container (`best.fills`), and `squareintri/7` because the record is already proved optimal and the
 bound follows from the areas alone. Read `best.fills` and `best.proved` before writing a proof.
+
+## Two pigeonholes that carried the circle cases
+
+`cirincir/6` and `cirincir/7` (both `3`) needed the angular pigeonhole, and the way to formalise it
+without sorting is to bucket: `Nat.floor` of `n·θ/2π` puts the angles in `[0, 2π)` into the `n`
+half-open sectors of width `w = 2π/n`. Two in one sector are within `w`. Otherwise the bucket map is
+injective, hence a permutation of `Fin n`, and its inverse reindexes the angles by sector; then
+`G : ℕ → ℝ` (the angle of the centre in sector `k`, padded past `n`) has nonnegative successive
+differences, `Finset.sum_range_sub` gives `Σ (G(k+1) - G(k)) = G(n-1) - G(0)`, and adding the
+wrapping gap `G(0) + 2π - G(n-1)` gives `2π` exactly. `Finset.sum_lt_sum_of_nonempty` on the `n`
+gaps is the pigeonhole itself. The wrapping case is handled by `Real.cos_two_pi_sub`.
+
+`circle_six` turns that into geometry: with `Complex.arg`, `Complex.norm_mul_cos_arg` and
+`Complex.norm_mul_sin_arg`, the inner product of two centres is `r·s·cos (a - b)`, so an angle of at
+most `π/3` gives `dist² ≤ r² + s² - r·s ≤ ρ²` (the last step needs the three products
+`(ρ-r)(ρ-s)`, `r(ρ-r)`, `s(ρ-s)` as `nlinarith` hints). A centre at the origin is a separate case:
+everything else is then two away, so `ρ ≥ 2` immediately.
+
+`cirintan/3` (`4 + √2`) needed the other pigeonhole: for three centres in the eroded right triangle,
+`x - y` lies in `[-L, L]`, and three numbers in an interval of length `2L` have two within `L` of
+each other (two share a sign), so one pair has
+`d² = ((Δ(x+y))² + (Δ(x-y))²)/2 ≤ L²`. A *pair* alone only gives `L ≥ √2` via `|Δx| + |Δy| ≤ 2L` —
+do not try to prove the two-centre version, it is false.
+
+The `n ≤ 6` case of the same argument, with the corner `(ρ, ρ)` of `[0, ρ]²` binding because
+`cos(2π/n) ≤ 1/2`, gives `ρ ≥ 1/sin(π/n)` — the exact values of `cirincir/4`, `/5` and `/6`. The
+identity `2ρ²(1-c) - (r²+s²-2rsc) = (ρ²-r²) + (ρ²-s²) - 2c(ρ²-rs)` is the one that goes through
+`nlinarith`: write the difference, not the maximum over the square.
+
+A paper proof is not a Lean proof: 656 of the arena's cases carry `best.proved` with no `lean`
+field, and only a proof earns `first_lean_proof`. `best.proved` is where the proof lives (not
+`credits.proved`), so read `best.proved`, `best.trivial` (trivial cases earn nothing) and
+`credits.lower_bound` before choosing a target. The whole dataset is in one tarball:
+`https://codeload.github.com/Darkstorme697/PackingArena-Verify/tar.gz/refs/heads/main`, under
+`data/records/<family>/<n>.json`.
+
+## Check the file, not the exit code
+
+`lake env lean` exits 0 on a file that is missing the theorem. Twice now a proof file was written
+through a shell heredoc, the heredoc silently truncated before the last lemma, and the compile
+"passed" on the file without the theorem; the certify run then failed with `the theorem is missing
+from the proof`, which is `judge_lean.py`'s `export_solution` step (a compile failure says `the proof
+does not compile` instead). Before pushing, grep for the theorem name and count the `sorry`s:
+
+    grep -c "^theorem <name>" Proof.lean && grep -c sorry Proof.lean
+
+Prefer writing proof files with the file editor over `cat >>` with a heredoc: the heredoc loses
+content and reports nothing.

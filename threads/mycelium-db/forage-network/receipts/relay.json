@@ -1,0 +1,39 @@
+{
+  "schema": "mycelium-relay-receipt@1",
+  "thread": "forage-network",
+  "domain": "https://mycelium-sync.creadev.org",
+  "status": "live; migrations applied; two-device smoke passed",
+  "pins": {
+    "gistory": "v1.2.0 / 27125938",
+    "coreforge": "1.10.4",
+    "mycelium_sync": "7817ffe",
+    "mycelium": "a8e838bd",
+    "wrangler": "4.177.0",
+    "typescript": "5.9.3"
+  },
+  "checks": {
+    "coreforge_doctor": "47 gates, 0 fail",
+    "coreforge_build": "5/5 pages rendered; SEO audit clean",
+    "relay_typecheck": "tsc -p tsconfig.json passed",
+    "relay_functions_bundle": "wrangler pages functions build passed",
+    "migrations": "15 applied to local D1; schema.sql matches the migration-built shape",
+    "local_health": "ok:true; service mycelium-sync-relay; capabilities.sync:true",
+    "local_two_device": "handshake, push, pull, decrypt; status head 1, devices 2",
+    "local_cli": "forage join and forage status against http://127.0.0.1:8788",
+    "clean_pages_build": "npm run build after removing web/node_modules: 5/5 pages, SEO clean",
+    "live_health": "GET https://mycelium-sync.creadev.org/api/health -> 200; relay ok; d1 Query completed; sync true",
+    "migrate_workflow": "run 51885571198: verify + migrate + schema parity + health probe all passed",
+    "live_smoke": "chain smoke-5d0c66355abd: handshake 0, push seq 1, pull 1, roster 2, roundTrip true",
+    "maintain_workflow": "Maintain D1 dry run 51889793778: verify + configure + status passed, no writes"
+  },
+  "not_done": [
+    "open the Gistory Python transport PR after issue #136 is answered",
+    "mirror Gistory maintenance.yml if wanted"
+  ],
+  "notes": "Relay code is vendored from Gistory; only api/health.ts is forked. No credential or real database id is in the tree.",
+  "upstream_issues": {
+    "136": "Python transport + conformance vectors",
+    "137": "normalize pasted Cloudflare ids before wrangler",
+    "138": "release tarball vs migrations/schema/DB runners"
+  }
+}

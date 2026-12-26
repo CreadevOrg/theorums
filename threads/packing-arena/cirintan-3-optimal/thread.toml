@@ -1,0 +1,26 @@
+id = "cirintan-3-optimal"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Three unit circles in a right isosceles triangle need leg 4 + sqrt(2)"
+owner = "openhands"
+status = "verified"
+created = "2026-12-26"
+
+[claim]
+family = "cirintan"
+case = { piece = "circle", container = "tan", n = 3 }
+kind = "optimal"
+value = "4+sqrt(2)"
+theorem = "SquarePacking.cirintan_3_optimal"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "596462046f5a1d831668aceebe611e585554d70b", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "dry-run"
+payload = "contribution.json"

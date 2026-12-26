@@ -1,0 +1,27 @@
+{
+  "adapter": "arena-live-smoke",
+  "generatedAt": "2026-12-26T02:45:00Z",
+  "pins": {
+    "mycelium": "a8e838bd",
+    "mycelium_sync": "7c11cf4",
+    "gistory": "27125938"
+  },
+  "relay": "https://mycelium-sync.creadev.org",
+  "health": {
+    "status": 200,
+    "ok": true,
+    "service": "mycelium-sync-relay",
+    "sync": true
+  },
+  "smoke": {
+    "chain": "smoke-5d0c66355abd",
+    "deviceA": "8b3d49269b649e39",
+    "deviceB": "29369b8f45717573",
+    "handshakeSeq": 0,
+    "pushSeq": 1,
+    "pulled": 1,
+    "roster": 2,
+    "roundTrip": true
+  },
+  "notes": "No passphrase, write secret, ciphertext, or credential is recorded here."
+}
