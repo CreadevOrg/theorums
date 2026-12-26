@@ -111,7 +111,7 @@ and no npm are needed for the forager. The browser page can use `gistory-sync`
 - **Upstream ask** (Gistory #136): transport-only Python client + shared
   conformance vectors. Issue, not a PR, because another agent is working there.
 
-Local evidence (2026-12-26, `mycelium-sync` staging `243cc907`):
+Local evidence (2026-12-26, `mycelium-sync` main `9280207`):
 
 - `coreforge doctor`: 47 gates, 0 fail; `npm run build`: 5/5 pages, including a
   clean build after removing `web/node_modules` (`prebuild` installs them).
