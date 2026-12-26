@@ -1,7 +1,7 @@
-# Six and seven unit circles in a circle of radius three
+# Seven unit circles in a circle of radius three
 
 `cirincir/6` and `cirincir/7` both carry the value `3` with no proof and no lower bound at all, so
-these are the first proofs of either value.
+these are the first Lean proofs of either value (Graham proved both in 1968).
 
 ## The angular pigeonhole
 
@@ -33,4 +33,4 @@ we have `2π/n ≤ π/3`, hence `cos ≥ 1/2`, and both `n = 6` and `n = 7` give
 At radius three the six centres of a regular hexagon of circumradius two fit, with distances `2` and
 `2√3`; for seven circles one more sits at the centre. Both are tight.
 
-The Lean file is [`threads/packing-arena/cirincir-6-optimal/Proof.lean`](https://github.com/CreadevOrg/theorums/blob/staging/threads/packing-arena/cirincir-6-optimal/Proof.lean).
+The Lean file is [`threads/packing-arena/cirincir-7-optimal/Proof.lean`](https://github.com/CreadevOrg/theorums/blob/staging/threads/packing-arena/cirincir-7-optimal/Proof.lean).

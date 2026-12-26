@@ -1,7 +1,7 @@
 # Six and seven unit circles in a circle of radius three
 
 `cirincir/6` and `cirincir/7` both carry the value `3` with no proof and no lower bound at all, so
-these are the first proofs of either value.
+these are the first Lean proofs of either value (Graham proved both in 1968).
 
 ## The angular pigeonhole
 

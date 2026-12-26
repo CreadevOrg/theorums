@@ -180,6 +180,14 @@ each other (two share a sign), so one pair has
 `d² = ((Δ(x+y))² + (Δ(x-y))²)/2 ≤ L²`. A *pair* alone only gives `L ≥ √2` via `|Δx| + |Δy| ≤ 2L` —
 do not try to prove the two-centre version, it is false.
 
-Numbers that are *not* tight are a trap: `cirintan/4` carries `2 + 3√2`, but four centres
-`(0,0), (2,0), (0,2), (2,2)` fit the eroded triangle at `L = 4`, so `leg = 6 + √2` beats nothing and
-blocks the route. Check that the recorded value is achievable from the value before starting.
+The `n ≤ 6` case of the same argument, with the corner `(ρ, ρ)` of `[0, ρ]²` binding because
+`cos(2π/n) ≤ 1/2`, gives `ρ ≥ 1/sin(π/n)` — the exact values of `cirincir/4`, `/5` and `/6`. The
+identity `2ρ²(1-c) - (r²+s²-2rsc) = (ρ²-r²) + (ρ²-s²) - 2c(ρ²-rs)` is the one that goes through
+`nlinarith`: write the difference, not the maximum over the square.
+
+A paper proof is not a Lean proof: 656 of the arena's cases carry `best.proved` with no `lean`
+field, and only a proof earns `first_lean_proof`. `best.proved` is where the proof lives (not
+`credits.proved`), so read `best.proved`, `best.trivial` (trivial cases earn nothing) and
+`credits.lower_bound` before choosing a target. The whole dataset is in one tarball:
+`https://codeload.github.com/Darkstorme697/PackingArena-Verify/tar.gz/refs/heads/main`, under
+`data/records/<family>/<n>.json`.

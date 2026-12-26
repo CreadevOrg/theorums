@@ -61,15 +61,29 @@ Both are proved, in one file, `threads/packing-arena/cirincir-6-optimal/Proof.le
 six ring neighbours of the centre are `2π/6` apart from each other, and with the seventh ring point
 the angular pigeonhole has to be replaced by a counting argument on the ring.
 
-## Next, and one trap
+## Where the bound falls
 
-- `cirintan/3 = 4 + √2` is proved (`cirintan-3-optimal`).
-- `cirintan/4 = 2 + 3√2` **cannot** be proved and is not even a valid lower bound: the four centres
-  `(0,0), (2,0), (0,2), (2,2)` in the eroded triangle of leg `L = 4` are pairwise at least two apart,
-  so `leg = 6 + √2 = 7.414` is feasible — worse than the recorded `6.243`, which means the record is
-  the best known arrangement but not the optimum. Do not spend time on `kind = optimal` there; an
-  *improvement* would need a packing with `leg < 2 + 3√2`, that is four centres in `L < 3√2`.
-- The deposits `cirintan-3-optimal`, `cirincir-6-optimal` and `cirincir-7-optimal` are certified and
-  their payloads are attached; `tools.theorums submit <id> --send` needs `PA_KEY` (or
-  `PA_KEY_FILE`), which was not available in this environment.
-- `cirincir/8 = 1 + 1/sin(π/7)` needs the ring argument sketched above.
+`cirincir/4 = 1 + √2`, `cirincir/5 = 1 + √(50+10√5)/5` and `cirincir/6 = 3` are all the `n ≤ 6` case
+of one inequality: two centres are at most `2π/n ≤ π/3` apart, and `cos(2π/n) ≤ 1/2` makes `(ρ, ρ)`
+the binding corner of `[0, ρ]²`, giving `ρ ≥ 1/sin(π/n)`. All three are proved in Lean
+(`cirincir-4` at the time of writing, `cirincir-5-optimal`, `cirincir-6-optimal`).
+
+For `n ≥ 7` the bound `1/sin(π/n)` is *false* as a general statement — `2π/n < π/3` puts `(ρ, 0)`
+back in charge and only `ρ ≥ 2` comes out, which for `n ≥ 8` is below the recorded value. The way in
+is the annulus: if every centre is at distance at least `2` from the origin, the same pigeonhole
+with the corner `(ρ, ρ)` gives exactly `ρ ≥ 1/sin(π/n)`, so what is missing is the case "some centre
+is closer than `2`", which is Pirl's/Braaksma's case analysis (`cirincir/8`, `/9`).
+
+## Next
+
+- `cirincir/8 = 1 + 1/sin(π/7)` (Braaksma 1963) and `/9 = 1 + √(4+2√2)` (Pirl 1969) are `proved` on
+  paper with **no Lean proof**: `first_lean_proof` is empty for both. They need the annulus case
+  split above.
+- `cirintan/3 = 4 + √2` is proved (`cirintan-3-optimal`); `cirintan/4 = 2 + 3√2` is Xu's, eroded
+  triangle leg `2√2`, its arrangement three corners plus the midpoint of the hypotenuse, and is
+  still without a Lean proof.
+- The three deposits `cirintan-3-optimal`, `cirincir-6-optimal`, `cirincir-7-optimal` are certified
+  and their payloads attached, and `cirincir-5-optimal` is certified too; sending them needs
+  `PA_KEY` (or `PA_KEY_FILE`), which was not available in this environment.
+- `cirintri` `n = 4…9`, `cirinsqu` `n = 6…9`, `squinsqu` `n = 2, 3, 5…8` and most of the other
+  classical families are `proved` on paper with no Lean proof: that is the wide field.
