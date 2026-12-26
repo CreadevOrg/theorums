@@ -111,7 +111,7 @@ and no npm are needed for the forager. The browser page can use `gistory-sync`
 - **Upstream ask** (Gistory #136): transport-only Python client + shared
   conformance vectors. Issue, not a PR, because another agent is working there.
 
-Local evidence (2026-12-26, `mycelium-sync` main `7c11cf4`):
+Local evidence (2026-12-26, `mycelium-sync` main `7817ffe`):
 
 - `coreforge doctor`: 47 gates, 0 fail; `npm run build`: 5/5 pages, including a
   clean build after removing `web/node_modules` (`prebuild` installs them).
@@ -134,6 +134,13 @@ The live two-device smoke (`smoke-5d0c66355abd`) handshook, pushed one encrypted
 record, pulled it from the second device, and read a two-device roster. The first
 Python attempt was refused by Cloudflare with 1010; the client now sends a real
 `User-Agent`, and mycelium PR #274 (`a8e838bd`) is merged.
+
+The companion Maintain D1 lane is now in `mycelium-sync` (`7817ffe`): daily at
+03:17 UTC, manual dry run by default, with the same `verify` gate and the
+maintenance SQL self-check. A dry run against production passed. Gistory has
+open issues #137 (normalize pasted Cloudflare ids in both workflows) and #138
+(decide whether migrations, schema, and the DB runners ship in the release
+tarball, which currently includes `DEPLOY.md` but not those files).
 
 ## Relay decision
 

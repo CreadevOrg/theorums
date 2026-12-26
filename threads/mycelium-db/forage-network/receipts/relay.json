@@ -6,7 +6,7 @@
   "pins": {
     "gistory": "v1.2.0 / 27125938",
     "coreforge": "1.10.4",
-    "mycelium_sync": "7c11cf4",
+    "mycelium_sync": "7817ffe",
     "mycelium": "a8e838bd",
     "wrangler": "4.177.0",
     "typescript": "5.9.3"
@@ -23,11 +23,17 @@
     "clean_pages_build": "npm run build after removing web/node_modules: 5/5 pages, SEO clean",
     "live_health": "GET https://mycelium-sync.creadev.org/api/health -> 200; relay ok; d1 Query completed; sync true",
     "migrate_workflow": "run 51885571198: verify + migrate + schema parity + health probe all passed",
-    "live_smoke": "chain smoke-5d0c66355abd: handshake 0, push seq 1, pull 1, roster 2, roundTrip true"
+    "live_smoke": "chain smoke-5d0c66355abd: handshake 0, push seq 1, pull 1, roster 2, roundTrip true",
+    "maintain_workflow": "Maintain D1 dry run 51889793778: verify + configure + status passed, no writes"
   },
   "not_done": [
     "open the Gistory Python transport PR after issue #136 is answered",
     "mirror Gistory maintenance.yml if wanted"
   ],
-  "notes": "Relay code is vendored from Gistory; only api/health.ts is forked. No credential or real database id is in the tree."
+  "notes": "Relay code is vendored from Gistory; only api/health.ts is forked. No credential or real database id is in the tree.",
+  "upstream_issues": {
+    "136": "Python transport + conformance vectors",
+    "137": "normalize pasted Cloudflare ids before wrangler",
+    "138": "release tarball vs migrations/schema/DB runners"
+  }
 }
