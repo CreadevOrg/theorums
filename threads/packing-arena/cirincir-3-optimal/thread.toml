@@ -1,0 +1,27 @@
+id = "cirincir-3-optimal"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Three unit circles in a circle need radius 1 + 2/sqrt(3)"
+owner = "openhands"
+status = "draft"
+created = "2026-12-26"
+
+[claim]
+family = "cirincir"
+case = { piece = "circle", container = "circle", n = 3 }
+kind = "optimal"
+value = "1+2/sqrt(3)"
+theorem = "SquarePacking.cirincir_3_optimal"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "not-submitted"
+receipt = "receipts/submission.json"
+payload = "contribution.json"

@@ -1,0 +1,27 @@
+id = "cirincir-2-optimal"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Two unit circles in a circle need radius 2"
+owner = "openhands"
+status = "draft"
+created = "2026-12-26"
+
+[claim]
+family = "cirincir"
+case = { piece = "circle", container = "circle", n = 2 }
+kind = "optimal"
+value = "2"
+theorem = "SquarePacking.cirincir_2_optimal"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "not-submitted"
+receipt = "receipts/submission.json"
+payload = "contribution.json"
