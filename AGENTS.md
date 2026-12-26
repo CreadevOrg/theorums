@@ -289,3 +289,23 @@ which is a case analysis rather than a pigeonhole.
   Prefer a `Fin 4` classification with an `iff` lemma (`quad_iff`) over a pair of `Bool`s.
 * `simp [f] <;> linarith` fails with "no goals to be solved" when `simp` closes a goal; use
   `refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [f] <;> try linarith`.
+
+## The right triangle, and the trap of the module header
+
+`cirintan/1` (legs `2 + √2`) is one centre: at least one from both legs and `√2` from the
+hypotenuse, so `2 ≤ leg − √2`. Two things did not work on the first try, both about the *file*, not
+the mathematics:
+
+* **The challenge file is the file.** Since Lean 4.37 the challenge writes `module`,
+  `public import …` and `@[expose] public section`. Definitions written outside that section do not
+  carry `@[expose]`, and `lake comparator` then says `Const does not match between challenge and
+  target 'SquarePacking.Tan'` even though the bodies are the same text. Start the proof file from
+  the challenge file verbatim: keep its header and definitions, add imports and lemmas after them.
+  `#print Foo` with `set_option pp.all true` on both files must give the same output.
+* **`lean file.lean` is not `lake build`.** Elaborating a file does not compile its definitions, so a
+  plain `def pt` depending on `Real.instRCLike` passes locally and fails in the judge with "failed to
+  compile definition, consider marking it as 'noncomputable'". Mark coordinate helpers
+  `noncomputable def`, or put them in a `noncomputable section`.
+
+The older threads (`Tri56pack.lean`, `Squarepack.lean`) predate the `module` header; new proofs
+should copy the challenge, as `cirintan-1-optimal/Proof.lean` now does.

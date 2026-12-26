@@ -32,6 +32,8 @@ Verified results for packing problems, and the machinery that produces them.
 * [Three unit circles need a triangle of leg 4 + √2](proof-cirintan-3.md) — eroding the triangle
   turns the three side distances into one sum.
 * [Two or three unit circles in an equilateral triangle need side 2 + 2√3](proof-cirintri-2.md) — the distances to the three sides sum to a constant, and two centres two apart inside the eroded triangle force the side ([/3](proof-cirintri-3.md)).
+* [One unit circle in a right isosceles triangle needs legs 2 + √2](proof-cirintan-1.md) — one from
+  both legs and √2 from the hypotenuse.
 * [Two unit circles in a square need side 2 + √2](proof-cirinsqu-2.md) — the diagonal; and
   [five need 2 + 2√2](proof-cirinsqu-5.md) — five centres in four quadrants of the eroded square.
 * [Five and six unit circles in an equilateral triangle need side 4 + 2√3](proof-cirintri-5.md) — the
