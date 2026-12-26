@@ -1,0 +1,10 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "triangle",
+  "n": 6
+ },
+ "kind": "optimality",
+ "value": "4+2*sqrt(3)"
+}
