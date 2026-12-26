@@ -1,0 +1,11 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "circle",
+  "n": 7
+ },
+ "kind": "optimality",
+ "value": "3",
+ "certificate": {}
+}

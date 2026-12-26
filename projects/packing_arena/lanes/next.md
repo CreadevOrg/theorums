@@ -38,24 +38,31 @@ So one formalisation gives two exact values that are still open, `n = 6` and `n 
 bound below the area bound is refused by the reviewer: `sqrt 6` and `sqrt 7` are both above
 `1 + sqrt 2`, so the `n = 6, 7` deposits have to reach the value, not just improve on nothing.
 
-## What has to be built
+## Done: `n = 6` and `n = 7`
 
-1. **The angular pigeonhole.** For `n` points in the plane, all nonzero, there are two whose
-   directions differ by at most `2π/n` in the circular sense. The clean route in Lean is to sort
-   the angles: `n` reals in `[0, 2π)` have `n` cyclic gaps summing to `2π`, so the smallest is at
-   most `2π/n` (this covers the evenly spaced extremal case with equality, which a bucket
-   pigeonhole does not). Then `‖p - q‖² = r² + s² - 2rs·cos θ` with `cos θ ≥ cos(2π/n)`,
-   from `Real.cos_le_cos_of_nonneg_of_le_pi` and `0 ≤ θ ≤ 2π/n ≤ π` for `n ≥ 2`.
+Both are proved, in one file, `threads/packing-arena/cirincir-6-optimal/Proof.lean`:
 
-   `Complex.arg` and `Real.Angle` are the available tools; `Real.Angle` behaves better on the
-   circle (`x ≠ 0 → Complex.exp (I * x.arg) = x / ‖x‖`).
+1. **The angular pigeonhole** (`circle_pigeonhole`). Rather than sorting, the angles in `[0, 2π)` are
+   bucketed into the `n` half-open sectors of width `w = 2π/n` by `Nat.floor` of `n·θ/2π`. If two
+   angles share a sector they are within `w`. Otherwise the sector map is injective, hence a
+   permutation of `Fin n`, and its inverse reindexes the angles by sector: the boosted sequence
+   `G : ℕ → ℝ` has `G (k+1) - G k ≥ 0` and telescopes, so the `n` gaps including the wrapping one
+   sum to `2π` (`Finset.sum_range_sub`) and the smallest is at most `w`. The wrapping case is
+   reflected with `Real.cos_two_pi_sub`.
+2. **The geometry** (`circle_six`). `Complex.arg` gives the two angles, `Complex.norm_mul_cos_arg`
+   the coordinates, so `dot c i c j = ‖c i‖‖c j‖ cos (a i - a j) ≥ ‖c i‖‖c j‖/2` once the angle is at
+   most `π/3`, and `dist² ≤ ‖c i‖² + ‖c j‖² - ‖c i‖‖c j‖ ≤ ρ²`. A centre at the origin is handled
+   separately: every other centre is then two away, so `ρ ≥ 2` outright.
+3. **The arrangements**: the hexagon of circumradius two, plus the origin for `n = 7` — `Q(sqrt 3)`
+   arithmetic, closed by `fin_cases` and `nlinarith`.
 
-2. **The quadratic corner.** `r, s ∈ [0, ρ] → r² + s² - 2crs ≤ max(ρ², 2ρ²(1-c))` for `c ∈ [0,1]`
-   — `nlinarith`, after splitting on `s ≤ r` and on `2c ≤ 1`.
+`cirincir/8` stays out of reach of this route (`min(2, 1/sin(π/7)) = 2` gives only `R ≥ 3`, short of
+3.30476). Eight circles need the ring of seven about a centre, which is a different argument: the
+six ring neighbours of the centre are `2π/6` apart from each other, and with the seventh ring point
+the angular pigeonhole has to be replaced by a counting argument on the ring.
 
-3. **The arrangement**, for the `IsLeast` statement rather than a bare lower bound: the ring
-   centres at `ρ·(cos(2πk/n), sin(2πk/n))` with `ρ = 1/sin(π/n)`, which needs
-   `sin(π/5)`, `sin(π/6) = 1/2` and `sin(π/7)` (the fields `Q(sin(π/5))`, `Q`, `Q(sin(π/7))`).
-   For `n = 6` the ring has radius 2 and the arithmetic is `Q(sqrt 3)`.
+## Next
 
-Step 1 is the work; steps 2 and 3 are an afternoon each.
+- `cirintan/3 = 4 + √2` is proved (`cirintan-3-optimal`); the next triangular case is `cirintan/4`,
+  still without a proof.
+- `cirincir/8 = 1 + 1/sin(π/7)` needs the ring argument sketched above.
