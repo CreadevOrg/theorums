@@ -171,3 +171,20 @@ PR #270 as `9814c70f`.
 
 Still open: receipts are unsigned, the forager does not write claims yet, and
 there is no `/network` page. Next is signing and claims, then the two boards.
+
+## P1b landed
+
+Receipts now carry an Ed25519 signature over their content hash, and a
+forager claims free shards by `sha256(device:shard)` priority with an
+expiring lease; `run --shard` runs only the claimed units. Verification
+recomputes every receipt and checks the signature when present;
+`--require-signature` refuses an unsigned one. Landed in mycelium PR #271 as
+`56f81038`.
+
+`gistory-sync` 1.2.0 is published on npm; the browser boards pin it. The
+Python client still speaks the protocol pinned at `ea08fbd`. The live relay at
+`gistory.creadev.org` reports `sync: true`; the client tests run against an
+in-process relay, not the live chain, so a live join is the next smoke test.
+
+Still open: `/network` (authenticated colony and public aggregate), and the
+claim/backoff loop is deliberately simple until a duplicate rate is measured.
