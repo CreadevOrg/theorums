@@ -1,0 +1,20 @@
+name: certify cirintri-6-optimal
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging]
+    paths:
+      - threads/packing-arena/cirintri-6-optimal/Proof.lean
+      - .github/workflows/certify-cirintri-6-optimal.yml
+jobs:
+  certify:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: cirintri
+      n: 6
+      kind: optimal
+      proof: threads/packing-arena/cirintri-6-optimal/Proof.lean

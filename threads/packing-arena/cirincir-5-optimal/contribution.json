@@ -67,12 +67,5 @@
     }
    ]
   }
- },
- "verify": {
-  "workflow": "certify cirincir-5-optimal",
-  "run": 51894032692,
-  "url": "https://github.com/CreadevOrg/theorums/actions/runs/51894032692",
-  "receipt": "receipts/cirincir-5-optimal.certificate.json",
-  "verdict": "accepted (lake comparator, no axiom but propext, Quot.sound, Classical.choice)"
  }
 }
