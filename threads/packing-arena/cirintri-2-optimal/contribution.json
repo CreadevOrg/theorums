@@ -1,0 +1,12 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "triangle",
+  "n": 2
+ },
+ "kind": "optimality",
+ "value": "2+2*sqrt(3)",
+ "certificate": {},
+ "paper": "https://creadevorg.github.io/theorums/proof-cirintri-2.html"
+}
