@@ -1,0 +1,32 @@
+{
+  "schema": "mycelium-relay-receipt@1",
+  "thread": "forage-network",
+  "domain": "https://mycelium-sync.creadev.org",
+  "status": "built; production deployment pending",
+  "pins": {
+    "gistory": "v1.2.0 / 27125938",
+    "coreforge": "1.10.4",
+    "mycelium_sync": "d3f87fa9",
+    "mycelium": "e9e44d8b",
+    "wrangler": "4.177.0",
+    "typescript": "5.9.3"
+  },
+  "checks": {
+    "coreforge_doctor": "47 gates, 0 fail",
+    "coreforge_build": "5/5 pages rendered; SEO audit clean",
+    "relay_typecheck": "tsc -p tsconfig.json passed",
+    "relay_functions_bundle": "wrangler pages functions build passed",
+    "migrations": "15 applied to local D1; schema.sql matches the migration-built shape",
+    "local_health": "ok:true; service mycelium-sync-relay; capabilities.sync:true",
+    "local_two_device": "handshake, push, pull, decrypt; status head 1, devices 2",
+    "local_cli": "forage join and forage status against http://127.0.0.1:8788"
+  },
+  "not_done": [
+    "create the production D1 database",
+    "bind GISTRY_DB in the Pages project",
+    "attach mycelium-sync.creadev.org and verify TLS",
+    "run a remote live-test-* two-device smoke",
+    "open the Gistory Python transport PR after issue #136 is answered"
+  ],
+  "notes": "Relay code is vendored from Gistory; only api/health.ts is forked. No credential or real database id is in the tree."
+}

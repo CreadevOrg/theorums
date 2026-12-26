@@ -8,7 +8,7 @@ created = "2026-12-23"
 
 [claim]
 design = "mycelium-colony@1"
-transport = "gistory-sync relay (pinned ea08fbd)"
+transport = "gistory-sync relay (v1.2.0 / 27125938; self-hosted mycelium-sync)"
 value = "Python foragers can share a pinned foray over an encrypted chain without a coordinator; duplicate claims waste work but cannot corrupt state, and redundant receipts make a bad metric detectable"
 cost = "duplicate shard work under concurrent claims; bounded by TTLs, deterministic priority, and per-foray retention"
 refuted_by = "a duplicate rate that costs more than a coordinator, a receipt set that outgrows the relay cap, or a forged receipt that passes recomputation"
@@ -16,7 +16,7 @@ refuted_by = "a duplicate rate that costs more than a coordinator, a receipt set
 [verify]
 adapter = "design"
 receipt = "receipts/check.json"
-pins = { gistory = "ea08fbd", gistory_npm = "1.2.0", mycelium = "56f81038", p0_pr = 269, p1_pr = 270, p1b_pr = 271 }
+pins = { gistory = "ea08fbd", gistory_relay = "27125938", gistory_npm = "1.2.0", mycelium = "e9e44d8b", mycelium_sync = "d3f87fa9", p0_pr = 269, p1_pr = 270, p1b_pr = 271, mycelium_pr = 273, sync_pr = 1, gistory_issue = 136, coreforge = "1.10.4" }
 
 [submit]
 status = "none"
