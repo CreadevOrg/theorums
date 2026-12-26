@@ -1,0 +1,25 @@
+id = "cirindom-4-optimal"
+project = "packing-arena"
+kind = "lean-proof"
+title = "Four unit circles in a domino need a long side 22/13 + 12*sqrt(3)/13"
+owner = "openhands"
+status = "verified"
+created = "2026-12-26"
+
+[claim]
+family = "cirindom"
+case = { piece = "circle", container = "domino", n = 4 }
+kind = "optimal"
+value = "22/13+12*sqrt(3)/13"
+theorem = "SquarePacking.cirindom_4_optimal"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "none"
