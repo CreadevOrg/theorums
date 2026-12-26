@@ -257,3 +257,35 @@ owner lookup, which needs `GH_TOKEN` and `pip install sigstore`; it returns `Non
 Bundles come from `gh api /repos/CreadevOrg/theorums/attestations/sha256:<digest>`, which lists one
 attestation per certify run — pick by decoding `verificationMaterial.certificate.rawBytes` and
 looking for `certify-<thread>.yml`, not by position.
+
+## The square template
+
+`cirinsqu/2` and `/5` (side `2 + √2` and `2 + 2√2`) are the third family on the same three steps, and
+the cheapest to formalise so far: the container is a product of intervals, so everything can be done
+in coordinates.
+
+1. Erode. A centre of a packed unit disk is at least one from each side, so with `L = s − 2` the
+   centres lie in the closed square `[0, L]²` (`Square` is open, so the closed bounds come from the
+   four unit shifts `c ± (1,0)`, `c ± (0,1)` being in the square — `shift_mem` in `Squarepack.lean`).
+2. Pigeonhole on the quadrants. `n + 1` centres in the `4` quadrants of side `L/2` give a pair with
+   both differences at most `L/2`, so `d² ≤ L²/2`; `d ≥ 2` gives `L ≥ 2√2`. For two centres nothing
+   is cut: the diagonal gives `d ≤ L√2`.
+3. The arrangements are the diagonal and the four corners plus the middle.
+
+Two centres is the smallest case with a non-trivial value, and `cirinsqu/5` is the smallest case where
+the four-quadrant pigeonhole is sharp. `cirinsqu/4 = 4` and `cirinsqu/9 = 6` are *not* reachable this
+way: four centres fill four quadrants, and nine points in a square need the sharp `1/3` constant,
+which is a case analysis rather than a pigeonhole.
+
+## Lean edges, second batch
+
+* `dist_nonneg` is a *value*, not a function: `nlinarith [dist_nonneg p q]` fails. Write
+  `have hnnd : (0:ℝ) ≤ dist p q := dist_nonneg`.
+* `pow_le_pow_left` in this Mathlib takes the exponent differently; `sq_le_sq` is the safe route:
+  `rw [sq_le_sq, abs_of_nonneg hM]; exact h` (`sq_le_sq_of_abs_le` in `Squarepack.lean`).
+* A classification built with `set b : Fin n → Bool := … with hb` has to be unfolded with
+  `simpa only [hb] using …` before it can be compared with the proposition it was made from; `Bool`
+  values are `decide (p)` so the equality you get is an equality of `decide`s, not of propositions.
+  Prefer a `Fin 4` classification with an `iff` lemma (`quad_iff`) over a pair of `Bool`s.
+* `simp [f] <;> linarith` fails with "no goals to be solved" when `simp` closes a goal; use
+  `refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [f] <;> try linarith`.
