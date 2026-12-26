@@ -1,0 +1,12 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "tan",
+  "n": 3
+ },
+ "kind": "optimality",
+ "value": "4+sqrt(2)",
+ "certificate": {},
+ "paper": "https://creadevorg.github.io/theorums/proof-cirintan-3.html"
+}
