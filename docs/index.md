@@ -25,6 +25,7 @@ Verified results for packing problems, and the machinery that produces them.
   [`threads/packing-arena/cirincir-3-lower-bound`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-3-lower-bound).
 * [Five unit circles need a circle of radius at least 1 + √2](proof-cirincir-5.md) — the first
   bound recorded for the case; the four-vector lemma applied to any four of the five centres.
+* [Two or three unit circles in an equilateral triangle need side 2 + 2√3](proof-cirintri-2.md) — the distances to the three sides sum to a constant, and two centres two apart inside the eroded triangle force the side ([/3](proof-cirintri-3.md)).
 
 ## What this is for
 

@@ -29,3 +29,7 @@ since `Σ nᵢnᵢᵀ = (3/2)I` for the three unit normals at 120°. The sum of 
 
 The eroded triangle has side `2` and its three vertices are `2` apart, so two or three centres
 there give the arrangement at `s = 2 + 2√3` exactly: `(-2√3/3, 0)`, `(√3/3, 1)`, `(√3/3, -1)`.
+
+## Deposited
+
+Submission 7825, `verified` on 26 December 2026.
