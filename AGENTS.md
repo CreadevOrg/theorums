@@ -204,3 +204,56 @@ does not compile` instead). Before pushing, grep for the theorem name and count 
 
 Prefer writing proof files with the file editor over `cat >>` with a heredoc: the heredoc loses
 content and reports nothing.
+
+## The five-in-a-triangle template
+
+`cirintri/5` and `/6` (side `4 + 2√3`) are the second family proved by the same three steps, and the
+shape recurs whenever the target is "how many unit disks fit in a triangle":
+
+1. Erode. A centre of a packed unit disk is at least one from each side, so in terms of the three
+   side distances `D i` the centres live in the inner triangle and `D 0 + D 1 + D 2 = 3M` is a
+   constant (`M` the inner inradius). Write that as a lemma once and reuse it everywhere; do the
+   whole rest of the argument in the `D i` coordinates, since `RegularPolygon` membership is
+   trigonometric and painful.
+2. Pigeonhole on the medial subdivision. `n + 1` centres in `n²` pieces of side `s/n` give a pair
+   with `|D i p − D i q| ≤ s/n` for every `i`; for five (or six) the four pieces are
+   `D i ≥ 3M/2` (corner `i`) and `D i ≤ 3M/2` for all `i` (middle). Five is the first count that
+   needs four pieces, and `4 + 2√3` is exactly the value that makes the diagonal `√3 M = 2` tight.
+3. Convert the `D`-differences to a distance. With `a = ΔD 1`, `b = ΔD 2` one has
+   `d² = (4/3)(a² + ab + b²)` on the hexagon `|a|, |b|, |a+b| ≤ s/n`, where the maximum `s²/3` is
+   at a vertex. `core` in `Triangle56base.lean` is that quadratic lemma.
+
+The 5- and 6-circle arrangements share one shape: three circles in the right column at `x = 2/√3`,
+two at `x = −1/√3`, and (for six) one at the left vertex `x = −4/√3`. Coordinates of the form
+`a/√3` keep every check a `field_simp; nlinarith [√3² = 3]`.
+
+## Lean edges that cost an hour each
+
+* `fin_cases` on `Fin 3` rewrites the index into `(fun i => i) ⟨0, ⋯⟩`, and `rw`/`linarith` will not
+  see through the eta redex: put `change |D s 0 p - D s 0 q| ≤ ...` after it.
+* `nlinarith` cannot multiply an equation by a variable when the equation is a sum of squares:
+  from `ux ^ 2 + uy ^ 2 = 1` it will not get `t * ux ^ 2 + t * uy ^ 2 = t`. Do
+  `rw [← mul_add, h, mul_one]`.
+* Statements about `RegularPolygon` membership come with `((i : ℕ) : ℝ)` casts into `Real.cos` and
+  `↑(3 : ℕ)` in the denominator. State any conversion lemma in exactly that shape, or the `rw` fails
+  with "did not find an occurrence of the pattern". `E_pos_of_mem` / `mem_of_E` in
+  `Triangle56base.lean` are the pair that works.
+* A pigeonhole on a `Fin 4` classification is easiest as a *disjunction lemma* (`bucket_cases`), not
+  as lemmas about the function's values: `simp only [bucket, if_pos h]` leaves a remaining `if`.
+
+## The contribution payload has a closed key set
+
+`packing_verify/deposits.py` allows exactly `format`, `case`, `kind`, `value`, `bound`,
+`certificate`, `paper`; the CI lint fails on anything else (an earlier extra `verify: {workflow,
+run}` key turned the lint red for four commits). Workflow and run ids belong in `receipts/`. Check a
+payload locally before pushing:
+
+    cd /workspace/arena_head/PackingArena-Verify-main && python3 -c "import json,sys; \
+      sys.path.insert(0,'.'); from packing_verify.deposits import check_contribution; \
+      print(check_contribution(json.load(open('<payload>'))).errors)"
+
+`certificates.check_signature(bundle)` verifies the Sigstore bundle offline apart from the GitHub
+owner lookup, which needs `GH_TOKEN` and `pip install sigstore`; it returns `None` on success.
+Bundles come from `gh api /repos/CreadevOrg/theorums/attestations/sha256:<digest>`, which lists one
+attestation per certify run — pick by decoding `verificationMaterial.certificate.rawBytes` and
+looking for `certify-<thread>.yml`, not by position.
