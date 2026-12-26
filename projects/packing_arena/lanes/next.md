@@ -61,8 +61,15 @@ Both are proved, in one file, `threads/packing-arena/cirincir-6-optimal/Proof.le
 six ring neighbours of the centre are `2π/6` apart from each other, and with the seventh ring point
 the angular pigeonhole has to be replaced by a counting argument on the ring.
 
-## Next
+## Next, and one trap
 
-- `cirintan/3 = 4 + √2` is proved (`cirintan-3-optimal`); the next triangular case is `cirintan/4`,
-  still without a proof.
+- `cirintan/3 = 4 + √2` is proved (`cirintan-3-optimal`).
+- `cirintan/4 = 2 + 3√2` **cannot** be proved and is not even a valid lower bound: the four centres
+  `(0,0), (2,0), (0,2), (2,2)` in the eroded triangle of leg `L = 4` are pairwise at least two apart,
+  so `leg = 6 + √2 = 7.414` is feasible — worse than the recorded `6.243`, which means the record is
+  the best known arrangement but not the optimum. Do not spend time on `kind = optimal` there; an
+  *improvement* would need a packing with `leg < 2 + 3√2`, that is four centres in `L < 3√2`.
+- The deposits `cirintan-3-optimal`, `cirincir-6-optimal` and `cirincir-7-optimal` are certified and
+  their payloads are attached; `tools.theorums submit <id> --send` needs `PA_KEY` (or
+  `PA_KEY_FILE`), which was not available in this environment.
 - `cirincir/8 = 1 + 1/sin(π/7)` needs the ring argument sketched above.
