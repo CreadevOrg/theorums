@@ -1,6 +1,6 @@
 id = "cirinsqu-3-optimal"
 project = "packing-arena"
-kind = "lean-proof"
+kind = "theorem"
 title = "Three unit circles in a square need side 2 + (sqrt(2) + sqrt(6))/2"
 owner = "openhands"
 status = "draft"
