@@ -325,6 +325,18 @@ After ten rounds, every easy cast is done. What is left, measured against
   value on one of them is a new theorem, not a formalisation. `cirindom/3`, `/4` and `/6` are such
   cases, and a one-row argument closes them (see below).
 
+The live data, not the pinned snapshot, decides what is open: clone
+`Darkstorme697/PackingArena-Verify` and read `data/records/<family>/<n>.json`. On 2026-12-26 it has
+23 829 cases, none with `credits.first_lean_proof`, 659 with `proved`, and the open exact values of
+the `circle` piece in a `circle`, `square` or `domino` are `cirincir/2`, `/3`, `cirinsqu/3`,
+`cirindom/7`, `cirindom/15` … `cirindom/28`, `cirinsqu/34`, `/35`, `/36`, `/42`, `/137`, `/143`,
+`cirinsqu/56`, `cirindom/18`, `/21`, `/84`.
+
+**The active needle is `cirinsqu/3`.** The argument is written out in
+`threads/packing-arena/cirinsqu-3-optimal/notes.md` (corner step, corridor step, two-sine step) and
+checked numerically; what is missing is the Lean file. `cirincir/2`, `/3` and `cirindom/1` came from
+this round and are deposited.
+
 ## The sum of squares identity (proved and deposited)
 
 For three centres `a, b, d` the identity
