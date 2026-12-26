@@ -69,3 +69,24 @@ PYTHONPATH=/workspace/pylibs:/workspace/mycelium python receipts/prefix_measure.
 
 The form is a prototype for discussion. Landing it would need a store layout decision (block
 framing) and a maintainer's call on the submission schema; neither belongs to a discovery thread.
+
+## Block-framed layout: resolved, not needed
+
+Reading the codec settles the earlier 98-vs-102 question. The base E8 code is 16 blocks of 49 bits
+(8 * 6 + 1 sign bit) = 784 bits = **98 bytes**, and it is the contiguous prefix. The residual
+(80 or 96 bytes) and a 4-byte float32 scale follow. So the form already preserves the entire base,
+not part of it.
+
+A byte-aligned block frame would round each 49-bit block to 7 bytes: 112 bytes of base. Measured:
+
+| layout | base bytes | 6+5 total | 6+6 total |
+| --- | ---: | ---: | ---: |
+| contiguous (current) | 98 | 182 | 198 |
+| byte-aligned block frame | 112 | 196 | 212 |
+
+The frame costs +14 bytes per code and preserves 14 more base bytes, but those 14 are padding,
+not information. Block framing only pays if the goal is to rewrite one block in place; it does not
+help prefix preservation. The recommendation is to keep the contiguous layout and accept
+`6+5 -> 6+6` with 98 bytes preserved.
+
+`receipts/blockframe.json` is the measurement.

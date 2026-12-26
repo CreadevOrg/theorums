@@ -1,0 +1,28 @@
+id = "residual-knee-128-lg-6r6"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "e8 6+6 at 198 B is the 128D knee: 4.2x lower MSE and +0.39 recall points over the 182 B default"
+owner = "openhands"
+status = "verified"
+created = "2026-12-25"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "fixed-128-lg"
+baseline_lane = "e8.v1.d128.b8.q6.r5"
+candidate_lane = "e8.v1.d128.b8.q6.r6"
+bytes_per_code = { baseline = 182, candidate = 198, delta = 16 }
+recall_at_10 = { baseline = 0.995313, candidate = 0.999219 }
+mse = { baseline = 5.120e-05, candidate = 1.205e-05 }
+value = "+16 B buys 4.2x lower MSE and +0.39 recall points at 198 B; the better knee when bytes can move, not the fixed-182 B default"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "fa5e7dc7", corpus = "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462", code_version = "0.4.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

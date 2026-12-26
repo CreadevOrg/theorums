@@ -1,0 +1,61 @@
+{
+  "schema": "mycelium-lane-blockframe@1",
+  "profile": "fixed-128-lg",
+  "corpus_hash": "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462",
+  "vectors": 16,
+  "layout": {
+    "blocks": 16,
+    "block_bits": 49,
+    "contiguous_base_bytes": 98,
+    "byte_aligned_base_bytes": 112,
+    "residual_bytes_5": 80,
+    "residual_bytes_6": 96,
+    "scale_bytes": 4,
+    "contiguous_total": [
+      182,
+      198
+    ],
+    "block_framed_total": [
+      196,
+      212
+    ]
+  },
+  "checks": {
+    "all_base_prefix_equal": true,
+    "block_frame_overhead_bytes": 14
+  },
+  "rows": [
+    {
+      "base_prefix_equal": true,
+      "base_prefix_bytes": 98,
+      "code_bytes": [
+        182,
+        198
+      ]
+    },
+    {
+      "base_prefix_equal": true,
+      "base_prefix_bytes": 98,
+      "code_bytes": [
+        182,
+        198
+      ]
+    },
+    {
+      "base_prefix_equal": true,
+      "base_prefix_bytes": 98,
+      "code_bytes": [
+        182,
+        198
+      ]
+    },
+    {
+      "base_prefix_equal": true,
+      "base_prefix_bytes": 98,
+      "code_bytes": [
+        182,
+        198
+      ]
+    }
+  ]
+}
