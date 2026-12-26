@@ -156,3 +156,30 @@ the record already gave the value.
 Two deposits were declined before this, both rightly: `taninsqu/8` because the pieces fill the
 container (`best.fills`), and `squareintri/7` because the record is already proved optimal and the
 bound follows from the areas alone. Read `best.fills` and `best.proved` before writing a proof.
+
+## Two pigeonholes that carried the circle cases
+
+`cirincir/6` and `cirincir/7` (both `3`) needed the angular pigeonhole, and the way to formalise it
+without sorting is to bucket: `Nat.floor` of `n·θ/2π` puts the angles in `[0, 2π)` into the `n`
+half-open sectors of width `w = 2π/n`. Two in one sector are within `w`. Otherwise the bucket map is
+injective, hence a permutation of `Fin n`, and its inverse reindexes the angles by sector; then
+`G : ℕ → ℝ` (the angle of the centre in sector `k`, padded past `n`) has nonnegative successive
+differences, `Finset.sum_range_sub` gives `Σ (G(k+1) - G(k)) = G(n-1) - G(0)`, and adding the
+wrapping gap `G(0) + 2π - G(n-1)` gives `2π` exactly. `Finset.sum_lt_sum_of_nonempty` on the `n`
+gaps is the pigeonhole itself. The wrapping case is handled by `Real.cos_two_pi_sub`.
+
+`circle_six` turns that into geometry: with `Complex.arg`, `Complex.norm_mul_cos_arg` and
+`Complex.norm_mul_sin_arg`, the inner product of two centres is `r·s·cos (a - b)`, so an angle of at
+most `π/3` gives `dist² ≤ r² + s² - r·s ≤ ρ²` (the last step needs the three products
+`(ρ-r)(ρ-s)`, `r(ρ-r)`, `s(ρ-s)` as `nlinarith` hints). A centre at the origin is a separate case:
+everything else is then two away, so `ρ ≥ 2` immediately.
+
+`cirintan/3` (`4 + √2`) needed the other pigeonhole: for three centres in the eroded right triangle,
+`x - y` lies in `[-L, L]`, and three numbers in an interval of length `2L` have two within `L` of
+each other (two share a sign), so one pair has
+`d² = ((Δ(x+y))² + (Δ(x-y))²)/2 ≤ L²`. A *pair* alone only gives `L ≥ √2` via `|Δx| + |Δy| ≤ 2L` —
+do not try to prove the two-centre version, it is false.
+
+Numbers that are *not* tight are a trap: `cirintan/4` carries `2 + 3√2`, but four centres
+`(0,0), (2,0), (0,2), (2,2)` fit the eroded triangle at `L = 4`, so `leg = 6 + √2` beats nothing and
+blocks the route. Check that the recorded value is achievable from the value before starting.
