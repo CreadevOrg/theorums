@@ -2,11 +2,11 @@
   "schema": "mycelium-relay-receipt@1",
   "thread": "forage-network",
   "domain": "https://mycelium-sync.creadev.org",
-  "status": "built; production deployment pending",
+  "status": "functions live; production D1 schema pending",
   "pins": {
     "gistory": "v1.2.0 / 27125938",
     "coreforge": "1.10.4",
-    "mycelium_sync": "9280207",
+    "mycelium_sync": "6ab7a93",
     "mycelium": "e9e44d8b",
     "wrangler": "4.177.0",
     "typescript": "5.9.3"
@@ -20,12 +20,11 @@
     "local_health": "ok:true; service mycelium-sync-relay; capabilities.sync:true",
     "local_two_device": "handshake, push, pull, decrypt; status head 1, devices 2",
     "local_cli": "forage join and forage status against http://127.0.0.1:8788",
-    "clean_pages_build": "npm run build after removing web/node_modules: 5/5 pages, SEO clean"
+    "clean_pages_build": "npm run build after removing web/node_modules: 5/5 pages, SEO clean",
+    "live_health": "GET https://mycelium-sync.creadev.org/api/health -> 503; relay route ok, d1 detail \"chains table not found\""
   },
   "not_done": [
-    "create the production D1 database",
-    "bind GISTRY_DB in the Pages project",
-    "attach mycelium-sync.creadev.org and verify TLS",
+    "apply the migrations to the production D1",
     "run a remote live-test-* two-device smoke",
     "open the Gistory Python transport PR after issue #136 is answered"
   ],

@@ -111,7 +111,7 @@ and no npm are needed for the forager. The browser page can use `gistory-sync`
 - **Upstream ask** (Gistory #136): transport-only Python client + shared
   conformance vectors. Issue, not a PR, because another agent is working there.
 
-Local evidence (2026-12-26, `mycelium-sync` main `9280207`):
+Local evidence (2026-12-26, `mycelium-sync` main `6ab7a93`):
 
 - `coreforge doctor`: 47 gates, 0 fail; `npm run build`: 5/5 pages, including a
   clean build after removing `web/node_modules` (`prebuild` installs them).
@@ -121,6 +121,12 @@ Local evidence (2026-12-26, `mycelium-sync` main `9280207`):
 - `GET /api/health`: `ok:true`, `service:mycelium-sync-relay`, `sync:true`.
 - Two clients handshake, push, pull, decrypt; `forage join`/`forage status` work
   against the local relay. Status sees two devices and head `1`.
+
+Live (2026-12-26, `mycelium-sync.creadev.org`): the Pages deploy serves the site
+and `functions/` (root at `web`; the web prebuild copies the functions into
+`web/functions`). `GET /api/health` answers 503 with
+`detail: "chains table not found"`; the binding is present, but the production D1
+has no schema yet. Applying the migrations is the one remaining step.
 
 ## Relay decision
 
