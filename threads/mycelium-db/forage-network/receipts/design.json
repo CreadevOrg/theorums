@@ -17,7 +17,14 @@
   ],
   "prototype": {
     "format": "mycelium-colony@1",
-    "records": ["devices", "delegations", "forays", "claims", "receipts", "summaries"],
+    "records": [
+      "devices",
+      "delegations",
+      "forays",
+      "claims",
+      "receipts",
+      "summaries"
+    ],
     "merge": {
       "receipts": "union by id; a recomputing receipt wins over a conflicting one",
       "claims": "LWW by expiry, then device id",
@@ -29,7 +36,12 @@
     "transport": {
       "keys": "PBKDF2(100000, SHA-256, passphrase, chainId) -> AES-GCM-256",
       "wire": "base64(iv) + '.' + base64(ciphertext), plaintext tagged 0x01 JSON or 0x02 deflate-raw",
-      "routes": ["POST /sync/handshake", "POST /sync/push", "GET /sync/pull", "GET /sync/status"],
+      "routes": [
+        "POST /sync/handshake",
+        "POST /sync/push",
+        "GET /sync/pull",
+        "GET /sync/status"
+      ],
       "token": "GS1-<chainId>.<writeSecret>"
     },
     "example": {
@@ -49,7 +61,10 @@
         "bytes_per_code": 198,
         "recall_at_10": 0.999219,
         "mse": 1.205e-05,
-        "pins": { "code": "fa5e7dc7", "harness": "1" },
+        "pins": {
+          "code": "fa5e7dc7",
+          "harness": "1"
+        },
         "device": "hypha-7",
         "sig": "ed25519:..."
       }
@@ -57,7 +72,8 @@
   },
   "pins": {
     "gistory": "ea08fbd",
-    "mycelium": "fa5e7dc7"
+    "mycelium": "fd4690bf",
+    "p0_pr": 269
   },
   "status": "design only; no code, no PR, no submission"
 }

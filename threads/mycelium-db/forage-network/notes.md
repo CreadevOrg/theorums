@@ -149,3 +149,13 @@ None of those is measured yet; this is a design, not a result.
    static summary endpoint?
 4. Default shard size: one grid point (fine-grained, chatty) or a 56-lane batch (fewer claims)?
 5. Coordinator trigger: what duplicate rate justifies it?
+
+## P0 landed
+
+`mycelium forage run foray.json --out receipts/` and `mycelium forage verify receipts/` are in
+mycelium PR #269, squash-merged as `fd4690bf`. P0 is local: a grid of pinned lane specs, one
+content-addressed receipt per unit, no chain, no signature, no network. A foray whose corpus hash
+does not match the profile is refused, and a tampered receipt fails verification.
+
+The next step is P1: the Python Gistory port and `forage join GS1-...`, so these receipts can
+travel in a colony chain.
