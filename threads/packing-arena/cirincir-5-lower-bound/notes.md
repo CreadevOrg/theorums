@@ -17,3 +17,7 @@ most `sqrt(2)` times the eroded radius apart, and are two apart:
 `projects/packing_arena/lanes/next.md` has the route to the value: the two centres bounding the
 smallest angular gap, at most `2*pi/5`, give `R >= 1 + min(2, 1/sin(pi/5))`, and the border is what
 stops this bound short.
+
+## Deposited
+
+Submission 6834, `verified` on 26 December 2026.
