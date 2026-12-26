@@ -2,7 +2,7 @@
   "schema": "mycelium-lane-design-check@1",
   "thread": "top-bytes-submission-form",
   "status": "reproduced",
-  "invariants": 6,
-  "refutations": 3,
+  "invariants": 7,
+  "refutations": 4,
   "errors": []
 }

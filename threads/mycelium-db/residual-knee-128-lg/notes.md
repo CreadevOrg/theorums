@@ -71,3 +71,5 @@ python -c "from mycelium.lane_lab import check_profiles; print(check_profiles())
 
 The arena check re-runs `verify_submission` on the proposal in the pinned checkout and confirms
 `report.json` describes the same corpus.
+
+The 198 B point is its own thread: `residual-knee-128-lg-6r6`.

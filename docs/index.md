@@ -23,6 +23,8 @@ Verified results for packing problems, and the machinery that produces them.
 * [Three unit circles need a circle of radius 1 + 2/√3](proof-cirincir-3.md) — tight from one
   sum-of-squares identity, in
   [`threads/packing-arena/cirincir-3-lower-bound`](https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/cirincir-3-lower-bound).
+* [Five unit circles need a circle of radius at least 1 + √2](proof-cirincir-5.md) — the first
+  bound recorded for the case; the four-vector lemma applied to any four of the five centres.
 
 ## What this is for
 

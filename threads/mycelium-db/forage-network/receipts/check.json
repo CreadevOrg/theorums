@@ -1,0 +1,8 @@
+{
+  "schema": "mycelium-lane-design-check@1",
+  "thread": "forage-network",
+  "status": "reproduced",
+  "invariants": 6,
+  "refutations": 4,
+  "errors": []
+}

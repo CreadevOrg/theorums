@@ -1,0 +1,22 @@
+id = "forage-network"
+project = "mycelium-db"
+kind = "theorem"
+title = "A coordinator-free forager colony over a Gistory chain: idempotent receipts, LWW claims, redundant verification"
+owner = "openhands"
+status = "verified"
+created = "2026-12-23"
+
+[claim]
+design = "mycelium-colony@1"
+transport = "gistory-sync relay (pinned ea08fbd)"
+value = "Python foragers can share a pinned foray over an encrypted chain without a coordinator; duplicate claims waste work but cannot corrupt state, and redundant receipts make a bad metric detectable"
+cost = "duplicate shard work under concurrent claims; bounded by TTLs, deterministic priority, and per-foray retention"
+refuted_by = "a duplicate rate that costs more than a coordinator, a receipt set that outgrows the relay cap, or a forged receipt that passes recomputation"
+
+[verify]
+adapter = "design"
+receipt = "receipts/check.json"
+pins = { gistory = "ea08fbd", mycelium = "fd4690bf", p0_pr = 269 }
+
+[submit]
+status = "none"

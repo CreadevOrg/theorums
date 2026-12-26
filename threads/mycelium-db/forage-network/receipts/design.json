@@ -1,0 +1,79 @@
+{
+  "schema": "mycelium-lane-design@1",
+  "claim": "A colony of Python foragers can run a pinned foray over a Gistory chain without a coordinator: shards are content-addressed, claims are last-write-wins with a TTL, receipts are idempotent and signed, and redundant receipts make a wrong metric detectable at the cost of duplicate work, not incorrect state.",
+  "invariants": [
+    "a shard is identified by sha256(canonical(unit)) including corpus hash, code pin, harness pin, and the grid point",
+    "a receipt is data only and carries no command, path, or credential",
+    "a receipt whose metrics do not recompute is rejected, never merged as a pass",
+    "claims merge by expiry then device id; duplicate work is allowed, duplicate state is not",
+    "the relay stores ciphertext and device metadata only; the passphrase and derived key never leave the device",
+    "the public board carries counters and frontier only, never receipts or device names"
+  ],
+  "refutations": [
+    "a measured duplicate-claim rate that makes redundant verification cost more than a coordinator would",
+    "a receipt set that cannot fit the relay payload cap even after per-foray sharding and retention",
+    "a forged receipt that passes recomputation, or a merge that lets two devices disagree on a shard result",
+    "a pairing token or passphrase that leaks into a file, a log, or a public page"
+  ],
+  "prototype": {
+    "format": "mycelium-colony@1",
+    "records": [
+      "devices",
+      "delegations",
+      "forays",
+      "claims",
+      "receipts",
+      "summaries"
+    ],
+    "merge": {
+      "receipts": "union by id; a recomputing receipt wins over a conflicting one",
+      "claims": "LWW by expiry, then device id",
+      "devices": "LWW by lastSeen",
+      "delegations": "LWW by expiry",
+      "forays": "LWW by version",
+      "summaries": "LWW by generatedAt"
+    },
+    "transport": {
+      "keys": "PBKDF2(100000, SHA-256, passphrase, chainId) -> AES-GCM-256",
+      "wire": "base64(iv) + '.' + base64(ciphertext), plaintext tagged 0x01 JSON or 0x02 deflate-raw",
+      "routes": [
+        "POST /sync/handshake",
+        "POST /sync/push",
+        "GET /sync/pull",
+        "GET /sync/status"
+      ],
+      "token": "GS1-<chainId>.<writeSecret>"
+    },
+    "example": {
+      "format": "mycelium-colony@1",
+      "foray": "residual-knee-128-lg",
+      "corpus_hash": "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462",
+      "claim": {
+        "shard": "sha256:0f3c...",
+        "device": "hypha-7",
+        "issued": "2026-12-23T23:40:00Z",
+        "expires": "2026-12-23T23:55:00Z",
+        "prio": "sha256:91ab..."
+      },
+      "receipt": {
+        "shard": "sha256:0f3c...",
+        "lane_id": "e8.v1.d128.b8.q6.r6",
+        "bytes_per_code": 198,
+        "recall_at_10": 0.999219,
+        "mse": 1.205e-05,
+        "pins": {
+          "code": "fa5e7dc7",
+          "harness": "1"
+        },
+        "device": "hypha-7",
+        "sig": "ed25519:..."
+      }
+    }
+  },
+  "pins": {
+    "gistory": "ea08fbd",
+    "mycelium": "fd4690bf",
+    "p0_pr": 269
+  },
+  "status": "design only; no code, no PR, no submission"
+}

@@ -1,0 +1,161 @@
+# Forage: a colony of Python foragers over a Gistory chain
+
+Status: design only. No code, no PR, no submission. This is the protocol the `mycelium forage`
+client and the `/network` page would implement.
+
+## The idea
+
+A forager runs one pinned foray on one device. A colony is a group of hyphae sharing a chain. A
+foray is a corpus + grid + budget; a shard is one unit of work; a receipt is the signed, data-only
+result. The metaphor is right: a foray can come back with a haul (a new Pareto point) or barren (a
+negative result), and both are worth recording.
+
+## Vocabulary
+
+| word | meaning |
+| --- | --- |
+| forager | the Python client, `mycelium forage` |
+| hypha | one connected device |
+| colony | a pool of devices sharing a Gistory chain |
+| foray | one campaign: corpus + grid + budget + pins |
+| shard | one content-addressed unit (one grid point, or a small batch) |
+| receipt | a signed data-only result for a shard |
+| haul | a shard or set that moves the frontier |
+| barren | a shard that reproduced nothing new; still a result |
+
+## Foray manifest
+
+```json
+{
+  "schema": "mycelium-foray@1",
+  "foray": "residual-knee-128-lg",
+  "project": "mycelium-db",
+  "corpus": { "profile": "fixed-128-lg", "hash": "74acfcd3..." },
+  "pins": { "code": "fa5e7dc7", "code_version": "0.4.0", "harness": "1" },
+  "grid": {
+    "kernel": ["e8", "d4"], "dim": [64, 128],
+    "base_bits": [5, 6, 7, 8], "residual_bits": [2, 3, 4, 5, 6, 7, 8],
+    "block": [8], "fit": ["per-block-center-scale"], "search": ["flat"]
+  },
+  "verify": { "replicas": 2, "spot_check": 0.1 }
+}
+```
+
+A shard id is `sha256(canonical(unit))`, and the unit includes the corpus hash, the code and harness
+pins, and the whole grid point. A forager that cannot reproduce the pins refuses the foray.
+
+## Records in the colony chain
+
+```
+devices       {id, name, lastSeen, currentShard}
+delegations   {device, colony, scope, expires, sig}
+forays        {id, version, manifest, owner}
+claims        {shard, device, issued, expires, prio}
+receipts      {id, shard, spec, corpus, pins, metrics, device, wallMs, sig}
+summaries     {generatedAt, counters, frontier}
+```
+
+Merge rules, ours rather than Gistory's prompt-shaped merge:
+
+- **receipts**: union by id; if two receipts for one shard disagree, the one that recomputes wins.
+  A receipt is data only. It never carries a command, a path, or a credential.
+- **claims**: LWW by expiry, then device id. Expired claims free the shard. Concurrent claims are
+  allowed; the deterministic priority `sha256(device || shard)` decides who backs off.
+- **devices**, **delegations**, **forays**, **summaries**: LWW by their natural clock.
+- Clock skew shifts a claim winner. That wastes work; it cannot produce a wrong result.
+
+## Why no coordinator in v0
+
+Gistory is a blind relay with sequence numbers and LWW payloads, not a lease server. The cheap
+version is at-least-once work:
+
+1. Pull the colony chain, take unclaimed shards by priority.
+2. Push a claim with a TTL, re-pull, confirm no higher-priority live claim exists.
+3. Run the shard, push a signed receipt.
+4. A verifier recomputes a sample and all frontier-changing receipts, and records pass or a named
+   mismatch.
+
+Duplicate shards cost compute, not correctness. A coordinator is a later optimisation, triggered by
+a measured duplicate rate, not assumed.
+
+## Gistory mapping and the Python client
+
+The relay model is generic even though the app merge is not. Pinned at `ea08fbd`:
+
+- `passphrase + chainId -> PBKDF2(100000, SHA-256) -> AES-GCM-256`
+- payload `base64(iv) + "." + base64(ciphertext)`; plaintext tagged `0x01` JSON or `0x02`
+  deflate-raw
+- `POST /sync/handshake`, `POST /sync/push`, `GET /sync/pull`, `GET /sync/status`
+- pairing token `GS1-<chainId>.<writeSecret>`; the relay stores only `SHA-256(writeSecret)`
+
+A Python port is small: `hashlib.pbkdf2_hmac`, `cryptography` AESGCM, `zlib` raw deflate, and
+`urllib`. No Node and no npm are needed for the forager. The browser page can use
+`gistory-sync` once the current version is published; until then it pins the repo commit.
+
+## Website
+
+`mycelium.creadev.org/network`:
+
+- authenticated colony view: roster, current shard per device, units/hour, failures, foray
+  progress, frontier
+- create a colony, show a `GS1` token/QR, hyphae join, owner pause/resume
+- public view: counters and frontier only, never receipts or device names
+
+The public view needs a deliberately public summary; it cannot be a decrypt of the private chain.
+
+Decision: build both — the authenticated colony view for owners and members, and a public
+aggregate board (counters and frontier only).
+
+## Security
+
+- no submitted code; a shard is a LaneSpec and a corpus hash
+- receipts signed with a per-device Ed25519 key; the colony verifies before merging
+- unknown code/harness/corpus pins are refused
+- resource caps on the forager (`--max-minutes`, `--max-shards`, `--threads`), no network except
+  the relay
+- pairing token and passphrase live in the keyring or environment, never in a file
+- sybil resistance: colony invites, device caps, redundant receipts, reputation
+
+## Scaling caveat
+
+The relay caps a blob at 5 MB and a push carries the whole colony payload. Tens of devices are
+fine; hundreds need per-foray chains, per-device receipt shards, or a retention window with
+summaries. That is a storage change, not a protocol rewrite.
+
+## Phases
+
+Decision: P0 first. The local run and verify are cheap, testable without a relay, and fix the receipt
+format the chain will carry. P1 follows once the receipt is stable.
+
+1. **P0, local**: `mycelium forage run foray.json` and `forage verify`; receipts on disk.
+2. **P1, chain**: Python Gistory port, `forage join GS1-...`, `forage status`; claims and receipts.
+3. **P2, web**: `/network`, colony creation, invite QR, pool aggregate.
+4. **P3, scale**: coordinator leases, redundant verification, public board, reputation.
+
+## What would refute it
+
+- A duplicate-claim rate that makes redundant verification cost more than a coordinator.
+- A receipt set that cannot fit the relay cap after sharding and retention.
+- A forged receipt that passes recomputation, or a merge that lets two devices disagree.
+- A pairing token or passphrase leaking into a file, a log, or a public page.
+
+None of those is measured yet; this is a design, not a result.
+
+## Open questions
+
+1. Relay origin: `gistory.creadev.org/sync` or a mycelium-hosted relay?
+2. Pin the published `gistory-sync` version when it lands; until then `ea08fbd`.
+3. Public board: separate chain with a published key, or counters in the private chain plus a
+   static summary endpoint?
+4. Default shard size: one grid point (fine-grained, chatty) or a 56-lane batch (fewer claims)?
+5. Coordinator trigger: what duplicate rate justifies it?
+
+## P0 landed
+
+`mycelium forage run foray.json --out receipts/` and `mycelium forage verify receipts/` are in
+mycelium PR #269, squash-merged as `fd4690bf`. P0 is local: a grid of pinned lane specs, one
+content-addressed receipt per unit, no chain, no signature, no network. A foray whose corpus hash
+does not match the profile is refused, and a tampered receipt fails verification.
+
+The next step is P1: the Python Gistory port and `forage join GS1-...`, so these receipts can
+travel in a colony chain.

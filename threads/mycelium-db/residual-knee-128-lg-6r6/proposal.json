@@ -1,0 +1,35 @@
+{
+  "schema": "mycelium-lane-submission@1",
+  "submitter": "theorums-mycelium-db-agent",
+  "spec": {
+    "spec": 1,
+    "kernel": "e8",
+    "dim": 128,
+    "block": 8,
+    "base_bits": 6,
+    "residual_bits": 6,
+    "fit": "per-block-center-scale",
+    "packing": "little-endian-contiguous"
+  },
+  "spec_hash": "ae67f960f947f5d737c4737ef70273df293fc3a9deb34605d1cf293829729964",
+  "corpus_hash": "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462",
+  "corpus_profile": "fixed-128-lg",
+  "code_version": "0.5.0",
+  "harness_version": "1",
+  "metrics": {
+    "bytes_per_code": 198,
+    "compression_ratio": 2.585858585858586,
+    "mse": 1.205e-05,
+    "self_hit": 1.0,
+    "recall_at_10": 0.999219,
+    "query_count": 128,
+    "fit_ms": 0.8,
+    "encode_ms": 64.77,
+    "decode_ms": 19.04,
+    "search_ms": 40.52,
+    "candidates_scanned": 65536,
+    "bytes_read": 12976128
+  },
+  "command": "mycelium lane bench e8.v1.d128.b8.q6.r6 --profile fixed-128-lg",
+  "notes": "198 B on fixed-128-lg: 0.999219 recall and 1.205e-05 MSE, +16 B over the 182 B 6+5 default."
+}
