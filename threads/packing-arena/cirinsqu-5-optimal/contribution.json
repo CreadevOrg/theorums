@@ -1,0 +1,10 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "square",
+  "n": 5
+ },
+ "kind": "optimality",
+ "value": "2+2*sqrt(2)"
+}
