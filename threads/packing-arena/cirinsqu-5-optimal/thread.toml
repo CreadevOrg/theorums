@@ -3,7 +3,7 @@ project = "packing-arena"
 kind = "lean-proof"
 title = "Five unit circles in a square need side 2 + 2sqrt(2)"
 owner = "openhands"
-status = "running"
+status = "verified"
 created = "2026-12-23"
 
 [claim]
@@ -22,5 +22,6 @@ pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "596462046f5a1d831
 adapter = "agent_submit"
 credential_env = "PA_KEY"
 public_repo = "CreadevOrg/theorums"
-status = "dry-run"
+status = "sent"
+receipt = "receipts/submission.json"
 payload = "contribution.json"
