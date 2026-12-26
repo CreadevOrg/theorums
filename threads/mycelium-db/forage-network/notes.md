@@ -159,3 +159,15 @@ does not match the profile is refused, and a tampered receipt fails verification
 
 The next step is P1: the Python Gistory port and `forage join GS1-...`, so these receipts can
 travel in a colony chain.
+
+## P1 landed
+
+`mycelium.gistory` is the pinned transport in Python: PBKDF2, AES-GCM, the
+`0x01`/`0x02` payload tags, handshake/push/pull/status, and `GS1` tokens.
+`mycelium.colony` carries `mycelium-colony@1` with the merge rules above.
+`mycelium forage join|status|publish` use them; the token and passphrase are
+read from environment variables and never written to disk. Landed in mycelium
+PR #270 as `9814c70f`.
+
+Still open: receipts are unsigned, the forager does not write claims yet, and
+there is no `/network` page. Next is signing and claims, then the two boards.

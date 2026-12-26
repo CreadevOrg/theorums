@@ -72,8 +72,9 @@
   },
   "pins": {
     "gistory": "ea08fbd",
-    "mycelium": "fd4690bf",
-    "p0_pr": 269
+    "mycelium": "9814c70f",
+    "p0_pr": 269,
+    "p1_pr": 270
   },
   "status": "design only; no code, no PR, no submission"
 }
