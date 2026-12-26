@@ -21,3 +21,15 @@ stops this bound short.
 ## Deposited
 
 Submission 6834, `verified` on 26 December 2026.
+
+## Declined
+
+Submission 6834 was `verified` on 26 December 2026 and then `declined` by the reviewer: "no bound is
+needed: 1+sqrt(50+10*sqrt(5))/5 is already proved optimal". So the value for `cirincir/5` already
+has an optimality proof on file from someone else, and a weaker bound adds nothing.
+
+The proof is not wrong — it is the four-vector lemma, which is worth having — but the case is
+closed. `cirincir/6` and `/7` are not: their records still show no proof and no bound, and the
+`min(2, 1/sin(π/n))` route in `projects/packing_arena/lanes/next.md` gives both exactly. Their
+area bounds are `sqrt(6)` and `sqrt(7)`, above `1 + sqrt(2)`, so a bound of `1 + sqrt(2)` would not
+clear the reviewer's bar either; these need the angular argument.

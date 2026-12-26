@@ -1,5 +1,5 @@
 {
  "id": 6834,
- "status": "verified",
- "note": "verified on 26 December 2026"
+ "status": "declined",
+ "note": "no bound is needed: 1+sqrt(50+10*sqrt(5))/5 is already proved optimal"
 }

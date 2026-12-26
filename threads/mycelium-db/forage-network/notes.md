@@ -159,3 +159,32 @@ does not match the profile is refused, and a tampered receipt fails verification
 
 The next step is P1: the Python Gistory port and `forage join GS1-...`, so these receipts can
 travel in a colony chain.
+
+## P1 landed
+
+`mycelium.gistory` is the pinned transport in Python: PBKDF2, AES-GCM, the
+`0x01`/`0x02` payload tags, handshake/push/pull/status, and `GS1` tokens.
+`mycelium.colony` carries `mycelium-colony@1` with the merge rules above.
+`mycelium forage join|status|publish` use them; the token and passphrase are
+read from environment variables and never written to disk. Landed in mycelium
+PR #270 as `9814c70f`.
+
+Still open: receipts are unsigned, the forager does not write claims yet, and
+there is no `/network` page. Next is signing and claims, then the two boards.
+
+## P1b landed
+
+Receipts now carry an Ed25519 signature over their content hash, and a
+forager claims free shards by `sha256(device:shard)` priority with an
+expiring lease; `run --shard` runs only the claimed units. Verification
+recomputes every receipt and checks the signature when present;
+`--require-signature` refuses an unsigned one. Landed in mycelium PR #271 as
+`56f81038`.
+
+`gistory-sync` 1.2.0 is published on npm; the browser boards pin it. The
+Python client still speaks the protocol pinned at `ea08fbd`. The live relay at
+`gistory.creadev.org` reports `sync: true`; the client tests run against an
+in-process relay, not the live chain, so a live join is the next smoke test.
+
+Still open: `/network` (authenticated colony and public aggregate), and the
+claim/backoff loop is deliberately simple until a duplicate rate is measured.
