@@ -111,9 +111,10 @@ and no npm are needed for the forager. The browser page can use `gistory-sync`
 - **Upstream ask** (Gistory #136): transport-only Python client + shared
   conformance vectors. Issue, not a PR, because another agent is working there.
 
-Local evidence (2026-12-26, `mycelium-sync` at `81c23fe` / merged `d3f87fa9`):
+Local evidence (2026-12-26, `mycelium-sync` staging `243cc907`):
 
-- `coreforge doctor`: 47 gates, 0 fail; `npm run build`: 5/5 pages.
+- `coreforge doctor`: 47 gates, 0 fail; `npm run build`: 5/5 pages, including a
+  clean build after removing `web/node_modules` (`prebuild` installs them).
 - `tsc -p tsconfig.json` and `wrangler pages functions build`: pass.
 - `relay:migrate:local`: 15 migrations applied; `relay:migrate:check`: `schema.sql`
   matches the migration-built shape.

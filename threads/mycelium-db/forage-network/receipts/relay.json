@@ -6,7 +6,7 @@
   "pins": {
     "gistory": "v1.2.0 / 27125938",
     "coreforge": "1.10.4",
-    "mycelium_sync": "d3f87fa9",
+    "mycelium_sync": "243cc907",
     "mycelium": "e9e44d8b",
     "wrangler": "4.177.0",
     "typescript": "5.9.3"
@@ -19,7 +19,8 @@
     "migrations": "15 applied to local D1; schema.sql matches the migration-built shape",
     "local_health": "ok:true; service mycelium-sync-relay; capabilities.sync:true",
     "local_two_device": "handshake, push, pull, decrypt; status head 1, devices 2",
-    "local_cli": "forage join and forage status against http://127.0.0.1:8788"
+    "local_cli": "forage join and forage status against http://127.0.0.1:8788",
+    "clean_pages_build": "npm run build after removing web/node_modules: 5/5 pages, SEO clean"
   },
   "not_done": [
     "create the production D1 database",
