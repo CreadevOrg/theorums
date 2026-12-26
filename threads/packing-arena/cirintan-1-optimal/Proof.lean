@@ -60,7 +60,7 @@ structure Packing (n : ℕ) (s : Set ℝ²) (S : Set ℝ²) where
 
 /-! ### Points by coordinates -/
 
-def pt (a b : ℝ) : ℝ² :=
+noncomputable def pt (a b : ℝ) : ℝ² :=
   EuclideanSpace.single (0 : Fin 2) a + EuclideanSpace.single (1 : Fin 2) b
 
 @[simp] lemma pt_zero (a b : ℝ) : pt a b 0 = a := by
