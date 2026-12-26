@@ -607,3 +607,155 @@ theorem circle_lower {n : ℕ} (hn2 : 2 ≤ n) (hn6 : n ≤ 6) {ρ : ℝ} {c : F
     have hps : (0:ℝ) ≤ ρ * Real.sin (Real.pi / n) := mul_nonneg hρ0 (le_of_lt hsinpos)
     rw [div_le_iff₀ hsinpos]
     nlinarith [h4, hid, hps, sq_nonneg (ρ * Real.sin (Real.pi / n) - 1)]
+
+/-- `√(50 + 10√5)/5 = 1/sin(π/5)`. -/
+lemma sqrt_val : Real.sqrt (50 + 10 * Real.sqrt 5) / 5 = 1 / Real.sin (Real.pi / 5) := by
+  have h5 := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)
+  have h5n : (0:ℝ) ≤ Real.sqrt 5 := Real.sqrt_nonneg 5
+  have hden : (0:ℝ) < 10 - 2 * Real.sqrt 5 := by nlinarith
+  have hs2 : Real.sin (Real.pi / 5) ^ 2 = (10 - 2 * Real.sqrt 5) / 16 := by
+    nlinarith [Real.sin_sq_add_cos_sq (Real.pi / 5), Real.cos_pi_div_five, h5]
+  have hspos : 0 < Real.sin (Real.pi / 5) :=
+    Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
+  have ht : (5 / Real.sin (Real.pi / 5)) ^ 2 = 50 + 10 * Real.sqrt 5 := by
+    rw [div_pow, hs2]
+    rw [div_eq_iff (by positivity)]
+    nlinarith [h5]
+  have key : Real.sqrt (50 + 10 * Real.sqrt 5) = 5 / Real.sin (Real.pi / 5) := by
+    have h1 := Real.sq_sqrt (by positivity : (0:ℝ) ≤ 50 + 10 * Real.sqrt 5)
+    have h2 := Real.sqrt_nonneg (50 + 10 * Real.sqrt 5)
+    have h3 : (0:ℝ) ≤ 5 / Real.sin (Real.pi / 5) := div_nonneg (by norm_num) (le_of_lt hspos)
+    nlinarith [h1, ht, h2, h3,
+      sq_nonneg (Real.sqrt (50 + 10 * Real.sqrt 5) - 5 / Real.sin (Real.pi / 5))]
+  rw [key]
+  field_simp
+
+set_option maxHeartbeats 2000000 in
+/-- five circles of radius one fit in a circle of radius `1 + √(50+10√5)/5`, optimally -/
+theorem cirincir_5_optimal :
+    IsLeast
+      {s : ℝ | Nonempty (Packing 5 (Circle 1) (Circle (Real.toNNReal s)))}
+      (1 + Real.sqrt (50 + 10 * Real.sqrt 5) / 5) := by
+  set ρ : ℝ := 1 / Real.sin (Real.pi / 5) with hρdef
+  have hspos : 0 < Real.sin (Real.pi / 5) :=
+    Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
+  have hsin2 : Real.sin (Real.pi / 5) ^ 2 = (10 - 2 * Real.sqrt 5) / 16 := by
+    nlinarith [Real.sin_sq_add_cos_sq (Real.pi / 5), Real.cos_pi_div_five,
+      Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)]
+  have hρ2 : ρ ^ 2 * (10 - 2 * Real.sqrt 5) = 16 := by
+    have hps : ρ * Real.sin (Real.pi / 5) = 1 := by
+      rw [hρdef]; field_simp
+    have hsq : (ρ * Real.sin (Real.pi / 5)) ^ 2 = 1 := by rw [hps]; norm_num
+    rw [mul_pow] at hsq
+    nlinarith [hsq, hsin2]
+  have hρpos : 0 < ρ := by rw [hρdef]; positivity
+  have hval : 1 + Real.sqrt (50 + 10 * Real.sqrt 5) / 5 = 1 + ρ := by
+    rw [hρdef, sqrt_val]
+  rw [hval]
+  have hcosle : ∀ k l : Fin 5, k ≠ l →
+      Real.cos (2 * Real.pi * ((k : ℝ) - (l : ℝ)) / 5) ≤ (Real.sqrt 5 - 1) / 4 := by
+    have h1 : Real.cos (2 * Real.pi / 5) = (Real.sqrt 5 - 1) / 4 := by
+      have h := Real.cos_pi_div_five
+      have h2' : 2 * Real.pi / 5 = 2 * (Real.pi / 5) := by ring
+      rw [h2', Real.cos_two_mul, h]
+      nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)]
+    have h2 : Real.cos (2 * Real.pi * 2 / 5) = -(Real.sqrt 5 + 1) / 4 := by
+      have h4 : 2 * Real.pi * 2 / 5 = Real.pi - Real.pi / 5 := by ring
+      rw [h4, Real.cos_pi_sub, Real.cos_pi_div_five]; ring
+    have h3 : Real.cos (2 * Real.pi * 3 / 5) = -(Real.sqrt 5 + 1) / 4 := by
+      have h6 : 2 * Real.pi * 3 / 5 = Real.pi / 5 + Real.pi := by ring
+      rw [h6, Real.cos_add_pi, Real.cos_pi_div_five]; ring
+    have h4 : Real.cos (2 * Real.pi * 4 / 5) = (Real.sqrt 5 - 1) / 4 := by
+      have h8 : 2 * Real.pi * 4 / 5 = 2 * Real.pi - 2 * Real.pi / 5 := by ring
+      rw [h8, Real.cos_two_pi_sub]
+      have h2' : 2 * Real.pi / 5 = 2 * (Real.pi / 5) := by ring
+      rw [h2', Real.cos_two_mul, Real.cos_pi_div_five]
+      nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)]
+    have hn1 : Real.cos (-(2 * Real.pi) / 5) = (Real.sqrt 5 - 1) / 4 := by
+      rw [show -(2 * Real.pi) / 5 = -(2 * Real.pi / 5) by ring, Real.cos_neg, h1]
+    have hn2 : Real.cos (-(2 * Real.pi * 2) / 5) = -(Real.sqrt 5 + 1) / 4 := by
+      rw [show -(2 * Real.pi * 2) / 5 = -(2 * Real.pi * 2 / 5) by ring, Real.cos_neg, h2]
+    have hn3 : Real.cos (-(2 * Real.pi * 3) / 5) = -(Real.sqrt 5 + 1) / 4 := by
+      rw [show -(2 * Real.pi * 3) / 5 = -(2 * Real.pi * 3 / 5) by ring, Real.cos_neg, h3]
+    have hn4 : Real.cos (-(2 * Real.pi * 4) / 5) = (Real.sqrt 5 - 1) / 4 := by
+      rw [show -(2 * Real.pi * 4) / 5 = -(2 * Real.pi * 4 / 5) by ring, Real.cos_neg, h4]
+    intro k l hkl
+    fin_cases k <;> fin_cases l <;> norm_num <;>
+      first
+        | exact absurd rfl hkl
+        | rw [hn1]
+        | rw [hn2]
+        | rw [hn3]
+        | rw [hn4]
+        | rw [h1]
+        | rw [h2]
+        | rw [h3]
+        | rw [h4]
+    all_goals nlinarith [Real.sqrt_nonneg 5]
+  constructor
+  · -- five centres, a regular pentagon of circumradius `ρ`
+    have hcoe : (Real.toNNReal (1 + ρ) : ℝ) = 1 + ρ := Real.coe_toNNReal _ (by positivity)
+    set pos : Fin 5 → ℝ² := fun k =>
+      EuclideanSpace.single (0 : Fin 2) (ρ * Real.cos (2 * Real.pi * (k : ℝ) / 5)) +
+      EuclideanSpace.single (1 : Fin 2) (ρ * Real.sin (2 * Real.pi * (k : ℝ) / 5)) with hpos
+    have hcoordX : ∀ k : Fin 5, pos k 0 = ρ * Real.cos (2 * Real.pi * (k : ℝ) / 5) := by
+      intro k; simp [hpos, PiLp.add_apply]
+    have hcoordY : ∀ k : Fin 5, pos k 1 = ρ * Real.sin (2 * Real.pi * (k : ℝ) / 5) := by
+      intro k; simp [hpos, PiLp.add_apply]
+    have hnorm : ∀ k : Fin 5, ‖pos k‖ ≤ ρ := by
+      intro k
+      have h2 : ‖pos k‖ ^ 2 = (pos k 0) ^ 2 + (pos k 1) ^ 2 := norm_sq_eq_coords _
+      rw [hcoordX, hcoordY] at h2
+      have hs := Real.sin_sq_add_cos_sq (2 * Real.pi * (k : ℝ) / 5)
+      nlinarith [norm_nonneg (pos k), h2, hs]
+    have hdist : ∀ k l : Fin 5, k ≠ l → 2 ≤ dist (pos k) (pos l) := by
+      intro k l hkl
+      have h2 : dist (pos k) (pos l) ^ 2 =
+          2 * ρ ^ 2 * (1 - Real.cos (2 * Real.pi * ((k : ℝ) - (l : ℝ)) / 5)) := by
+        rw [dist_sq_eq, hcoordX, hcoordY, hcoordX, hcoordY]
+        have hsub : 2 * Real.pi * (k : ℝ) / 5 - 2 * Real.pi * (l : ℝ) / 5 =
+            2 * Real.pi * ((k : ℝ) - (l : ℝ)) / 5 := by ring
+        have hcos := Real.cos_sub (2 * Real.pi * (k : ℝ) / 5) (2 * Real.pi * (l : ℝ) / 5)
+        rw [hsub] at hcos
+        nlinarith [hcos, Real.sin_sq_add_cos_sq (2 * Real.pi * (k : ℝ) / 5),
+          Real.sin_sq_add_cos_sq (2 * Real.pi * (l : ℝ) / 5)]
+      have h4 : 4 ≤ 2 * ρ ^ 2 * (1 - Real.cos (2 * Real.pi * ((k : ℝ) - (l : ℝ)) / 5)) := by
+        have hc := hcosle k l hkl
+        nlinarith [hc, hρ2, Real.sqrt_nonneg 5, hρpos]
+      nlinarith [h2, h4, (dist_nonneg : (0:ℝ) ≤ dist (pos k) (pos l))]
+    refine ⟨{
+      embeddings := fun i => IsometryEquiv.addRight (pos i)
+      disjoint := ?_
+      inside := ?_ }⟩
+    · intro i j hij
+      exact shift_disjoint (hdist i j hij)
+    · intro i
+      apply shift_subset_circle
+      rw [hcoe]
+      have := hnorm i
+      linarith
+  · -- the lower bound
+    intro s hs
+    rcases hs with ⟨P⟩
+    by_cases hs0 : 0 ≤ s
+    · rw [← Real.coe_toNNReal s hs0]
+      have hrel : ∀ i : Fin 5, ‖P.embeddings i 0‖ + 1 ≤ (s.toNNReal : ℝ) := by
+        intro i
+        have h := centre_far_from_border (R := s.toNNReal) (φ := P.embeddings i) (P.inside i)
+        rwa [dist_zero_right] at h
+      have h2 := circle_lower (n := 5) (by norm_num) (by norm_num) (ρ := (s.toNNReal : ℝ) - 1)
+        (fun i => by have h := hrel i; linarith)
+        (fun i j hij => centres_apart (P.disjoint hij))
+      simp only [Nat.cast_ofNat] at h2
+      rw [← hρdef] at h2
+      linarith
+    · push Not at hs0
+      have hzero : (Real.toNNReal s : ℝ) = 0 := by
+        rw [Real.toNNReal_of_nonpos (le_of_lt hs0)]
+        simp
+      have h := centre_far_from_border (R := s.toNNReal) (φ := P.embeddings 0) (P.inside 0)
+      rw [hzero, dist_zero_right] at h
+      have hnn := norm_nonneg (P.embeddings 0 0)
+      linarith
+
+end SquarePacking
