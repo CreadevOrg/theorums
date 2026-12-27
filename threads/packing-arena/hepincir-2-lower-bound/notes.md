@@ -26,8 +26,10 @@ The lower bound is exactly the record value:
 
 A packing of two unit heptagons in a circle of radius `s < 2.1906431337674`. The record's own
 certificate is at exactly that radius and passes the arena's exact check
-(`packing_verify.verify.check_certificate` → valid), so the bound cannot be beaten; what is missing
-is only the proof that it cannot be beaten.
+(`packing_verify.verify.check_certificate` → valid, side `2.1906431337674115`), so the bound cannot
+be beaten; what is missing is only the proof that it cannot be beaten. The certificate is a
+*different* equality case from the shared-side arrangement below — centres at `(±r, 0)`, the second
+turned by `−0.2282` rad, so the pieces nest — and both are valid packings at the same radius.
 
 ## The argument
 
@@ -87,8 +89,10 @@ The certificate is clean, and worth recording here because it is the equality ca
   `(-(r + R), 0)`.
 
 They share the side, both far vertices are at distance `r + R` from the origin and every other
-vertex is nearer (`(0, ±1/2)` is at `1/2`, the two next vertices at `1.369`), so the union lies in
-the closed disk of radius `r + R` and the pieces are disjoint as open sets. In Lean: translate
+vertex is nearer — the radii of the seven vertices of one piece, which the other mirrors, are
+`1/2` (the two on the shared side), `1.368754836`, `1.974322282` (the pair that is easy to miss)
+and `r + R = 2.190643134` (the far vertex) — so the union lies in the closed disk of radius
+`r + R` and the pieces are disjoint as open sets. In Lean: translate
 `RegularPolygon 7 1` by `(-r, 0)` and take the point reflection, then convexity of the disk plus
 strict convexity of `‖·‖` for the containment.
 
@@ -146,3 +150,33 @@ force after one rebase over the T008 heptagon push. A clean clone at that sha ca
 `{thread.toml, notes.md, statement.lean}` and `brain/packing-arena/needles.md`; it carries **no
 `Proof.lean` for this case**, so there is no `#print axioms` line and no judge result, and the thread
 stays `draft`.
+
+## Second shift on T014: the decision re-derived, two numbers fixed
+
+The plan above was re-derived from the tarball instead of trusted, and it holds — with two
+corrections, both made in `notes.md` and in `brain/packing-arena/needles.md`:
+
+* the arrangement's vertex list was incomplete: the pair at `1.974322282` is the second farthest, and
+  an earlier sentence listed only `1/2` and `1.369`. The full radii of one piece are
+  `1/2, 1.368754836, 1.974322282, 2.190643134`, the last being `r + R` and a **vertex** of an open
+  polygon, which is why the containment in the open disk survives.
+* "a translate would give `R + (r + R) = 3.34`, twice the true value" — it is 1.53× the true value.
+
+Everything else checked out, first-hand:
+
+* `python3 labs/classify.py` on the 2026-12-27 `main` tarball reproduces 35 904 unproved / 4 796
+  area-tight / 24 858 strip-explained / 6 250 needles, 15 of them with `n = 2`; the script now also
+  prints a per-family accounting and writes one row per case with `--csv`, so the placement of any
+  single case is auditable.
+* `statement.lean` is byte-identical to the arena's own generated challenge (`diff` clean).
+* the live record (`https://packingarena.pages.dev/data/records/hepincir/2.json`) is identical to the
+  tarball: value the exact expression, no `trivial`/`proved`/`fills`, `credits.lower_bound`
+  `2.076521396572`, `first_lean_proof` null.
+* the record's certificate passes `packing_verify.verify.check_certificate` (valid, side
+  `2.1906431337674115`) — an independent confirmation, from a *different*, rotated arrangement.
+* `packing_verify.deposits.check_contribution` complains about the certificate and nothing else, so
+  the case, kind and bound are all things the site would accept.
+
+**Still `draft`, still no `Proof.lean`.** There is no `#print axioms` line and no judge result for
+this thread; nothing was submitted (`submit.status = "none"`), and no receipt exists. This shift
+changed the *plan*, not the mathematics beyond it.

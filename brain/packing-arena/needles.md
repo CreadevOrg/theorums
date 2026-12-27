@@ -114,19 +114,26 @@ shapes the `cirincir/2` and `cirinpen/2` proofs already use, so no definition is
 
 ### The arrangement (equality case, for the `optimal` form)
 
-The record's certificate is the equality case of the separation, and it is clean:
+The record's own certificate is an equality case of the separation, and it is worth knowing that it
+is *not* the arrangement below — the certificate puts the two centres at `(±r, 0)` (distance
+`2r = 2.0765`, less than `2R`, so the pieces nest) and turns the second by
+`τ = −8sin(π/7)/7 + 12sin(π/7)cos(π/7)/7 − 8sin(π/7)cos²(π/7)/7 ≈ −0.2282` rad. It is checked
+valid by the arena's own `check_certificate` (side `2.1906431337674115`, `valid: true`), which is an
+independent confirmation of the record value. The plan uses the **shared-side** arrangement instead,
+because it needs no turn and its containment is a seven-vertex check:
 
 * One heptagon with the side from `(0, −1/2)` to `(0, 1/2)` on the `y` axis and its opposite vertex
   at `(r + R, 0)`;
 * the other its point reflection through the origin, same side, opposite vertex `(−(r + R), 0)`.
 
-Checked numerically: on the translated unit heptagon the vertices are `(0, ±1/2)` at distance `1/2`,
-`(−0.7818, ±1.1235)` at `1.3688`, and the far vertex at `r + R = 2.190643`; every vertex other than
-the far one is strictly nearer, so the two **open** heptagons lie strictly inside the **open** disk of
-radius `r + R` (the far vertex is a polygon border point, hence excluded), and they are disjoint
-because they lie on opposite sides of the shared line. In Lean: translate `RegularPolygon 7 1` by
-`(−r, 0)`, take the point reflection, use convexity of the disk and strict convexity of `‖·‖` for
-containment, and `Set.disjoint_left` for disjointness.
+All seven vertices of the first piece, and their distances from the centre of the disk (the second
+piece mirrors them, so the list is the same): `(0, ±1/2)` at `0.5`, `(0.7818, ±1.1235)` at
+`1.368754836`, `(1.7568, ±0.9010)` at `1.974322282`, and the far vertex `(r + R, 0)` at
+`2.190643134`. The pair at `1.9743` is easy to forget: it is the *second* farthest pair, not the
+`1.3688` one, and a containment argument that checks only the two extreme radii would be
+incomplete. Every vertex other than the far one is strictly nearer than `r + R`, and the far one is
+a vertex of an **open** polygon, so the two open heptagons lie strictly inside the open disk of
+radius `r + R`; they are disjoint because they lie on opposite sides of the shared line `x = 0`.
 
 ### The one hard lemma
 
@@ -182,7 +189,7 @@ Three independent reasons, measured:
    value. And the width bound is not a shortcut that falls short: it **equals** the record value to the
    last digit, so it is the sharp statement, and the only equality case is the shared-side
    arrangement. A strip bound would have to produce `r + R` from a translate; a translate costs the
-   full width and would give `R + (r + R) = 3.34`, twice the true value.
+   full width and predicts `R + (r + R) = 3.343`, which is 1.53× the true value.
 
 ## The runner-up, kept on the books
 
@@ -193,6 +200,41 @@ and one `sin(π/8)` factor. Its only wrinkle is that the record's value is a **t
 (≈ `7e-13` above the exact expression), so an `optimal` statement must name the exact value and any
 comparison against the record be read with that in mind; `hepincir/2` has no such wrinkle, which is
 why it is the pick.
+
+## Checked again on the staging tree (second shift, 2026-12-27)
+
+The decision above was re-derived from the tarball rather than trusted, and two things in it were
+wrong and are now fixed (the vertex list, and a "twice" that is 1.53×). What was reproduced:
+
+* `python3 labs/classify.py` → **35 904 / 4 796 / 24 858 / 6 250**, with the `n = 2` needles at 15 and
+  the two exact width cases `hepincir/2`, `hepinoct/2`. The script now prints a **per-family
+  accounting** and takes `--csv FILE` (one row per unproved case: value, area bound, ratio, bucket,
+  reason), so every case's placement is auditable and the buckets provably add up to the 35 904.
+* the three area-tight sub-rules, separately: `fills` **534**, `trivial` **4 262**, `ratio 1`
+  **0** — the numeric ratio rule never fires on its own, `trivial` already covers it.
+* the strip flags, against the independent counts in `labs/needles.md`: `F` only 13 148, `SF` 6 440,
+  `PF` 3 235, `SPF` 880, `S` 650, `SP` 484, `P` 20, `W` 1. Exact agreement.
+* `statement.lean` is **byte-identical** to
+  `python3 -m packing_verify.lean hepincir 2 lower_bound --value "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)"`
+  in the arena checkout, `diff` clean — the statement is the judge's own text, preamble included.
+* the record, read live at `https://packingarena.pages.dev/data/records/hepincir/2.json`, is
+  identical to the tarball: value the exact expression, `trivial`/`proved`/`fills` absent,
+  `credits.lower_bound` Graham's `2.076521396572`, `first_lean_proof` null.
+* the record's certificate passes the arena's `check_certificate` (valid, side
+  `2.1906431337674115`).
+* `packing_verify.deposits.check_contribution` on the `lower_bound` payload
+  (`kind = "lower_bound"`, `bound` the exact expression) reports the certificate as its **only**
+  missing object — no complaint about the case, the kind or the bound.
+* the arithmetic, at 60 digits with `mpmath`: the statement value is `r + R` to `2e-16`;
+  `wmin(heptagon) = r + R = 2.1906431337674115` (so `2r = 2.076521396572` is the *credited* bound,
+  not a width); `wmax(heptagon) = 2R cos(π/14) = 2.2469796037`, so `hepinhep/2`'s width bound is
+  `1.9498558244`, **2.507 % short** of its value `2`; `hepinoct/2`'s is
+  `2(r + R) · sin(π/8) = 1.676645667034259` (the octagon's maximum width is `1/sin(π/8)`), and the
+  record's twelve-digit `1.676645667035` is
+  `7.4e-13` **above** it (so an `optimal` statement for the runner-up must name the exact value).
+* the shared-side arrangement, checked in double precision: vertex radii `0.5, 1.368754836,
+  1.974322282, 2.190643134` and the two pieces' interiors **do not overlap** (separating-axis test),
+  with the largest radius equal to `r + R`.
 
 ## Next actions
 
@@ -210,8 +252,14 @@ why it is the pick.
 
 **Closed: the decision.** Every one of the 35 904 unproved cases is classified (4 796 area-tight,
 24 858 strip-explained, 6 250 needle), and the single best needle is named with its statement,
-arrangement, hard lemma and a no-strip-shortcut argument. This is a planning step, **not a proof**:
-no `Proof.lean` was produced, so there is **no `#print axioms` line and no judge result** for
-`hepincir/2`; the thread stays `status = "draft"` with `verify.proofs = []`, `submit.status = "none"`.
-The next session's first measurable goal is a compiling `heptagon_width` whose `#print axioms` is
-exactly `[propext, Classical.choice, Quot.sound]`.
+arrangement, hard lemma and a no-strip-shortcut argument. **Closed, second shift:** the decision is
+re-derived from the tarball and the live record, the statement is the judge's own text byte for
+byte, the record's certificate validates, the classification is total (the per-family accounting
+adds up), and the two numbers that were wrong — the incomplete vertex list and "twice the true
+value" — are corrected above.
+
+**Not closed: the proof.** This is a planning step: no `Proof.lean` exists, so there is **no
+`#print axioms` line and no judge result** for `hepincir/2`; the thread stays `status = "draft"` with
+`verify.proofs = []`, `submit.status = "none"` and nothing submitted. The next session's first
+measurable goal is a compiling `heptagon_width` whose `#print axioms` is exactly
+`[propext, Classical.choice, Quot.sound]`.
