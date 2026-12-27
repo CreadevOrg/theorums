@@ -64,3 +64,16 @@ Judge verdict in `receipts/judge.json`. `trivial: true` on the live record, so n
 and `submit.status` stays `"not-submitted"`.
 
 Pushed to `staging` as commit `3c78a97` on 2026-12-27; `Proof.lean` and the judge receipt are in the pushed tree, checked from a clean `git clone --depth 1 --branch staging`.
+
+## Re-verified 2026-12-27, rebuilt container
+
+Rebuilt the checker (elan, the arena at the pinned `456059a`, `lake exe cache get`) and re-ran the
+whole chain. `labs/cirin2-shapes.py` reproduces the erosion diameter `1.0220` at `s = 1.99` and the
+arrangement at `s = 2` (centres `(±1, 0)`, clearance `1.000000`). `lake env lean` is clean, and
+
+    #print axioms SquarePacking.cirint_2_optimal
+    -- depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Judge: accepted, *checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda*.
+The live record still says `best.value` `2` with `best.trivial: true` and
+`credits.first_lean_proof` null, so nothing is submitted.
