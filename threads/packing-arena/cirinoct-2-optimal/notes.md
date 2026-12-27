@@ -104,3 +104,5 @@ the run date, branch and commit.
   `accepted: true`, "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda".
   Verdict in `receipts/judge.json`.
 - Branch `staging`; the proof is in commit `7516633fa432b421851ffce7aacb38a1893d4c1f`.
+- Pushed tree verified from a clean clone at `bd20574`: `Proof.lean` md5
+  `d5e132310a3d8238471e6da00fd37a9e`, and the judge accepted that clone's copy as well.
