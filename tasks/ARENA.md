@@ -1,0 +1,13 @@
+# ARENA
+
+| id | title | status | owner | updated | links |
+| --- | --- | --- | --- | --- | --- |
+| T004-ARENA-J6W3B | cirinhex/2: poll payload 17594 until the arena flips proved | blocked | openhands | 2026-12-23 | arena#17594 |
+| T005-ARENA-R2T9F | cirin*/1 row: five single-circle cases (cirincir 1, cirincross sqrt2, cirinl, cirint, cirinhep) | in progress | openhands | 2026-12-23 | - |
+| T006-ARENA-V8C5P | cirinpen/2: diameter bound, arrangement, closing algebra | todo | openhands | 2026-12-23 | - |
+| T007-ARENA-M1D7S | cirinoct/2: even-gon strip argument with cos(pi/8) | todo | openhands | 2026-12-23 | - |
+| T008-ARENA-H5Q2Z | cirinhep/2: heptagon with cos(pi/7) as an opaque constant | todo | openhands | 2026-12-23 | - |
+| T009-ARENA-B7N4T | cirincross/2, cirinl/2, cirint/2: the four diagonal clauses | todo | openhands | 2026-12-23 | - |
+| T010-ARENA-W3F8K | area-tight tier: one area lemma plus one parametric tiling per family | todo | openhands | 2026-12-23 | - |
+| T011-ARENA-C9Y6X | triinsqu 5..15: exact value first, then a certified numerical bound | todo | openhands | 2026-12-23 | - |
+| T012-ARENA-D4Z1P | novel frontier: non-convex pieces at n >= 3 | todo | openhands | 2026-12-23 | - |

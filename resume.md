@@ -35,5 +35,14 @@ area-tight bulk tier (~500 exact fillings) → `triinsqu` (needs an exact value 
 
 ## Ledger
 
-`task_tracker` holds the live list; `strategy.md` holds the reasoning and the numbers; the arena is
-the authority on credits (`first_lean_proof`, `best_proof`, `lower_bound` per case).
+`tasks/` is the store (`@creadev.org/tasks`): one lane file per workstream, `CORE.md`, `ARENA.md`,
+`MYC.md`, and `tasks/log/<date>.md` append-only. Validate with
+
+```
+export PATH=/workspace/tooling/node_modules/.bin:$PATH
+creadev-tasks check tasks && creadev-tasks list tasks
+```
+
+The CLI is installed outside the repo on purpose; the store is plain markdown and belongs in the
+repo. `strategy.md` holds the reasoning and the numbers, `tasks/log` holds what a row's status cannot
+say, and the arena is the authority on credits (`first_lean_proof`, `best_proof`, `lower_bound`).

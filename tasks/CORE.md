@@ -1,0 +1,7 @@
+# CORE
+
+| id | title | status | owner | updated | links |
+| --- | --- | --- | --- | --- | --- |
+| T001-CORE-K3M7Q | two-piece machine: two unit disks fit iff two points of the rounded erosion are two apart | done | openhands | 2026-12-23 | - |
+| T002-CORE-P9X2D | certify and submit adapters for the new threads, as cirinhex/2 has | todo | openhands | 2026-12-23 | - |
+| T003-CORE-A4H8N | keep resume.md, strategy.md and the runbook current after each session | in progress | openhands | 2026-12-23 | - |

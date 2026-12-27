@@ -393,8 +393,11 @@ The loop:
 
 Rules that keep it moving:
 
-* state lives on disk (`/workspace/build`, the thread's `notes.md`, `strategy.md`), never in the
-  transcript;
+* state lives on disk (`/workspace/build`, the thread's `notes.md`, `strategy.md`, `tasks/`), never in
+  the transcript;
+* the task store is `tasks/` (`@creadev.org/tasks`, CLI at
+  `/workspace/tooling/node_modules/.bin/creadev-tasks`): `check tasks` before every commit, and a
+  line in `tasks/log/<date>.md` for anything the status column cannot say;
 * repetitive branches — five sectors, `k` sides, ten vertex pairs — are *generated* by a Python
   script that prints Lean, so one compile checks all of them instead of twenty hand-written cases;
 * prefer extending a compiling file over rewriting it; keep the last green version as the base.

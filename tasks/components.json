@@ -1,0 +1,8 @@
+{
+  "components": { "packing-arena": "ARENA", "mycelium-db": "MYC", "theorums": "CORE" },
+  "areas": {
+    "CORE": "repo-level work: pipeline, lint, docs, memory",
+    "ARENA": "packing arena: Lean proofs, certificates, deposits",
+    "MYC": "mycelium-db, background workstream"
+  }
+}
