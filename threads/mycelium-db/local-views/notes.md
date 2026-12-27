@@ -68,6 +68,7 @@ The site data is a byte-for-byte copy of the shipped catalog:
 ```text
 sha256  mycelium/data/pools/official.json
 sha256  web/public/data/pools.json       (equal)
+d5ef3d4a01fe9a69f882201f84b74dae8f053b3f9b3bf44098b8b8d4ed2c658a
 ```
 
 `npm run build` rendered 29/29 routes; the SEO audit reported 0 failures. A
