@@ -325,25 +325,28 @@ passphrase, signing key, or ciphertext.
 
 ## Gistory #136
 
-Gistory accepted the shape as a sibling `gistory-python` transport package plus
-language-neutral vectors under `tests/vectors/`. I posted the implementation
-contract — exact Python surface, vector families, runners, CI matrix, and
-acceptance criteria — at
-[gistory#136 (comment)](https://github.com/dhaupin/gistory/issues/136#issuecomment-8110273409).
-The contract includes the token case-insensitivity found above, fixed payload
-tags, fixed-IV crypto vectors, fake relay responses, unknown-field preservation,
-and the rule that merge/colony semantics stay in Mycelium. No Python code is
-being added to the Gistory repo while another agent has it checked out.
+The maintainer direction changed after the original ask: Gistory ships both sync dialects in one repository. There is no sibling `gistory-python` package and no second vector copy.
 
-The owner accepted the contract with two clarifications: keep the relay envelope
-(`blobs[{seq, deviceId, data, createdAt}], serverSeq`) separate from the Python
-wrapper shape, and pin the watermark invariant rather than page size. The
-vectors now cover both: a full page advances only to the last returned `seq`, a
-short/empty page may jump to `serverSeq`, and a decrypt failure stops before the
-failed blob. The contribution is [gistory#141](https://github.com/dhaupin/gistory/pull/141);
-its `verify`, `packs`, and Pages checks are green.
+Gistory `main` now carries the shared corpus and the browser runner from
+[#142](https://github.com/dhaupin/gistory/pull/142), merged as `1b6a454`
+(`tests/vectors/`, `bun run sync:vectors`). The owner's corpus keeps the relay
+envelope (`blobs[{seq, deviceId, data, createdAt}], serverSeq`) separate from
+the Python wrapper and records the watermark invariant in the vector README.
 
-The Python package source is ready locally with the same vectors and 14 passing
-tests, but this account (`CreadevOrg`) cannot create `dhaupin/gistory-python`.
-The owner has been asked to create the empty repo or grant permission; no
-package PR is open yet.
+[Gistory #141](https://github.com/dhaupin/gistory/pull/141) was rebased onto
+`1b6a454` and now adds the Python dialect under `python/` rather than a sibling
+repository:
+
+- `python/gistory_sync`: token parsing, PBKDF2/AES-GCM payloads, and
+  `handshake`/`push`/`pull`/`status`;
+- `python/tests/test_vectors.py`: reads the landed corpus directly and dispatches
+  all 34 cases (token, crypto, payload, relay, unknown fields);
+- `python/tests/test_client.py`: watermark advance/stop, own-row exclusion,
+  `include_self`, and pagination;
+- a pinned Python 3.10/3.12 CI job, `docs/python.md`, and a root README section.
+
+Local evidence: 13 pytest tests pass, covering all 34 shared cases; the secretless
+handshake/status paths omit the write secret instead of sending an empty header
+value; PR #141 is open and mergeable, and both `python` checks are green. The
+Python distribution is not published to PyPI; users install `./python` from the
+checkout. No submission was made.
