@@ -58,3 +58,5 @@ same as `cirincross-2-optimal/Proof.lean`), and then:
 
 Judge verdict in `receipts/judge.json`. `trivial: true` on the live record, so nothing is submitted
 and `submit.status` stays `"not-submitted"`.
+
+Pushed to `staging` as commit `3c78a97` on 2026-12-27; `Proof.lean` and the judge receipt are in the pushed tree, checked from a clean `git clone --depth 1 --branch staging`.

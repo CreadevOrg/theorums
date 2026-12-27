@@ -89,3 +89,5 @@ Two centres then force `s ≥ 2`: with `X = |x 0| + |y 0|`, `Y = |x 1| + |y 1|` 
 
 Judge verdict in `receipts/judge.json`. The case is `trivial: true` on the live record, so no credit
 is at stake and nothing is submitted: `submit.status` stays `"not-submitted"`.
+
+Pushed to `staging` as commit `3c78a97` on 2026-12-27; `Proof.lean` and the judge receipt are in the pushed tree, checked from a clean `git clone --depth 1 --branch staging`.
