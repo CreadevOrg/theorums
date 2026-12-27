@@ -35,3 +35,15 @@
 * A whole environment can be rebuilt without compiling Mathlib: elan `--default-toolchain none`,
   the arena clone at the pin, `lake exe cache get`, then `judge_lean.py --mathlib <that lean/>`.
   Ten minutes and 7.7 GB, and the judge is reproducible on a fresh container.
+* A packing gives exactly two facts: the centre is in the container, and every point outside it is at
+  least one from the centre. With those two, a bound on a single circle is a finite set of witness
+  points and nothing else — no limit, no boundary argument. The container is open, so a point on the
+  border is already outside, which is what makes `(0, c 1)` and `(c 0, 0)` legal witnesses.
+* An odd regular polygon needs `sum n_i = 0`; Mathlib has no such lemma, and telescoping
+  `2 sin(pi/k) cos(2 pi i/k)` with `Finset.sum_range_sub` is the cheap formalisation. Even polygons
+  keep the strip argument, because their normals come in opposite pairs.
+* `hcorner : forall s t, (s = 1 or s = -1) -> ...` with `rcases le_total 0 (c 0)` beats `Real.sign`,
+  and beats summing the four corner constraints: the sum gives `s >= 1` where the sign-matched corner
+  gives `s >= sqrt 2`.
+* Take the value of a case from the record, however ugly the closed form: `heptagon/1` is
+  `8 sin + 8 sin cos - 16 sin cos^2`, and the tidy `2 tan(pi/7)` is a lemma, not a statement.

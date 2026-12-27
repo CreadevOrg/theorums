@@ -1,9 +1,9 @@
 id = "cirinhep-1-optimal"
 project = "packing-arena"
-kind = "theorem"
+kind = "lean-proof"
 title = "cirinhep/1: the side of the smallest regular heptagon that holds one unit circle"
 owner = "openhands"
-status = "draft"
+status = "verified"
 created = "2026-12-27"
 
 [claim]
@@ -15,8 +15,9 @@ theorem = "SquarePacking.cirinhep_1_optimal"
 
 [verify]
 adapter = "judge"
-proofs = []
-pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+proofs = ["Proof.lean"]
+receipt = "receipts/judge.json"
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "456059aa74a010998c5d2f521776c8af2d651a16", toolchain = "leanprover/lean4:v4.37.1" }
 
 [submit]
 adapter = "agent_submit"

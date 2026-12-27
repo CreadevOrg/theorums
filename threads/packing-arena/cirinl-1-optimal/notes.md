@@ -15,8 +15,46 @@ deposit worth making; see `tasks/log/2026-12-27.md`.
 
 It would be refuted by a unit disk inside `LTromino s` with `s < (2+sqrt 2)/2`.
 
-## State
+## The argument
 
-No proof yet: `verify.proofs` is empty and the kind is `theorem`. When `Proof.lean` lands, the kind
-becomes `lean-proof` and `.github/workflows/certify-cirinl-1-optimal.yml` certifies it, stores the certificate in
-`receipts/` and deposits it with `PA_KEY`.
+`LTromino s = {0 < x < 2s, 0 < y < 2s, (x < s or y < s)}`: three open squares of side `s`, the one at
+`[s, 2s]^2` missing. Its inradius is `s (2 - √2)`, at `(s - t, s - t)` with `t = s/(1 + √2)`: that
+point is `t√2` from the re-entrant corner `(s, s)` and `s - t` from both legs, and the two agree at
+`t = s/(1+√2)`. Hence a unit circle needs `s = 1/(2 - √2) = (2 + √2)/2`, and for that `s` the
+distance to `(s, s)` is `√2 (s-1) = 1`.
+
+*Achievable.* The unit disk at `(1, 1)`. A point `q` of it has `|q 0 - 1| < 1` and `|q 1 - 1| < 1`,
+so `0 < q 0, q 1 < 2 ≤ 2s`; and `q 0 ≥ s` and `q 1 ≥ s` would give `(q 0 - 1)^2 + (q 1 - 1)^2 ≥ 1`,
+contradicting `dist q (1,1) < 1`, since `s - 1 = √2/2`. So one of `q 0 < s`, `q 1 < s` holds.
+
+*The bound.* Let `c` be a centre. The points `(0, c 1)` and `(c 0, 0)` are outside the L (the L is
+open), so `c 0 ≥ 1` and `c 1 ≥ 1`. The corner `(s, s)` is outside, so
+`(c 0 - s)^2 + (c 1 - s)^2 ≥ 1`.
+
+* if `c 0 < s` and `c 1 < s`, both squares are at most `(s - 1)^2`, so `2 (s-1)^2 ≥ 1` and
+  `s ≥ 1 + √2/2`;
+* if `s ≤ c 0`, the point `(c 0, s)` is outside, so `|c 1 - s| ≥ 1`; the arm condition of the L
+  forces `c 1 < s`, hence `c 1 ≤ s - 1` and `s ≥ 2`, which is stronger;
+* if `s ≤ c 1`, symmetrically the point `(s, c 1)` is outside and `c 0 ≤ s - 1`, so `s ≥ 2`.
+
+## Lean
+
+`Proof.lean` is the challenge file plus `Mathlib.Tactic`, the shared block of lemmas, then
+`disk_inside_ltromino` (the arrangement), `ltromino_lower` (the bound, with `sqrt_half_le` for
+`√2/2 ≤ s - 1`) and the `IsLeast`. `statement.lean` is the challenge file as generated.
+
+## State: proved
+
+`Proof.lean` is the challenge file with `Mathlib.Tactic` and its lemmas: `kind = "lean-proof"`,
+`verify.proofs = ["Proof.lean"]`, `status = "verified"`, verdict in `receipts/judge.json`.
+
+Verified 2026-12-27 against the judge's `main` `456059aa74a010998c5d2f521776c8af2d651a16` — the
+workflow's floor pin `b7dd06b055525e47f21297b41372210d041c6c44` is an ancestor of it: `lake env lean`
+clean, no `sorry`, no `native_decide`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`,
+and `python tools/judge_lean.py cirinl 1 optimal Proof.lean` accepts — *checked by Lean default, Lean
+paranoid, con-leche, con-ron, lean4lean, nanoda*.
+
+The case is `trivial: true` on the live record, so no credit is at stake: `submit.status` is left at
+`not-submitted`, and whether to deposit at all is the row owner's decision. Note that the judge
+snapshot at the pin carries no record for this case, so the `certify` job refuses it before judging —
+the certificate path is wired but inert here.

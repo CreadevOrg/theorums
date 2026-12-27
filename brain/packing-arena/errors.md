@@ -11,3 +11,13 @@
   a nonce from the unambiguous alphabet, or let `creadev-tasks add` mint them.
 * I treated "the arena says `trivial`" as "the value is provable cheaply". `cirinhex/2` was trivial
   and still needed the erosion method; `triinsqu` is not trivial and has no proof in the literature.
+* I first "proved" the cross bound by summing the four inner-corner constraints, which gives only
+  `s >= 1`; the sharp `sqrt 2` needs the corner matched to the sign of each coordinate. The sum looked
+  clean and was wrong by a factor, caught only by writing out the arithmetic.
+* I wrote the T-tetromino arrangement with linear coordinate bounds and the argument did not close: at
+  `s = 8/5` the disk at `(0,-s/8)` reaches `|q 0| = 0.9`, `|q 1| = 1.0`, where both coordinates exceed
+  `s/2` and the linear bounds are useless. The arm condition needs the quadratic step
+  `(q 0)^2 + (q 1 + s/8)^2 >= s^2/4 + 9 s^2/64`, not two inequalities.
+* `abs_lt_one_of_sq_lt_one (by nlinarith ...)` picks its implicit argument from the first atom the
+  tactic can close, so it silently proved `|p 0| < 1` instead of the dot product I meant. Name the
+  argument when the proof is a `by nlinarith`.

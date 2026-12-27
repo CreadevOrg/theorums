@@ -15,8 +15,50 @@ deposit worth making; see `tasks/log/2026-12-27.md`.
 
 It would be refuted by a unit disk inside `TTetromino s` with `s < 8/5`.
 
-## State
+## The argument
 
-No proof yet: `verify.proofs` is empty and the kind is `theorem`. When `Proof.lean` lands, the kind
-becomes `lean-proof` and `.github/workflows/certify-cirint-1-optimal.yml` certifies it, stores the certificate in
-`receipts/` and deposits it with `PA_KEY`.
+`TTetromino s = Cross s ∩ {y < s/2} = {|x| < 3s/2, |y| < 3s/2, (|x| < s/2 or |y| < s/2), y < s/2}`:
+the cross of side `s` with its top square removed, so a stem of width `s` going down and two arms of
+height `s`. Its inradius is `5s/8`, at `(0, -s/8)`: that point is `5s/8` from the roof `y = s/2` and
+`5s/8` from the two inner corners `(±s/2, -s/2)` of the stem, the two constraints agreeing there.
+
+*Achievable.* The unit disk at `(0, -s/8)` for `s = 8/5`. A point `q` with `dist q (0,-s/8) < 1` has
+`|q 1 + s/8| < 1`, so `q 1 < 1 - s/8 = s/2` and `-3s/2 < q 1 < 3s/2`; `|q 0| < 1 < 3s/2`. The arm
+condition is the delicate one: if both `|q 0| ≥ s/2` and `|q 1| ≥ s/2` then
+`(q 0 - 0)^2 + (q 1 + s/8)^2 ≥ s^2/4 + 9s^2/64 = 25s^2/64 ≥ 1` for `s ≥ 8/5`, contradicting
+`dist < 1`.
+
+*The bound.* Let `c` be a centre of a packed circle; it is in the T, and every outside point is at
+least one away. The roof `y = s/2` gives `|c 1 - s/2| ≥ 1`, so `c 1 ≤ s/2 - 1` (as `c 1 < s/2`); the
+floor `y = -3s/2` gives `c 1 ≥ -3s/2 + 1`; the walls `x = ±3s/2` give `|c 0| ≤ 3s/2 - 1`. The two
+inner corners `(±s/2, -s/2)` are outside, so for the sign `σ` of `c 0`
+
+```
+1 ≤ (c 0 - σ s/2)^2 + (c 1 + s/2)^2 ≤ (s/2)^2 + (s - 1)^2,
+```
+
+the second step because `|c 0 - σ s/2| ≤ s/2` and `|c 1 + s/2| ≤ s - 1` (and `s ≤ 2`). Hence
+`1 ≤ 5s^2/4 - 2s + 1`, that is `s (5s/4 - 2) ≥ 0` with `s > 0`, so `s ≥ 8/5`.
+
+## Lean
+
+`Proof.lean` is the challenge file plus `Mathlib.Tactic`, the shared block, then
+`disk_inside_ttetromino` (the arrangement), `eight_fifths_of_ineq` (`1 ≤ (s/2)^2 + (s-1)^2` gives
+`s ≥ 8/5`), `ttetromino_lower` (the bound) and the `IsLeast`. `statement.lean` is the challenge file
+as generated.
+
+## State: proved
+
+`Proof.lean` is the challenge file with `Mathlib.Tactic` and its lemmas: `kind = "lean-proof"`,
+`verify.proofs = ["Proof.lean"]`, `status = "verified"`, verdict in `receipts/judge.json`.
+
+Verified 2026-12-27 against the judge's `main` `456059aa74a010998c5d2f521776c8af2d651a16` — the
+workflow's floor pin `b7dd06b055525e47f21297b41372210d041c6c44` is an ancestor of it: `lake env lean`
+clean, no `sorry`, no `native_decide`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`,
+and `python tools/judge_lean.py cirint 1 optimal Proof.lean` accepts — *checked by Lean default, Lean
+paranoid, con-leche, con-ron, lean4lean, nanoda*.
+
+The case is `trivial: true` on the live record, so no credit is at stake: `submit.status` is left at
+`not-submitted`, and whether to deposit at all is the row owner's decision. Note that the judge
+snapshot at the pin carries no record for this case, so the `certify` job refuses it before judging —
+the certificate path is wired but inert here.

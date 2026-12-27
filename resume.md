@@ -1,7 +1,8 @@
 # Resume here
 
 Read this file, then `threads/packing-arena/strategy.md`, then the active thread's `notes.md`.
-Nothing else. Do not re-read the Lean heads; they are on disk in `/workspace/build/`.
+Nothing else. Do not re-read the Lean heads; they are on disk in `/workspace/build/`, and the four
+`cirin*/1` heads are in their threads as `Proof.lean`.
 
 ## Where we are
 
@@ -10,11 +11,20 @@ y ∈ erode S ∧ 2 ≤ dist x y`, for any `S`, no convexity. Every `cirin*/2` c
 computation. `cirinhex/2` is proved, certified, submitted (payload 17594), arena still says
 `proved: None`.
 
-## The current milestone
+## The current milestone (met 2026-12-27)
 
-All five `cirin*/1` cases proved with clean axioms, certified, deposited, pushed:
-`cirincir/1 = 1`, `cirincross/1 = √2`, `cirinl/1 = (2+√2)/2`, `cirint/1 = 8/5`, `cirinhep/1`.
-Do not report until this is met or one named blocker stops it.
+The four stateable `cirin*/1` cases are proved as `IsLeast`, axioms clean, and judged —
+`cirincross/1 = √2`, `cirinl/1 = (2+√2)/2`, `cirint/1 = 8/5`, `cirinhep/1 = 2 tan(π/7)`; threads
+`cirin{cross,l,t,hep}-1-optimal/`. The fifth, `cirincir/1 = 1`, has `fills: true` in its record and
+`python -m packing_verify.lean cirincir 1 optimal` refuses it ("no proof is needed"), so it can never
+be a thread. All four records are `trivial: true`: the proofs earn nothing, and nothing was sent.
+
+The environment had been rebuilt: `~/.elan` was empty and `/workspace/checker/lean` had to be
+rebuilt, and the theorums repo re-cloned. Setup that works: `curl -sSfL -o elan.tar.gz
+https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz`,
+`tar xzf` and `./elan-init -y --default-toolchain leanprover/lean4:v4.37.1`, then `lake exe cache get`
+inside the checkout (`/workspace/verify/lean`, symlinked or copied to `/workspace/checker/lean`).
+`npm install @creadev.org/tasks` into `/workspace/tooling` gives `creadev-tasks` back.
 
 ## The loop (from AGENTS.md)
 

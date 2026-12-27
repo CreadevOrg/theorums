@@ -15,8 +15,61 @@ deposit worth making; see `tasks/log/2026-12-27.md`.
 
 It would be refuted by a unit disk inside `RegularPolygon 7 s` with `s` below the record's value; the binding distance is the inradius, which the value gives in `sin(pi/7)` form.
 
-## State
+## The argument
 
-No proof yet: `verify.proofs` is empty and the kind is `theorem`. When `Proof.lean` lands, the kind
-becomes `lean-proof` and `.github/workflows/certify-cirinhep-1-optimal.yml` certifies it, stores the certificate in
-`receipts/` and deposits it with `PA_KEY`.
+`RegularPolygon k s` is the intersection of the `k` open half-planes `n_i · x < r` with
+`n_i = (cos 2πi/k, sin 2πi/k)` and `r = s / (2 tan (π/k))`, the inradius. So the inradius of the
+heptagon of side `s` is `r`, and a unit circle needs `r ≥ 1`, i.e. `s ≥ 2 tan(π/7)`.
+
+*Achievable.* For `s = 2 tan(π/7)` the inradius is exactly `1`, and the unit disk at the origin is in
+the polygon: `n_i · p ≤ ‖p‖ < 1` by Cauchy–Schwarz, since `n_i` is a unit vector.
+
+*The bound.* Erosion: a centre `c` of a packed circle satisfies `n_i · c + 1 ≤ r` for every one of the
+seven sides (evaluate the disk at `c + t n_i` and let `t → 1`). Summing the seven inequalities, and
+`∑ n_i = 0` over the seven directions, gives `7 ≤ 7 r`, so `r ≥ 1`. The sum is the only non-trivial
+piece: `2 sin(π/7) ∑_i cos(2πi/7)` telescopes to `sin(13π/7) - sin(-π/7) = -sin(π/7) + sin(π/7) = 0`,
+and `2 sin(π/7) ∑_i sin(2πi/7)` telescopes to `cos(-π/7) - cos(13π/7) = 0`.
+
+*The closed form.* `cos(3π/7) = -cos(4π/7)` gives `8c^4 + 4c^3 - 8c^2 - 3c + 1 = 0`, which factors as
+`(c + 1)(8c^3 - 4c^2 - 4c + 1)`, and `c = cos(π/7) > 0`. The arena's expression is
+`8 s (1 + c - 2 c^2) = 2s/c` exactly when `4c + 4c^2 - 8c^3 = 1`, which is that cubic.
+
+## Lean
+
+`Proof.lean` is the challenge file plus `Mathlib.Tactic`, the shared block, then
+
+* `cos_seven_poly`, `hep_value`: the cubic and the closed form;
+* `polygon_erode`: the inward half of the erosion, `n_i · c + 1 ≤ r`, for any `k` — the lemma that
+  `threads/packing-arena/cirinpen-2-optimal/progress.lean` states for an embedding, restated for the
+  hypothesis `∀ v, ‖v‖ < 1 → c + v ∈ RegularPolygon k s` so a packing feeds it directly;
+* `sum_cos_seven`, `sum_sin_seven`: the two telescoping sums, with `Finset.sum_range_sub`;
+* `dot_lt_one`, `circle_subset_hep`: the arrangement;
+* `hep_lower`: the bound — sum the seven eroded inequalities and divide by `2 tan(π/7) > 0`;
+* `cirinhep_1_optimal`: the `IsLeast`.
+
+`statement.lean` is the challenge file as generated (`python -m packing_verify.lean cirinhep 1
+optimal`), which is where the long closed form of the value comes from.
+
+## What a heptagon costs that a hexagon did not
+
+The even polygons come with opposite pairs of normals, so a bound follows from two sides at a time.
+An odd one does not, and the seven constraints are one-sided: the sum identity `∑ n_i = 0` is what
+replaces the pair. For the pentagon (`cirinpen/2`) the same identity is not enough — its two centres
+need the support function — but for a *single* circle one side is all the geometry there is, and the
+identity is exactly enough.
+
+## State: proved
+
+`Proof.lean` is the challenge file with `Mathlib.Tactic` and its lemmas: `kind = "lean-proof"`,
+`verify.proofs = ["Proof.lean"]`, `status = "verified"`, verdict in `receipts/judge.json`.
+
+Verified 2026-12-27 against the judge's `main` `456059aa74a010998c5d2f521776c8af2d651a16` — the
+workflow's floor pin `b7dd06b055525e47f21297b41372210d041c6c44` is an ancestor of it: `lake env lean`
+clean, no `sorry`, no `native_decide`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`,
+and `python tools/judge_lean.py cirinhep 1 optimal Proof.lean` accepts — *checked by Lean default, Lean
+paranoid, con-leche, con-ron, lean4lean, nanoda*.
+
+The case is `trivial: true` on the live record, so no credit is at stake: `submit.status` is left at
+`not-submitted`, and whether to deposit at all is the row owner's decision. Note that the judge
+snapshot at the pin carries no record for this case, so the `certify` job refuses it before judging —
+the certificate path is wired but inert here.

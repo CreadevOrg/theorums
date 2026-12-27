@@ -1,8 +1,10 @@
 # goals
 
-Current milestone: all five `cirin*/1` cases proved, axioms clean, certified, deposited, pushed —
-`cirincir/1 = 1`, `cirincross/1 = sqrt 2`, `cirinl/1 = (2 + sqrt 2)/2`, `cirint/1 = 8/5`,
-`cirinhep/1`. Then, in order:
+Current milestone (met 2026-12-27): the four stateable `cirin*/1` cases proved as `IsLeast` over
+`{s | Nonempty (Packing 1 (Circle 1) (C s))}`, axioms clean, judged — `cirincross/1 = sqrt 2`,
+`cirinl/1 = (2 + sqrt 2)/2`, `cirint/1 = 8/5`, `cirinhep/1 = 2 tan(pi/7)`. The fifth,
+`cirincir/1 = 1`, has `fills: true` and cannot be stated: the arena refuses any proof of it. None of
+the four earns a credit (`best.trivial: true`), so nothing was deposited. Then, in order:
 
 1. `cirinoct/2` — even-gon strip argument, `cos_pi_div_eight` is already in Mathlib;
 2. `cirinpen/2` — diameter bound by support function, then the arrangement at `(rho, 1/(2 cos(pi/5)))`

@@ -15,8 +15,49 @@ deposit worth making; see `tasks/log/2026-12-27.md`.
 
 It would be refuted by a unit disk inside `Cross s` with `s < sqrt 2`. The arrangement is the disk at the centre: its diagonal reaches `1/sqrt 2`, which is the half side of `Cross sqrt 2`.
 
-## State
+## The argument
 
-No proof yet: `verify.proofs` is empty and the kind is `theorem`. When `Proof.lean` lands, the kind
-becomes `lean-proof` and `.github/workflows/certify-cirincross-1-optimal.yml` certifies it, stores the certificate in
-`receipts/` and deposits it with `PA_KEY`.
+`Cross s = {|x| < 3s/2, |y| < 3s/2, (|x| < s/2 or |y| < s/2)}` is five open squares of side `s`.
+Its inradius is `s/√2`, attained at the origin: the four inner corners `(±s/2, ±s/2)` are outside the
+cross and the origin is `s/√2` from each of them and `3s/2` from the outer border.
+
+*Achievable.* For `s ≥ √2` the unit disk at the origin is in `Cross s`: `|p| < 1 < 3s/2`, and
+`p 0 ^ 2 + p 1 ^ 2 < 1` leaves one of `|p 0|, |p 1|` below `1/√2 ≤ s/2`.
+
+*The bound.* A centre `c` is in the cross, and every point outside it is at distance at least one from
+`c`. Three cases:
+
+* both `|c 0| < s/2` and `|c 1| < s/2`: the inner corner in the quadrant of `c` is at least one away,
+  so `(s/2 - |c 0|)^2 + (s/2 - |c 1|)^2 ≥ 1`, and both squares are at most `s^2/4`: `s^2 ≥ 2`;
+* `s/2 ≤ |c 1|` (the arm case, so `|c 0| < s/2` by the arm condition of the cross): both `(±s/2, c 1)`
+  are outside, so `2 c 0^2 + s^2/2 ≥ 2` while `c 0^2 < s^2/4`: `s^2 ≥ 2`;
+* the mirror case, `s/2 ≤ |c 0|`.
+
+## Lean
+
+`Proof.lean` is the challenge file (`python -m packing_verify.lean cirincross 1 optimal`) with one
+extra import (`Mathlib.Tactic`), a shared block of lemmas, and then
+
+* `mem_of_disk`, `dist_ge_of_not_mem`: the two consequences of `P.inside` used everywhere — the
+  centre is in the container, and every point outside is at least one from it;
+* `circle_subset_cross`: the arrangement;
+* `cross_lower`: the bound, with `sq_shift_le` / `sq_shift_le_neg` for the sign-matched corner;
+* `cirincross_1_optimal`: the `IsLeast`.
+
+`statement.lean` is the challenge file as generated, for reference.
+
+## State: proved
+
+`Proof.lean` is the challenge file with `Mathlib.Tactic` and its lemmas: `kind = "lean-proof"`,
+`verify.proofs = ["Proof.lean"]`, `status = "verified"`, verdict in `receipts/judge.json`.
+
+Verified 2026-12-27 against the judge's `main` `456059aa74a010998c5d2f521776c8af2d651a16` — the
+workflow's floor pin `b7dd06b055525e47f21297b41372210d041c6c44` is an ancestor of it: `lake env lean`
+clean, no `sorry`, no `native_decide`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`,
+and `python tools/judge_lean.py cirincross 1 optimal Proof.lean` accepts — *checked by Lean default, Lean
+paranoid, con-leche, con-ron, lean4lean, nanoda*.
+
+The case is `trivial: true` on the live record, so no credit is at stake: `submit.status` is left at
+`not-submitted`, and whether to deposit at all is the row owner's decision. Note that the judge
+snapshot at the pin carries no record for this case, so the `certify` job refuses it before judging —
+the certificate path is wired but inert here.
