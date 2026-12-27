@@ -117,3 +117,60 @@ carried as an opaque constant.
 `contribution.json` from the certificate and sends it with `PA_KEY`. The manifest stays
 `kind = "theorem"` with `proofs = []` until `Proof.lean` exists; the lane flips it to `lean-proof`
 in the same commit.
+## Lean state (2026-12-27, finished)
+
+`Proof.lean` is the challenge file verbatim (its header, `Circle`, `RegularPolygon`, `Packing`),
+`public import Mathlib.Tactic` added, and then the proof. It compiles with
+`lake env lean` against Lean 4.37.1 and Mathlib `v4.37.1`, has no `sorry`, and
+
+    #print axioms SquarePacking.cirinpen_2_optimal
+    -- depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The two lemmas the plan left open are done, and the route is a little different from the plan.
+
+**`pent_width`**, in the form `∃ j, (∀ i, u·V i ≤ u·V j) ∧ cos(pi/5) * (u·x) ≤ rho * (u·V j)`
+for a unit `u` and `x` in `{n_i · x ≤ rho}`. The plan said "the cone of adjacent normals, five
+sectors"; the sectors are never enumerated. What is used instead:
+
+* the two identities `N (j+2) = 2 cos(2pi/5) N (j+1) - N j` and `N (j-1) = 2 cos(2pi/5) N j - N (j+1)`
+  (the recursion of the fifth roots, five radical checks);
+* `N j + N (j+1) = 2 cos(pi/5) V j`, so that `a + b` is a scalar product with `V j`;
+* the cone coefficients `a, b` are the Gram coordinates `a = (X - cY)/(1 - c^2)`,
+  `b = (Y - cX)/(1 - c^2)` with `X = u·N j`, `Y = u·N (j+1)`, `c = cos(2pi/5)`. Maximality of
+  `u·V j` among the five vertex directions gives `0 ≤ u·(V j - V (j+1)) = (X - cY)/cos(pi/5)`
+  and `0 ≤ u·(V j - V (j-1)) = (Y - cX)/cos(pi/5)`, hence `a, b ≥ 0` — no sector is chosen;
+* `u = a N j + b N (j+1)` follows from the two scalar products `u·N j = a + cb`, `u·N (j+1) = b + ca`
+  and the non-vanishing determinant `N j × N (j+1) = sin(2pi/5)`, so no basis argument is needed;
+* `rho ≥ 0` comes from `sum_i N i = 0`: summing the five constraints gives `5 rho ≥ 0`. Without it
+  the step `rho * spread ≤ rho * diagonal` is not available.
+
+**`pent_diameter`**: with `u = (y - x)/|y - x|` (unit, because `|y - x| ≥ 2 > 0`), the width bound is
+applied to `(u, y)` and to `(-u, x)`; adding gives
+`cos(pi/5) * |x - y| ≤ rho * (u·V p - u·V q)`, and `u·(V p - V q) ≤ |V p - V q| ≤ 2 sin(2pi/5)`
+(Cauchy–Schwarz in the plane, then the ten vertex pairs). So `rho ≥ cos(pi/5)/(2 sin(2pi/5))`.
+
+**The arrangement** is at `(rho, (sqrt 5 - 1)/2)` and `(-4/sqrt(10 + 2 sqrt 5), 0)`, which is the
+same pair the notes recorded: `rho = (1 + sqrt 5)/sqrt(10 + 2 sqrt 5)`, `(sqrt 5 - 1)/2 = 1/(2 cos 36)`,
+`4/sqrt(10 + 2 sqrt 5) = 1/sin 72`. All ten side checks are `nlinarith` after `field_simp`, with the
+radical facts `2 sqrt(10 - 2 sqrt 5) = (sqrt 5 - 1) sqrt(10 + 2 sqrt 5)` and
+`sqrt(10 - 2 sqrt 5) sqrt(10 + 2 sqrt 5) = 4 sqrt 5`.
+
+**What cost the time** (all in the file, all reusable):
+
+* `Real.cos_pi_div_five` exists, `Real.sin_pi_div_five` does not; `psin36`/`psin72` are derived by
+  squaring and `Real.sq_sqrt`, and the closing algebra runs on the single new fact
+  `2 sqrt(10-2 sqrt5) = (sqrt5 - 1) sqrt(10+2 sqrt5)`.
+* A radical product that is a *product of a variable with a square root squared* is out of reach of
+  `nlinarith`, which does not multiply a hypothesis by a variable: `field_simp` then `rw` of the
+  squared-root lemma, then `nlinarith`. Note that `field_simp` normalises `2 * sqrt 5` to
+  `sqrt 5 * 2`, so the rewrite lemma has to be stated in that shape (`sqCv`, `sqAv`, `acv`).
+* `fin_cases i` replaces the index by `⟨0, ⋯⟩`, which no lemma stated for `(0 : Fin 5)` matches;
+  `show <statement with the literal index>` first, then the rewrites fire. `Fin` addition is
+  definitionally trivial (`(4 : Fin 5) + 1 = 0` by `rfl`) but `(j + 1) + 1 = j + 2` is not, so the
+  two bridge lemmas `fin_add_two`, `fin_sub_add_one` are proved by `fin_cases … <;> rfl`.
+* `dot` written as `u 0 * v 0 + u 1 * v 1` has its arguments the other way round from the
+  `RegularPolygon` side, so `dot (Nvec i) q = …` is not definitionally the side condition; one
+  `ring` lemma (`dotNvec`) with the division written `/ ((5 : ℕ) : ℝ)` (the shape `RegularPolygon`
+  uses) bridges them.
+* Cauchy–Schwarz is `abs_real_inner_le_norm` after `dot u v = inner ℝ u v`; the `nlinarith` route
+  from `dot² ≤ ‖u‖²‖v‖²` needs `sq_le_sq` and `abs_of_nonneg`, not `nlinarith`.

@@ -510,6 +510,46 @@ Lean notes, all of them expensive to rediscover:
 * **A `fun` in a structure literal swallows the next field.** `embeddings := fun i => …` followed by
   `disjoint := …` parses as one term; parenthesise every `fun`, or use `refine ⟨⟨f, ?_, ?_⟩⟩`.
 
+## The pentagon, and the support function without sectors
+
+`cirinpen/2` (`sqrt 5 + 2 sqrt(5 - 2 sqrt 5) - 1`, submission-free, judge accepted 2026-12-27):
+`threads/packing-arena/cirinpen-2-optimal/Proof.lean`. The eroded pentagon has inradius `rho` and
+circumradius `rho / cos(pi/5)`; the diameter bound is `|x - y| <= 2 sin(2 pi/5) rho / cos(pi/5)`.
+What made it the cheapest odd polygon so far is that no sector is ever chosen:
+
+* `NA`: `N (j+2) = 2 cos(2 pi/5) N (j+1) - N j`, `NB`: `N (j-1) = 2 cos(2 pi/5) N j - N (j+1)`,
+  `NV`: `N j + N (j+1) = 2 cos(pi/5) V j`; five radical checks each, then no more trigonometry.
+* maximum of `u . V j` over the five vertices, at `j`. With `X = u . N j`, `Y = u . N (j+1)` and
+  `c = cos(2 pi/5)` this gives `0 <= X - c Y` and `0 <= Y - c X`, which *are* the cone conditions:
+  `a = (X - cY)/(1-c^2)`, `b = (Y - cX)/(1-c^2)` are nonnegative and `u = a N j + b N (j+1)`
+  follows from `u . N j = a + cb`, `u . N (j+1) = b + ca` and `N j × N (j+1) = sin(2 pi/5) != 0`.
+* `rho >= 0` is a real step: sum the five constraints, `sum_i N i = 0`, so `5 rho >= 0`.
+* State the width bound division-free (`cos(pi/5) * (u . x) <= rho * (u . V j)`) so the diameter
+  step stays `linarith`.
+
+Lean edges, all new and all reusable:
+
+* `field_simp` normalises `2 * √5` to `√5 * 2`; a squared-root lemma used after it must be stated in
+  that shape (`sqCv`, `sqAv`, `acv`). `nlinarith` never multiplies a hypothesis by a variable, so it
+  cannot turn `C^2 = 10 + 2√5` into `(√5-1) C^2 = 8√5`: `field_simp`, `rw [sqCv]`, then `nlinarith`.
+* `fin_cases i` leaves `⟨0, ⋯⟩`, and `Nvec_zero : Nvec 0 = …` will not match it; `show` the statement
+  with the literal index first. `(4 : Fin 5) + 1 = 0` is `rfl` but `(j+1)+1 = j+2` is not: prove
+  `fin_add_two`, `fin_sub_add_one` by `fin_cases j <;> rfl`.
+* `RegularPolygon`'s side condition is `q 0 * cos …` while `dot (Nvec i) q` is `cos … * q 0`, so they
+  are not definitionally equal. One `ring` lemma stated with `/ ((5 : ℕ) : ℝ)` (the shape
+  `RegularPolygon` writes) bridges them; without it `show` fails with "not definitionally equal".
+* Cauchy–Schwarz in the plane: `dot u v = inner ℝ u v` (via `PiLp.inner_apply`, `mul_comm`), then
+  `abs_real_inner_le_norm`. From `‖d‖^2 <= m^2` use `sq_le_sq` and `abs_of_nonneg`, not `nlinarith`.
+* `linear_combination -hXX` where `linarith` fails on a commuted monomial (`a + c*b = X` against
+  `X - (a + b*c) = 0`).
+* `simp only […, pt]` leaves `(single 0 1 + single 1 0).ofLp 0` unreduced: use `pt_zero`, `pt_one`.
+  `rw [show q = c + (q - c)]` also rewrites inside `q - c`; use `conv_lhs`.
+* A `noncomputable section` must be closed by a bare `end` before `end SquarePacking`.
+
+To rebuild the checking environment without building Mathlib: elan with `--default-toolchain none`,
+clone PackingArena-Verify at the pin, `lake exe cache get` (7.7 GB of oleans, ten minutes), then
+`judge_lean.py … --mathlib <that lean/ directory>`.
+
 ## The domino row bound (proved and deposited)
 
 For `n` unit circles in a `Domino side` the centres lie in `[1, 2s−1] × [1, s−1]`, and any two are

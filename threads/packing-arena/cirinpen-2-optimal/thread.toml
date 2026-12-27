@@ -1,19 +1,22 @@
 id = "cirinpen-2-optimal"
 project = "packing-arena"
-kind = "theorem"
-status = "draft"
+kind = "lean-proof"
+status = "verified"
 title = "Two unit circles in a regular pentagon need sqrt(5) + 2 sqrt(5 - 2 sqrt(5)) - 1"
 owner = "openhands"
 created = "2026-12-27"
+
 [claim]
 family = "cirinpen"
 case = { piece = "circle", container = "pentagon", n = 2 }
 kind = "optimal"
 value = "sqrt(5)+2*sqrt(5-2*sqrt(5))-1"
 theorem = "SquarePacking.cirinpen_2_optimal"
+
 [verify]
 adapter = "judge"
-proofs = []
+proofs = ["Proof.lean"]
+receipt = "receipts/judge.json"
 pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
 
 [submit]
