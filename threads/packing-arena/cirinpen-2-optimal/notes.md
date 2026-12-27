@@ -174,3 +174,54 @@ radical facts `2 sqrt(10 - 2 sqrt 5) = (sqrt 5 - 1) sqrt(10 + 2 sqrt 5)` and
   uses) bridges them.
 * Cauchy–Schwarz is `abs_real_inner_le_norm` after `dot u v = inner ℝ u v`; the `nlinarith` route
   from `dot² ≤ ‖u‖²‖v‖²` needs `sq_le_sq` and `abs_of_nonneg`, not `nlinarith`.
+
+## The three normal identities, verbatim, and `rho >= 0`
+
+So the method survives even if `Proof.lean` grows a different shape later, here are the four statements
+`pent_width` rests on, copied out of the file (they are `lemma NV`, `NA`, `NB`, `Nvec_sum` and
+`rho_nonneg` there, and each is proved by `fin_cases j` then `ext k; fin_cases k <;> simp …; nlinarith`
+with the radical facts `sq5, sqA, sqC, mul_AC, pos5`):
+
+```lean
+/-- Adjacent normals add to twice the cosine of the half angle, times the vertex direction. -/
+lemma NV (j : Fin 5) : Nvec j + Nvec (j + 1) = (2 * ((1 + √5) / 4)) • Vvec j
+
+/-- The fifth-root recursion, forwards: the normal two steps ahead. -/
+lemma NA (j : Fin 5) : Nvec (j + 2) = (2 * ((√5 - 1) / 4)) • Nvec (j + 1) - Nvec j
+
+/-- The fifth-root recursion, backwards: the normal one step behind. -/
+lemma NB (j : Fin 5) : Nvec (j - 1) = (2 * ((√5 - 1) / 4)) • Nvec j - Nvec (j + 1)
+```
+
+Here `Nvec i` is the unit outward normal of the side `i` (at angle `2 pi i / 5` from `x`), `Vvec i` the
+vertex direction `N i + N (i+1)` normalised by `2 cos(pi/5)` (at the angle between the two sides), and
+the scalars are `2 cos(pi/5) = (1 + sqrt 5)/2` and `2 cos(2 pi/5) = (sqrt 5 - 1)/2`. So
+`NV` is `N j + N (j+1) = 2 cos(pi/5) V j`, and `NA` is the standard recursion
+`N (j+2) = 2 cos(2 pi/5) N (j+1) - N j` of the fifth roots of unity. Nothing else about the pentagon
+is trigonometric: the whole support argument runs on these three.
+
+`rho >= 0` is a separate lemma, and it is a genuine step — the width bound is multiplied by `rho`, so
+without it `rho * spread ≤ rho * diagonal` does not follow:
+
+```lean
+/-- The five normals sum to zero, so the five one-sided constraints imply `0 <= rho`. -/
+lemma Nvec_sum (x : ℝ²) : (∑ i : Fin 5, dot (Nvec i) x) = 0
+
+lemma rho_nonneg {rho : ℝ} {x : ℝ²} (hx : ∀ i : Fin 5, dot (Nvec i) x ≤ rho) : 0 ≤ rho := by
+  have hsum0 := Nvec_sum x
+  have hle : (∑ i : Fin 5, dot (Nvec i) x) ≤ ∑ _i : Fin 5, rho :=
+    Finset.sum_le_sum (fun i _ => hx i)
+  rw [hsum0, Finset.sum_const, Finset.card_univ, Fintype.card_fin] at hle
+  simp only [nsmul_eq_mul, Nat.cast_ofNat] at hle
+  linarith
+```
+
+In words: `sum_i N i = 0` because the five unit normals are the vertices of a regular pentagon
+centred at the origin; summing `n_i · x ≤ rho` over the five sides and dividing by 5 gives `0 ≤ rho`.
+`pent_diameter` calls `rho_nonneg hx` before it multiplies the spread by `rho`.
+
+The cone step itself, for the record: with `X = u · N j`, `Y = u · N (j+1)`, `c = cos(2 pi/5)`,
+`a = (X - c Y)/(1 - c^2)`, `b = (Y - c X)/(1 - c^2)`, the maximum of `u · V` at `j` gives
+`0 <= X - c Y` and `0 <= Y - c X` (via `NV`, `NA`, `NB`), hence `a, b >= 0`, and
+`u = a • N j + b • N (j+1)` from `u · N j = a + c b`, `u · N (j+1) = b + c a` and
+`det (N j, N (j+1)) = sin(2 pi/5) != 0` (`eq_zero_of_dot_eq_zero`).
