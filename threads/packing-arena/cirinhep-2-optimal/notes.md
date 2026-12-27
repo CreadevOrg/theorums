@@ -296,3 +296,12 @@ One number to keep for any lane that reuses the *raw* `Vvec = Nvec j + Nvec (j+1
 on the left, not `cos(pi/7)`. With `cos(pi/7)` the diameter step gives only
 `rho >= 1/(2 sin(3 pi/7)) = 0.5129`, short of the `0.9241` the record needs. The `hepincir/2` lower
 bound, which wants the heptagon's own width, is the place that would meet this.
+
+### Branch and commit (T012)
+
+`staging`; the proof itself at `bae26d9`, this re-check at `e592d57`
+(`e592d5766976b734025e38d92fa51ae626927627`), pushed without force (`6512295..e592d57`). A clean
+`git clone --depth 1 --branch staging` at `e592d57` carries `Proof.lean` (sha256 `7dddeb0a…`, 1216
+lines, `theorem hep_width` once, `grep -c sorry` = 0), `thread.toml` (`kind = lean-proof`,
+`status = verified`), `receipts/`, and this file. `python3 -m tools.theorums lint`: 61 threads, 0
+invalid; `creadev-tasks check tasks`: PASS (17 tasks, 5 open).
