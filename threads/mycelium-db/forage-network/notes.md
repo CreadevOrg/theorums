@@ -251,3 +251,25 @@ in-process relay, not the live chain, so a live join is the next smoke test.
 
 Still open: `/network` (authenticated colony and public aggregate), and the
 claim/backoff loop is deliberately simple until a duplicate rate is measured.
+
+
+## Coreforge 1.11 adoption (2026-12-27)
+
+The relay and the client moved to the Coreforge 1.11.0 release (`coreforge` main
+`97251a57`, tag `v1.11.0`; npm 1.11.0). The relay PR is
+[dhaupin/mycelium-sync#8](https://github.com/dhaupin/mycelium-sync/pull/8),
+merged as `d4c96de5`; the client PR is
+[dhaupin/mycelium#285](https://github.com/dhaupin/mycelium/pull/285),
+merged as `9e21db50`. Gistory main is `eda251d` (`1.2.0` plus the Coreforge
+cutover); its `coreforge` pin is `1.11.0` and `coreforge update --check` is
+clean.
+
+Relay checks on the merged tree: `coreforge check` 39 gates, `build:verify`
+6/6 pages (HEAD, SHIPPED, PERF), `doctor` 0 fail. Client checks: `coreforge
+check` 42 gates, `build:verify` 29/29 pages, `update --check` up to date,
+`doctor` 0 fail. Live relay `GET /api/health` returned `ok:true`, D1
+`Query completed`, `sync:true` after the main fast-forward.
+
+The relay is still vendored from Gistory `v1.2.0` / `27125938`; only
+`api/health.ts` is a local fork. No credential or database id is recorded in
+this thread.

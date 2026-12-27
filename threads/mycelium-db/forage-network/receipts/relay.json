@@ -5,14 +5,14 @@
   "status": "live; migrations applied; two-device smoke passed",
   "pins": {
     "gistory": "v1.2.0 / 27125938",
-    "coreforge": "1.10.4",
-    "mycelium_sync": "7817ffe",
-    "mycelium": "a8e838bd",
+    "coreforge": "1.11.0",
+    "mycelium_sync": "d4c96de",
+    "mycelium": "9e21db5",
     "wrangler": "4.177.0",
     "typescript": "5.9.3"
   },
   "checks": {
-    "coreforge_doctor": "47 gates, 0 fail",
+    "coreforge_doctor": "49 gates, 0 fail (coreforge 1.11.0)",
     "coreforge_build": "5/5 pages rendered; SEO audit clean",
     "relay_typecheck": "tsc -p tsconfig.json passed",
     "relay_functions_bundle": "wrangler pages functions build passed",
