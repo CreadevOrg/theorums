@@ -17,3 +17,4 @@ refs. What shipped belongs in `log/<date>.md`, not in a row.
 | T012-ARENA-D4Z1P | novel frontier: non-convex pieces at n >= 3 | todo | openhands | 2026-12-23 | - |
 | T015-ARENA-W6Q3M | next needle: hepincir/2 lower bound from the separating line and the heptagon width; thread hepincir-2-lower-bound, ranked gap table in labs/needles.md | done | openhands | 2026-12-27 | - |
 | T016-ARENA-SYTVM | deposit path: tools/deposit.py reads a thread, refuses best.trivial / best.fills, else emits the payload; dry run over the seven staged threads | done | openhands | 2026-12-27 | - |
+| T018-ARENA-VFY13 | verify the judged portfolio from a clean clone: 13 threads' committed Proof.lean recompiled and re-judged at their pins, all reproduce | done | openhands | 2026-12-27 | - |
