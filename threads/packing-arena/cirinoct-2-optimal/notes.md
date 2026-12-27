@@ -135,3 +135,24 @@ reproduce the checker; `lean-toolchain` is `leanprover/lean4:v4.37.1`.
 - **Branch / commit.** `staging`. `Proof.lean` is present at
   `deb682b6dd87a8a084d649b0552fd9dc43858807` (origin/staging tip when re-verified); this note is the
   child commit. `Proof.lean` md5 `d5e132310a3d8238471e6da00fd37a9e`.
+
+## T013: the deposit path, dry run (2026-12-27)
+
+No proof changed; this is the deposit verdict for the thread, recorded where the proof lives.
+
+* **Record.** `cirinoct/2` is `best.trivial: true` with no `fills`, so
+  `python3 -m tools.deposit cirinoct-2-optimal` refuses it on `best.trivial`.
+* **Two more refusals, both true.** The thread proves `(sqrt(2)-1)*(2+sqrt(2+sqrt(2)))`, and the
+  record's value is the twelve-digit `1.593793989477`; `records.compare_values` puts the exact value
+  `6.3e-13` *below* it, so an optimality payload would have to carry the record's text, not the exact
+  form. And there is no certificate yet: `receipts/` holds only `judge.json`, so no certify run has
+  happened for this thread.
+* **Judge.** `receipts/judge.json` accepted: *checked by Lean default, Lean paranoid, con-leche,
+  con-ron, lean4lean, nanoda*. It uses the `{"Proof.lean": …}` shape and **names no axioms**, so the
+  gate can only note that; the axiom list above is the one recorded in `tasks/log/2026-12-27.md`
+  (T007) and was not re-run in this session, which had neither toolchain nor Mathlib.
+* **Not sent.** `submit.status` stays `not-submitted`; no account key was used.
+* **Branch and commit.** `staging` `5560ae0`; the transcript is `labs/t013-deposit-dry-run.md`. A
+  clean `--depth 1` clone of `staging` at that commit carries this `Proof.lean` (md5
+  `d5e132310a3d8238471e6da00fd37a9e`), the theorem exactly once, `grep -c sorry` = 0.
+

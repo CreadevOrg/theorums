@@ -68,3 +68,13 @@
 * `RegularPolygon k s` writes `Real.pi / ↑k`, so a support lemma stated with `Real.pi / 8` will not
   `rw` in a goal that came straight from the membership. State it with `(8 : ℕ)` (or restate with
   `simpa`) — `rw` matches syntactically, not up to `Nat.cast_ofNat`.
+* A gate that checks the record last drops the refusal it found first. The deposit gate collected
+  `best.trivial` and then returned early from the payload or certificate step, so the one reason
+  that decides everything never reached the transcript (`cirinoct/2`). Read the record first, keep
+  its refusals in a list, append the later ones; never `return` over a reason already known.
+* A record's `best.value` can be a rounded decimal *below* the exact value (`cirinoct/2` is
+  `1.593793989477`, and the thread's exact form is `6.3e-13` lower). `records.compare_values` decides
+  equality; when it says no, the payload must carry the record's text, not the exact form.
+* Nothing in the arena credits a proof of a `best.trivial` case, and its `merge_contribution` will
+  publish one happily. The `best.trivial`/`best.fills` refusal is ours; keep it in one function
+  (`record_refusals`) and let every reader call it, or two readers give two answers.

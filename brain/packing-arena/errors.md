@@ -31,3 +31,8 @@
   one place instead of three.
 * I tried to have `nlinarith` derive `0 < √2` from `√2^2 = 2`. It cannot, and it is right: the
   negative root is a model. `Real.sqrt_nonneg`/`Real.sqrt_pos` has to be passed, every time.
+* `creadev-tasks set|close|log` take the store only as `--dir tasks`; a positional `tasks` is read
+  as the task key (`set: "tasks" is not a task key`) and they then look in `labs/tasks` and write a
+  stray scaffold there. `add` and `check` *do* take the dir positionally. `fmt`/`index` after any
+  `set`, or `check` reports `stale-index`.
+

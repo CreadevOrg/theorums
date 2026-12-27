@@ -16,4 +16,4 @@ refs. What shipped belongs in `log/<date>.md`, not in a row.
 | T011-ARENA-C9Y6X | triinsqu 5..15: exact value first, then a certified numerical bound | todo | openhands | 2026-12-23 | - |
 | T012-ARENA-D4Z1P | novel frontier: non-convex pieces at n >= 3 | todo | openhands | 2026-12-23 | - |
 | T015-ARENA-W6Q3M | next needle: hepincir/2 lower bound from the separating line and the heptagon width; thread hepincir-2-lower-bound, ranked gap table in labs/needles.md | done | openhands | 2026-12-27 | - |
-| T016-ARENA-SYTVM | deposit path: tools/deposit.py reads a thread, refuses best.trivial / best.fills, else emits the payload; dry run over the seven staged threads | in progress | openhands | 2026-12-27 | - |
+| T016-ARENA-SYTVM | deposit path: tools/deposit.py reads a thread, refuses best.trivial / best.fills, else emits the payload; dry run over the seven staged threads | done | openhands | 2026-12-27 | - |

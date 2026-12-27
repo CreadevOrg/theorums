@@ -281,3 +281,22 @@ That is the repository's rule, not the arena's — five of the eight records tha
 
 The gate landed on `staging` in `192f6ad` (the adapter, the live-rules checkout, the CI wiring
 and the transcript); this note is the commit after it.
+
+## T013: the deposit path, dry run (2026-12-27)
+
+No proof changed; this is the deposit verdict for the thread, recorded where the proof lives.
+
+* **Record.** `cirinpen/2` is `best.trivial: true` with no `fills`, so `python3 -m tools.deposit cirinpen-2-optimal`
+  refuses it: *best.trivial: an obvious construction, and nobody is credited for it; a proof of the
+  value earns nothing*. The arena's own `check_contribution` accepts the payload and
+  `merge_contribution` would publish it, so the refusal is this repository's rule and the only
+  reason nothing is sent.
+* **Judge.** `receipts/judge.json` accepted: *checked by Lean default, Lean paranoid, con-leche,
+  con-ron, lean4lean, nanoda*; the receipt's axiom list is `[propext, Classical.choice, Quot.sound]`
+  for `#print axioms SquarePacking.cirinpen_2_optimal`. Not re-run in this session, which had neither toolchain nor Mathlib and
+  changed no proof.
+* **Certificate.** `receipts/cirinpen-2-optimal.certificate.json` pins `Proof.lean` in CreadevOrg/theorums b839db1ef414, sha256 `576900b23b9a…`.
+* **Not sent.** `submit.status` stays `not-submitted`; no account key was used.
+* **Branch and commit.** `staging` `5560ae0`; the transcript is `labs/t013-deposit-dry-run.md`. A
+  clean `--depth 1` clone of `staging` at that commit carries this `Proof.lean` (md5 `5778b93d0e1ac5e2095e8af083cdcea4`), the
+  theorem exactly once, `grep -c sorry` = 0.

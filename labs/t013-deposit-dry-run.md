@@ -208,14 +208,30 @@ nothing was sent.
   "pending certificate: file well formed, Lean proof not signed yet".
 * `python3 -m tools.theorums lint` — green.
 * `creadev-tasks check tasks` — PASS.
+* a clean `git clone --depth 1 --branch staging` of the pushed tree carries `tools/deposit.py`,
+  this transcript and all seven `Proof.lean`, byte-identical to the working tree (md5 compared),
+  each with its theorem exactly once and `grep -c sorry` = 0.
 * No proof was re-judged and no `#print axioms` was re-run in this session: no `Proof.lean`
   changed, and this container has neither the Lean toolchain nor Mathlib (`/workspace` holds only
   `project` and `tooling`). The verdicts and axiom lists above are the ones in
   `receipts/judge.json`, written today by the lanes that compiled the files; the gate reads them
-  and refuses a receipt whose axioms go beyond `propext, Classical.choice, Quot.sound`.
+  and refuses a receipt whose axioms go beyond `propext, Classical.choice, Quot.sound`. A receipt
+  that names no axioms at all (`cirinoct/2`'s) is not passed silently: the gate says it cannot
+  check them.
 
 ## Not done, on purpose
 
 Nothing was sent: no `--send`, no account key, no submission id. `submit.status` stays
 `"not-submitted"` on the six and `"none"` on `cirinhep-2-optimal`. All seven records are
 `best.trivial`, so there is nothing the arena would credit.
+
+## Branch and commit
+
+`staging`, `5560ae05e96ac083161e434b6b17ed239ffb18f7` (`5560ae0`), pushed without force after one
+rebase-pull over the eight commits the other lanes landed meanwhile. The two conflicts were
+generated or derived: `tasks/README.md` (regenerated with `creadev-tasks index tasks`) and
+`records/keystone-packing-arena.json` (re-emitted with `python3 tools/this_keystone.py`, which had
+already said `DRIFTED` at `705c80e` — nine brain files had moved under the committed record).
+`tools/gate.sh`'s doctor step cannot run in this container (`/workspace/dotthis` is absent); its
+other three parts — lint, `creadev-tasks check`, and `tools/this_keystone.py --verify` — were run and
+are green.

@@ -412,7 +412,9 @@ def _judged(folder, manifest, claim, say, refuse):
                 return
         say("judge    accepted: %s" % (verdicts[0].get("reason") or verdicts[0].get("details") or "no reason given"))
         axioms = doc.get("axioms")
-        if axioms is not None:
+        if axioms is None:
+            say("axioms   the receipt names none: the gate cannot check them")
+        else:
             beyond = [a for a in axioms if a not in STANDARD_AXIOMS]
             if beyond:
                 refuse("depends on axioms [%s], beyond [%s]" % (", ".join(axioms), ", ".join(STANDARD_AXIOMS)))

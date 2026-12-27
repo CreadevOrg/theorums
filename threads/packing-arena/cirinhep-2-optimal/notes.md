@@ -250,3 +250,23 @@ whose cosine has no nested-radical form, and the only non-generic input is the p
 force (`394eb9b..fab624d`, after a rebase-pull), and the file was checked present and byte-identical
 in a clean clone of `origin/staging`. The pushed tree also carries `receipts/judge.json` and the log
 entry in `tasks/log/2026-12-27.md`.
+
+## T013: the deposit path, dry run (2026-12-27)
+
+No proof changed; this is the deposit verdict for the thread, recorded where the proof lives. The
+proof landed on `staging` while this task ran, so an earlier cut of the T013 transcript still read
+this thread as a draft; the state below is the pushed one.
+
+* **Record.** `cirinhep/2` is `best.trivial: true` with no `fills`, so
+  `python3 -m tools.deposit cirinhep-2-optimal` refuses it on `best.trivial`.
+* **And internal.** `submit.status = "none"` — the gate says "nothing to deposit" as well, which is
+  why the thread carries no certificate and no `contribution.json`; a certificate would have nothing
+  to attach to while the record is trivial.
+* **Judge.** `receipts/judge.json` accepted: *checked by Lean default, Lean paranoid, con-leche,
+  con-ron, lean4lean, nanoda*; its axiom list is `[propext, Classical.choice, Quot.sound]` for
+  `#print axioms SquarePacking.cirinhep_2_optimal`. Not re-run in this session.
+* **Not sent.** `submit.status` stays `none`; no account key was used.
+* **Branch and commit.** `staging` `5560ae0`; the transcript is `labs/t013-deposit-dry-run.md`. A
+  clean `--depth 1` clone of `staging` at that commit carries this `Proof.lean` (md5
+  `6531afc09643cb900a8de6e382c39454`), the theorem exactly once, `grep -c sorry` = 0.
+
