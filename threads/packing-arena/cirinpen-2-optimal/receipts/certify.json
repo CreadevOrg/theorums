@@ -6,11 +6,23 @@
   "jobs": {
     "judge-pin": "success",
     "certify": "success",
-    "deposit": "failure: PA_KEY is empty (repository secret not set), and its receipt push lost a race with other lanes"
+    "deposit": "failure on a missing secret: PA_KEY is empty, so tools.theorums submit --send never ran; the deposit action's own push also lost a race with the other lanes"
   },
-  "artifact": {"id": 17961002754, "name": "cirinpen-2-optimal.certificate.json", "bytes": 10597},
+  "artifact": {
+    "id": 17961002754,
+    "name": "cirinpen-2-optimal.certificate.json",
+    "bytes": 10597
+  },
   "verdict": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda",
-  "case": {"piece": "circle", "container": "pentagon", "n": 2},
+  "case": {
+    "piece": "circle",
+    "container": "pentagon",
+    "n": 2
+  },
   "value": "sqrt(5)+2*sqrt(5-2*sqrt(5))-1",
-  "date": "2026-12-27"
+  "date": "2026-12-27",
+  "landed": {
+    "certificate": "61eb4b8 (certify job's commit)",
+    "contribution": "61eb4b8, certificate inside"
+  }
 }

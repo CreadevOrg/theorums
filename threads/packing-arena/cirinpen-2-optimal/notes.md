@@ -244,3 +244,9 @@ Pushing `Proof.lean` triggered `certify cirinpen-2-optimal`, run
 
 That makes two independent judges that accept the file: this sandbox's `tools/judge_lean.py` and the
 workflow's `certify.yml@main` inside GitHub, with the signed bundle as the receipt of the second.
+
+The certify job's own commit (`61eb4b8`, author `theorums`) landed
+`receipts/cirinpen-2-optimal.certificate.json` and a filled `contribution.json` on `staging`; the
+bytes here were checked identical to it. So the thread is one repository secret away from a deposit:
+`PA_KEY` in Settings > Secrets and variables > Actions, then re-run the `deposit` job. Nothing else
+is missing.
