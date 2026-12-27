@@ -98,3 +98,6 @@ So `w >= c` and `s = 2 + w >= 2 + c`, which is the arrangement's value.
 * the arrangement, `tri3sq`, and `packing_of_centres` for the upper bound.
 
 The certify run on commit `cf8ae4d`… is the receipt named in this thread's `receipts/`.
+
+Submission 17562, accepted on 27 December 2026: `proved` names CreadevOrg with the sha256 of
+this `Proof.lean`, and the carried `lower_bound` credit is gone.
