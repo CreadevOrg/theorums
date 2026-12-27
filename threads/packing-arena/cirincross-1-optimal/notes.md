@@ -58,6 +58,10 @@ and `python tools/judge_lean.py cirincross 1 optimal Proof.lean` accepts — *ch
 paranoid, con-leche, con-ron, lean4lean, nanoda*.
 
 The case is `trivial: true` on the live record, so no credit is at stake: `submit.status` is left at
-`not-submitted`, and whether to deposit at all is the row owner's decision. Note that the judge
-snapshot at the pin carries no record for this case, so the `certify` job refuses it before judging —
-the certificate path is wired but inert here.
+`not-submitted`, and whether to deposit at all is the row owner's decision.
+
+Landing this file on `staging` started `.github/workflows/certify-<id>.yml`: `judge-pin` passed, and
+the `certify` job runs the reusable `certify.yml` at its `main` — a GitHub attestation of the same
+statement `receipts/judge.json` records. `CreadevOrg/theorums` is a user-owned public repository, so
+the `personal-account` gate of `certify.yml` passes; nothing is claimed here about a certificate that
+does not exist yet.
