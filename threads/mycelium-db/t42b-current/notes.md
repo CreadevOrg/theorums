@@ -86,6 +86,8 @@ ids, and identical MSE to the last digit. `arena` also re-verified the 7+5
 proposal there (`101 B / MSE 2.096e-05`), so the report is not tied to one
 working tree.
 
+The arena receipt from that worktree is `receipts/check_second_checkout.json`.
+
 ## Pins
 
 - mycelium: see `verify.pins.commit`; code 0.5.0, harness 1
