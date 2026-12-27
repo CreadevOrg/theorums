@@ -225,3 +225,22 @@ The cone step itself, for the record: with `X = u · N j`, `Y = u · N (j+1)`, `
 `0 <= X - c Y` and `0 <= Y - c X` (via `NV`, `NA`, `NB`), hence `a, b >= 0`, and
 `u = a • N j + b • N (j+1)` from `u · N j = a + c b`, `u · N (j+1) = b + c a` and
 `det (N j, N (j+1)) = sin(2 pi/5) != 0` (`eq_zero_of_dot_eq_zero`).
+
+## The certify run of 2026-12-27
+
+Pushing `Proof.lean` triggered `certify cirinpen-2-optimal`, run
+[52072960417](https://github.com/CreadevOrg/theorums/actions/runs/52072960417) on `b839db1`:
+
+* `judge-pin`: success;
+* `certify`: success — the arena's own judge accepted the file and GitHub signed the attestation.
+  The verdict in the bundle is `checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean,
+  nanoda` for `{circle, pentagon, n = 2}` at `sqrt(5)+2*sqrt(5-2*sqrt(5))-1`. The artifact
+  (`cirinpen-2-optimal.certificate.json`, 10597 bytes) is kept here as
+  `receipts/cirinpen-2-optimal.certificate.json`;
+* `deposit`: failure, twice over and neither about the proof: the repository secret `PA_KEY` is
+  empty (`add the Packing Arena account key as the repository secret PA_KEY`), so
+  `tools.theorums submit --send` never ran, and the job's receipt-commit push lost a race with the
+  other lanes. Nothing was sent to the arena; `submit.status` stays `not-submitted`.
+
+That makes two independent judges that accept the file: this sandbox's `tools/judge_lean.py` and the
+workflow's `certify.yml@main` inside GitHub, with the signed bundle as the receipt of the second.
