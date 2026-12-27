@@ -11,4 +11,4 @@ Each lane is a file with its own table and its own diff. Session notes go in
 | --- | --- | --- | --- | --- | --- |
 | ARENA | 3 | 0 | 1 | 7 | 4 |
 | CORE | 0 | 1 | 0 | 4 | 1 |
-| MYC | 0 | 0 | 0 | 0 | 0 |
+| MYC | 0 | 0 | 0 | 1 | 0 |
