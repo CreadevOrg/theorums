@@ -47,3 +47,8 @@
   gives `s >= sqrt 2`.
 * Take the value of a case from the record, however ugly the closed form: `heptagon/1` is
   `8 sin + 8 sin cos - 16 sin cos^2`, and the tidy `2 tan(pi/7)` is a lemma, not a statement.
+* The arena will publish a Lean proof into a `trivial` record (`merge_contribution` says so), and the
+  record credits nobody for it: five of the eight records with a `best.proved.lean` are trivial. So
+  "would the site take it" and "does it earn anything" are different questions, and the deposit gate
+  (`projects/packing_arena/deposit.py`) answers both before anything is sent. Read the live record;
+  a `verdict` inside the certificate is a judge receipt when the thread has none.
