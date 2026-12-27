@@ -10,3 +10,7 @@ radius 2 meets the bound, so 2 is the value.
 
 `free_radius` is the step that needs the container to be open: a point at distance `t < 1` from the
 centre `c` along a vector of length `t` is at `|c| + t` from the origin, so `|c| + 1 <= R`.
+
+## Deposited
+
+Submission 12943, accepted on 26 December 2026: credentials.best_proof = CreadevOrg; the record now names Graham (1968) as the first proof and keeps our Lean file as the best proof.

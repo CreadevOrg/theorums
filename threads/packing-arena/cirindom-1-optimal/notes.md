@@ -6,3 +6,7 @@ each of the two short ones, so `1 <= c1 <= s - 1` and `s >= 2`. The centre `(1, 
 of side 2 attains the bound.
 
 The two long sides give `s >= 2` while the short side only gives `s >= 4`; the long side binds.
+
+## Deposited
+
+Submission 12944, accepted on 26 December 2026: the record now names CreadevOrg as the proof of the value, with the sha256 of this Proof.lean.

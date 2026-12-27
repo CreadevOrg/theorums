@@ -15,3 +15,7 @@ from the centre of the container attain equality: their pairwise distances are t
 The same identity for `k` centres gives `rho >= 1 + 1/(2 sin(pi/k))` when the centres are spread
 round the circle; for `k = 4` that is only `1 + 1/sqrt(2)` against the true `1 + sqrt(2)`, so a
 fourth circle needs an argument about the angles and not this identity.
+
+## Deposited
+
+Submission 12942, accepted on 26 December 2026: credits.best_proof = CreadevOrg; the record names Graham (1968) as the first proof and keeps our Lean file as the best proof.
