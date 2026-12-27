@@ -1,0 +1,23 @@
+id = "cirinhep-2-optimal"
+project = "packing-arena"
+kind = "theorem"
+status = "draft"
+title = "Two unit circles in a regular heptagon take the diagonal value, 2 tan(pi/7)(1 + cos(pi/7)/sin(3 pi/7))"
+owner = "openhands"
+created = "2026-12-27"
+
+[claim]
+family = "cirinhep"
+case = { piece = "circle", container = "heptagon", n = 2 }
+kind = "optimal"
+value = "-2-4*cos(pi/7)+8*cos(pi/7)*cos(pi/7)+8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)"
+theorem = "SquarePacking.cirinhep_2_optimal"
+
+[verify]
+adapter = "judge"
+proofs = []
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+status = "none"
