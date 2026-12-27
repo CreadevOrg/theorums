@@ -1,0 +1,60 @@
+# cirinl/2: two unit circles in an L-tromino
+
+The live record (<https://packingarena.pages.dev/data/records/cirinl/2.json>, read 2026-12-27) gives
+`2` with `best.trivial: true`; `credits.first_lean_proof` is null.
+
+## The claim
+
+`2` is the least `s` for which `Nonempty (Packing 2 (Circle 1) (LTromino s))` holds; the statement is
+`SquarePacking.cirinl_2_optimal` (`statement.lean`). An L-tromino of side `s` here is the square
+`[0, 2s]^2` minus the open corner square at `(s, 2s) × (s, 2s)`, without its border.
+
+## What would refute it
+
+Two disjoint unit disks in `LTromino s` with `s < 2`, or a failure of the arrangement at `s = 2`.
+
+## The numbers first (`labs/cirin2-shapes.py`)
+
+```
+l-tromino  s=1.90  diam(erode) ~ 0.3502   (corner cap only)
+           s=2.00  grid estimate misses the arms: they degenerate to the segments y = 1,
+                   x ∈ [1, 3] and x = 1, y ∈ [1, 3], which a grid never hits
+           bisected 2.0525 is the 2-D region only, so it is an upper estimate, not the value
+```
+
+The exact arrangement check at `s = 2` decides it:
+
+```
+l-tromino at s = 2:  centres (1, 1) and (3, 1), distance 2
+   (1,1)  inside=True  dist to boundary=1.000000  in erode=True
+   (3,1)  inside=True  dist to boundary=1.000000  in erode=True
+```
+
+## The argument
+
+The removed corner and the two outer walls are the only witnesses (`pt 0 (c 1)` and `pt (c 0) 0` are
+outside, so `c 0, c 1 ≥ 1`). Below `s = 2` no centre is in an arm: a centre with `s ≤ c 0` sees the
+point `pt (c 0) s` outside, so `1 ≤ s - c 1` with `1 ≤ c 1`, hence `s ≥ 2`; symmetrically for
+`s ≤ c 1`. So for `s < 2` every centre lies in `[1, s]^2`, a square of side `s - 1 < 1`, and two
+centres are at most `√2 (s - 1) < √2 < 2` apart. The four diagonal clauses of the cross are not
+needed here: the erosion is simply too small a square.
+
+## Lean
+
+`Proof.lean` is the challenge file with `public import Mathlib.Tactic` added, the shared block (the
+same as `cirincross-2-optimal/Proof.lean`), and then:
+
+* `ltromino_centre_bound` — `2 ≤ s ∨ (1 ≤ c 0 ∧ c 0 ≤ s ∧ 1 ≤ c 1 ∧ c 1 ≤ s)`;
+* `ltromino_two` — `dist x y^2 ≤ 2 (s - 1)^2`, so `s ≥ 2`;
+* `disk_pt_subset_l_two` — the disk at `(1, 1)` and at `(3, 1)` is inside `LTromino 2`;
+* `cirinl_2_optimal` — the `IsLeast`.
+
+`lake env lean` is clean (no error, no warning), no `sorry`, one theorem.
+
+## State: proved
+
+    #print axioms SquarePacking.cirinl_2_optimal
+    -- depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Judge verdict in `receipts/judge.json`. `trivial: true` on the live record, so nothing is submitted
+and `submit.status` stays `"not-submitted"`.

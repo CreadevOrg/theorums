@@ -11,7 +11,7 @@ refs. What shipped belongs in `log/<date>.md`, not in a row.
 | T006-ARENA-V8C5P | cirinpen/2: diameter bound, arrangement, closing algebra | done | openhands | 2026-12-23 | - |
 | T007-ARENA-M1D7S | cirinoct/2: even-gon strip argument with cos(pi/8); thread cirinoct-2-optimal | done | openhands | 2026-12-27 | - |
 | T008-ARENA-H5Q2Z | cirinhep/2: heptagon with cos(pi/7) as an opaque constant | in progress | openhands | 2026-12-27 | - |
-| T009-ARENA-B7N4T | cirincross/2, cirinl/2, cirint/2: the four diagonal clauses | todo | openhands | 2026-12-23 | - |
+| T009-ARENA-B7N4T | cirincross/2, cirinl/2, cirint/2 = 2: four diagonal clauses proved, judged accepted, three threads verified | done | openhands | 2026-12-27 | - |
 | T010-ARENA-W3F8K | area-tight tier: one area lemma plus one parametric tiling per family | todo | openhands | 2026-12-23 | - |
 | T011-ARENA-C9Y6X | triinsqu 5..15: exact value first, then a certified numerical bound | todo | openhands | 2026-12-23 | - |
 | T012-ARENA-D4Z1P | novel frontier: non-convex pieces at n >= 3 | todo | openhands | 2026-12-23 | - |

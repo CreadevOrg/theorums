@@ -1,0 +1,22 @@
+{
+ "what": "judge verdict for a Lean proof of optimality",
+ "command": "python3 tools/judge_lean.py cirint 2 optimal Proof.lean --no-sandbox --mathlib /workspace/checker/arena/lean",
+ "checkout": {
+  "repo": "Darkstorme697/PackingArena-Verify",
+  "commit": "456059aa74a010998c5d2f521776c8af2d651a16"
+ },
+ "toolchain": "leanprover/lean4:v4.37.1",
+ "theorem": "SquarePacking.cirint_2_optimal",
+ "value": "2",
+ "verdict": {
+  "accepted": true,
+  "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda",
+  "details": ""
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "date": "2026-12-27"
+}

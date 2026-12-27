@@ -10,3 +10,7 @@ Lineage of this brain, newest last. One line per shift that changed what the cre
   disk already fits a cross of side `sqrt 2`, so the lower bound needs four diagonal clauses.
 - 2026-12-23 crew: five reusable OpenHands cloud lanes; the brain moved into the repo so memory
   travels by git rather than by runtime.
+- 2026-12-27 three shapes at `n = 2`: `cirincross/2`, `cirinl/2` and `cirint/2` proved optimal (`2`),
+  judged accepted, axioms clean. The cross needs the four diagonal clauses plus the arm step
+  `s/2 ≤ |c 0| ⇒ s ≥ 2`, and then `|c 0| + |c 1| ≤ s - 1` per centre; the L-tromino's erosion below
+  two is a square of side `s - 1`; the T-tetromino is contained in the cross, so it inherits the bound.
