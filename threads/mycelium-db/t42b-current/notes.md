@@ -61,6 +61,8 @@ Node conformance: the 7+5 snapshot carries `code_nbytes = 101` on both sides,
 Node returns the same top-1 (`node-000`), and the stronger re-encode check
 reports identical code bytes and exact decoded float64 vectors (max abs diff
 0.0).
+The conformance was re-run on the pinned checkout: `mycelium-lane-node-conformance@1`
+reports `code_nbytes = 101` and `node_top_matches: true`.
 
 ## What supports and what refutes
 
