@@ -103,4 +103,4 @@ the run date, branch and commit.
 - Judge (`tools/judge_lean.py`, pinned checker, `--no-sandbox`, `--mathlib` the built checker):
   `accepted: true`, "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda".
   Verdict in `receipts/judge.json`.
-- Branch `staging`; the proof is in commit `0f99f2ed18dcbb3b970d74dc28b09e2ebcab0738`.
+- Branch `staging`; the proof is in commit `7516633fa432b421851ffce7aacb38a1893d4c1f`.
