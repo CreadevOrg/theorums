@@ -180,3 +180,14 @@ Everything else checked out, first-hand:
 **Still `draft`, still no `Proof.lean`.** There is no `#print axioms` line and no judge result for
 this thread; nothing was submitted (`submit.status = "none"`), and no receipt exists. This shift
 changed the *plan*, not the mathematics beyond it.
+
+## Pushed and clean-clone verified (T014, second shift)
+
+Landed on `staging` in `de07b6e` (full `de07b6e302e9c9fb413bf9d0ff505b3cebda5821`), pushed without
+force, nothing to rebase over. A clean `git clone --depth 1 --branch staging` at that sha carries this
+thread's `{thread.toml, notes.md, statement.lean}` and `brain/packing-arena/needles.md`, and carries
+**no `Proof.lean`** — verified by listing the directory in the clone. So: nothing closed in Lean, there
+is **no `#print axioms` line**, and **no judge result**; `status = "draft"`, `verify.proofs = []`,
+`submit.status = "none"`, nothing submitted. What closed is the decision and its corrections; the
+proof is the next shift's work.
+
