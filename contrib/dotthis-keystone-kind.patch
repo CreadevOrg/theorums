@@ -1,0 +1,81 @@
+From 741142d8b8a10b2391989a3f7c02b817006347fa Mon Sep 17 00:00:00 2001
+From: openhands <openhands@all-hands.dev>
+Date: Sun, 27 Dec 2026 06:44:45 +0000
+Subject: [PATCH] kinds: add keystone, the plaintext multi-file brain kind
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A brain that is a directory of markdown (identity/scope/guidance/chain) could not be
+recorded: brain requires one packed artifact, meta.encrypted and mediaType image/svg+xml,
+so the most common adopter case — memory in the repo, readable with cat — had no record
+and the tree could not prove what it held.
+
+keystone records the directory by content: meta.files is the sorted list of
+{path, sha256}, payload.sha256 is sha256 over 'path\0sha256\n' in path order, and
+payload.location is the directory. Verification is offline and needs no producer.
+
+kinds/README.md names the choice (edit it in a pull request, it is a keystone; attach it,
+it is a brain) and carries the non-normative filename mapping between the keystone's four
+jobs and other brain formats, so a reader of two formats in one repo does not guess.
+
+The spec is untouched: a kind is the tree's vocabulary (law 10).
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+---
+ .this/this.json | 5 +++++
+ CHANGELOG.md    | 9 +++++++++
+ README.md       | 2 ++
+ 3 files changed, 16 insertions(+)
+
+diff --git a/.this/this.json b/.this/this.json
+index a454a38..4afcf6b 100644
+--- a/.this/this.json
++++ b/.this/this.json
+@@ -47,6 +47,11 @@
+     "recipe": {
+       "purpose": "a template a forge understands",
+       "schema": "kinds/recipe.schema.json"
++    },
++    "keystone": {
++      "purpose": "a plaintext, multi-file keystone",
++      "schema": "kinds/keystone.schema.json",
++      "mediaType": "text/markdown"
+     }
+   },
+   "dialects": {
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index ed87b5d..3fe91d6 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,14 @@
+ # Changelog
+ 
++## [Unreleased]
++
++### Added
++- `kinds/keystone.schema.json` and `kinds/README.md`: a kind for a plaintext, multi-file keystone, so a
++  brain that is a directory of markdown can be recorded by content (per-file `sha256` in `meta.files`,
++  `payload.sha256` over the canonical file list) instead of being packed into a `brain` image. The README
++  names the choice: edit it in a pull request, it is a keystone; attach it, it is a brain.
++- The filename mapping between the keystone's four jobs and other brain formats, marked non-normative.
++
+ ## [3.0.0-rc1] - 2026-12-05
+ 
+ The rewrite. 0.2 is abandoned, not migrated: the spec keeps the folder name and nothing else.
+diff --git a/README.md b/README.md
+index 1195a28..22e84de 100644
+--- a/README.md
++++ b/README.md
+@@ -47,6 +47,8 @@ Check it:
+ 
+ `tombstone` is required in every tree, because deletion has to be recordable. Every other kind you declare needs a schema: copy a shipped one, or write your own and point the manifest at it.
+ 
++If the memory is plaintext markdown rather than a packed image, declare `keystone` instead of `brain` and point its record at the directory: `kinds/README.md` has the shape, the hash rule, and the filename mapping.
++
+ Adopt an existing directory without moving it, instead of creating `private/keystone` above:
+ 
+     ln -s ../../models/public/keystone .this/private/keystone
+-- 
+2.47.3
+
