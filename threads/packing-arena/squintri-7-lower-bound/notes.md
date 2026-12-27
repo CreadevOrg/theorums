@@ -79,3 +79,18 @@ pinned judge `b7dd06b055525e47f21297b41372210d041c6c44`:
 Branch `staging`; the results table and task row `T018-ARENA-VFY13` landed in `f0b5e5f`, and
 `Proof.lean` is byte-identical (md5 `bfd24be5aaf366e1d5fc0ff56b442984`) in a clean `--depth 1` clone of `origin/staging` at that
 commit. No thread failed to reproduce. This note is the commit after `f0b5e5f`.
+
+## T016, second run (2026-12-27): re-verified from a clean clone
+
+The committed `Proof.lean` reproduces. Recompiled from a fresh `git clone` of `origin/staging`
+(sha256 `4295cb2f397f343d8f9a63131c27d3c7fa113ce474c742980a2f589b9e16f30d`):
+
+    #print axioms SquarePacking.squintri_7_lower_bound
+    -- 'SquarePacking.squintri_7_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py squintri 7 lower_bound Proof.lean --value='sqrt(28/sqrt(3))' --no-sandbox --mathlib lean/`
+at the pinned judge `b7dd06b055525e47f21297b41372210d041c6c44`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; nothing changed in the proof and nothing was deposited.

@@ -97,3 +97,18 @@ pinned judge `456059aa74a010998c5d2f521776c8af2d651a16`:
 Branch `staging`; the results table and task row `T018-ARENA-VFY13` landed in `f0b5e5f`, and
 `Proof.lean` is byte-identical (md5 `bb59cafb1daa4be9eb4d262a1762d8ab`) in a clean `--depth 1` clone of `origin/staging` at that
 commit. No thread failed to reproduce. This note is the commit after `f0b5e5f`.
+
+## T016, second run (2026-12-27): re-verified from a clean clone
+
+The committed `Proof.lean` reproduces. Recompiled from a fresh `git clone` of `origin/staging`
+(sha256 `49b9d4fab15ea16e40d5aa740c02a3ec1b89845cdaf8c705c8116c704c42a70b`):
+
+    #print axioms SquarePacking.cirint_2_optimal
+    -- 'SquarePacking.cirint_2_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py cirint 2 optimal Proof.lean --value=2 --no-sandbox --mathlib lean/`
+at the pinned judge `456059aa74a010998c5d2f521776c8af2d651a16`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; nothing changed in the proof and nothing was deposited.
