@@ -334,3 +334,16 @@ The contract includes the token case-insensitivity found above, fixed payload
 tags, fixed-IV crypto vectors, fake relay responses, unknown-field preservation,
 and the rule that merge/colony semantics stay in Mycelium. No Python code is
 being added to the Gistory repo while another agent has it checked out.
+
+The owner accepted the contract with two clarifications: keep the relay envelope
+(`blobs[{seq, deviceId, data, createdAt}], serverSeq`) separate from the Python
+wrapper shape, and pin the watermark invariant rather than page size. The
+vectors now cover both: a full page advances only to the last returned `seq`, a
+short/empty page may jump to `serverSeq`, and a decrypt failure stops before the
+failed blob. The contribution is [gistory#141](https://github.com/dhaupin/gistory/pull/141);
+its `verify`, `packs`, and Pages checks are green.
+
+The Python package source is ready locally with the same vectors and 14 passing
+tests, but this account (`CreadevOrg`) cannot create `dhaupin/gistory-python`.
+The owner has been asked to create the empty repo or grant permission; no
+package PR is open yet.
