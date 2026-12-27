@@ -378,6 +378,32 @@ blow the simplex past the heartbeat limit; make a lemma's numeric binders explic
 (`lemma corridor (M b1 b2 c1 c2 : ℝ)`) or a positional call is read as hypotheses; `fin_cases` under
 `<;> first | ...` picks the wrong branch, while explicit `·` bullets per branch do not.
 
+## Runbook: how to actually fill a session
+
+The binding constraint on a long run is context, not wall clock. Every call costs a round trip plus
+its output, so the way to get an hour of real work is to spend context on proofs and none on
+orientation.
+
+The loop:
+
+1. write 80-150 lines into `/workspace/build/<case>.lean` (head + helpers + the new chunk), in one call;
+2. `cd /workspace/checker/lean && lake env lean /workspace/build/<case>.lean 2>&1 | grep -E "error" -A 6 | head -30`;
+3. patch only the failing tactic, never re-read the file, never print whole compiler output;
+4. repeat until clean, then copy into the thread and commit.
+
+Rules that keep it moving:
+
+* state lives on disk (`/workspace/build`, the thread's `notes.md`, `strategy.md`), never in the
+  transcript;
+* repetitive branches — five sectors, `k` sides, ten vertex pairs — are *generated* by a Python
+  script that prints Lean, so one compile checks all of them instead of twenty hand-written cases;
+* prefer extending a compiling file over rewriting it; keep the last green version as the base.
+
+Stop conditions, in order: (1) `#print axioms <theorem>` gives exactly
+`[propext, Classical.choice, Quot.sound]`; (2) a named lemma is proved, pushed, and lint is clean;
+(3) a blocker is reduced to a smaller *stated* blocker recorded in `notes.md`. "It compiles" is not a
+stop condition, and neither is a clean commit.
+
 ## The two-piece machine
 
 `threads/packing-arena/library/sweep.lean` proves, for **any** set `S ⊆ ℝ²`,
