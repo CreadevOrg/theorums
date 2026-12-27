@@ -1,0 +1,11 @@
+{
+  "spec": "3.0.0",
+  "states": ["public", "private", "local", "staging"],
+  "kinds": {
+    "tombstone": { "purpose": "a deleted subject, recorded", "schema": "util/kinds/tombstone.schema.json" },
+    "brain": { "purpose": "an encrypted agent brain", "schema": "util/kinds/brain.schema.json", "mediaType": "image/svg+xml" }
+  },
+  "dialects": { "core": { "version": "3.0.0" } },
+  "taxonomy": { "scale": "project", "groups": [] },
+  "forges": []
+}

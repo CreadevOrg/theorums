@@ -1,0 +1,8 @@
+{
+  "tool": "tools/judge_lean.py (PackingArena-Verify b7dd06b055525e47f21297b41372210d041c6c44)",
+  "command": "python3 tools/judge_lean.py cirinpen 2 optimal threads/packing-arena/cirinpen-2-optimal/Proof.lean --no-sandbox --mathlib lean/",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "result": {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""},
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "date": "2026-12-27"
+}

@@ -251,3 +251,102 @@ in-process relay, not the live chain, so a live join is the next smoke test.
 
 Still open: `/network` (authenticated colony and public aggregate), and the
 claim/backoff loop is deliberately simple until a duplicate rate is measured.
+
+
+## Coreforge 1.11 adoption (2026-12-27)
+
+The relay and the client moved to the Coreforge 1.11.0 release (`coreforge` main
+`97251a57`, tag `v1.11.0`; npm 1.11.0). The relay PR is
+[dhaupin/mycelium-sync#8](https://github.com/dhaupin/mycelium-sync/pull/8),
+merged as `d4c96de5`; the client PR is
+[dhaupin/mycelium#285](https://github.com/dhaupin/mycelium/pull/285),
+merged as `9e21db50`. Gistory main is `eda251d` (`1.2.0` plus the Coreforge
+cutover); its `coreforge` pin is `1.11.0` and `coreforge update --check` is
+clean.
+
+Relay checks on the merged tree: `coreforge check` 39 gates, `build:verify`
+6/6 pages (HEAD, SHIPPED, PERF), `doctor` 0 fail. Client checks: `coreforge
+check` 42 gates, `build:verify` 29/29 pages, `update --check` up to date,
+`doctor` 0 fail. Live relay `GET /api/health` returned `ok:true`, D1
+`Query completed`, `sync:true` after the main fast-forward.
+
+The relay is still vendored from Gistory `v1.2.0` / `27125938`; only
+`api/health.ts` is a local fork. No credential or database id is recorded in
+this thread.
+
+Gistory closed #137 and #138 at `eda251d`: both D1 lanes call
+`scripts/normalize-cloudflare-secrets.mjs --verify`, and `npm pack --dry-run`
+includes `migrations/`, `schema.sql`, `scripts/db-migrate.mjs`, and
+`scripts/db-maintain.mjs`. Issue #136 (transport-only Python client and shared
+conformance vectors) remains open.
+
+## Re-test and coverage review (2026-12-27)
+
+The core path is exercised end to end. Unit coverage: `tests/test_forage.py`,
+`tests/test_colony.py`, and `tests/test_gistory.py` are 22 passing tests. The
+profile guard is separate but was checked before the codec run: all ten
+registered hashes match.
+
+Live relay re-test at `mycelium` `d26c93cc` (PR #287 head), `mycelium-sync`
+`d4c96de5`, Gistory `eda251d`, Coreforge `1.11.0`:
+
+- Two devices joined the same `smoke-*` chain; the status view saw both.
+- Each device claimed one shard; the claims were different.
+- Device A ran only its claimed shard, signed the receipt, and
+  `forage verify --require-signature` passed.
+- `forage publish <foray-root>` pushed one receipt; device B's status saw one
+  receipt and two claims.
+
+The first live publish failed: `forage publish <root>` globbed
+`<root>/*.json`, picked up the foray manifest at `<root>/foray.json`, and
+reported `receipt hash does not match its body`. `load_receipts` now selects
+`<root>/receipts/` when present and requires the receipt schema; passing the
+receipts directory still works. Regression tests cover both the loader and the
+CLI publish path. Fixed in `dhaupin/mycelium#287`.
+
+Coverage that is still deliberately open:
+
+- `/network`: the authenticated colony view and the public aggregate board are
+  specified but not built.
+- A repeated claim on one device is now idempotent: the CLI pulls a stable
+  observer identity that includes its own live lease, and the live test claimed
+  two different shards on consecutive calls. The duplicate-claim **rate**
+  across concurrent devices and the coordinator trigger remain unmeasured.
+- The relay cap, retention window, and large-colony behaviour are not tested at
+  scale.
+- The live checks are smoke tests, not a soak or a forged-receipt test.
+
+The Python pairing-token parser also now accepts the browser's
+case-insensitive `GS1-` prefix; the earlier case-sensitive parser rejected
+`gs1-...` only on the Python side. Both fixes are in `dhaupin/mycelium#287`.
+
+The smoke is recorded in `receipts/live-2026-12-27.json`; it contains no token,
+passphrase, signing key, or ciphertext.
+
+## Gistory #136
+
+The maintainer direction changed after the original ask: Gistory ships both sync dialects in one repository. There is no sibling `gistory-python` package and no second vector copy.
+
+Gistory `main` now carries the shared corpus and the browser runner from
+[#142](https://github.com/dhaupin/gistory/pull/142), merged as `1b6a454`
+(`tests/vectors/`, `bun run sync:vectors`). The owner's corpus keeps the relay
+envelope (`blobs[{seq, deviceId, data, createdAt}], serverSeq`) separate from
+the Python wrapper and records the watermark invariant in the vector README.
+
+[Gistory #141](https://github.com/dhaupin/gistory/pull/141) was rebased onto
+`1b6a454` and now adds the Python dialect under `python/` rather than a sibling
+repository:
+
+- `python/gistory_sync`: token parsing, PBKDF2/AES-GCM payloads, and
+  `handshake`/`push`/`pull`/`status`;
+- `python/tests/test_vectors.py`: reads the landed corpus directly and dispatches
+  all 34 cases (token, crypto, payload, relay, unknown fields);
+- `python/tests/test_client.py`: watermark advance/stop, own-row exclusion,
+  `include_self`, and pagination;
+- a pinned Python 3.10/3.12 CI job, `docs/python.md`, and a root README section.
+
+Local evidence: 13 pytest tests pass, covering all 34 shared cases; the secretless
+handshake/status paths omit the write secret instead of sending an empty header
+value; PR #141 is open and mergeable, and both `python` checks are green. The
+Python distribution is not published to PyPI; users install `./python` from the
+checkout. No submission was made.

@@ -19,6 +19,16 @@ question is the largest minimum distance of three points in a right isosceles tr
 At the three vertices it is `L`, and that is the maximum, so `L ≥ 2` and `s ≥ 4 + √2`, which the
 record attains. Needs the three-point lemma on top of the `/2` infrastructure.
 
+**`hepincir/2`** — two unit heptagons in a circle, least radius `r + R = 2.190643`, exactly the
+record value. Two disjoint convex pieces in a convex container are cut apart by a line, the widths
+add along its normal, and every image of the unit heptagon is at least `r + R` wide in every
+direction, so `s ≥ r + R`. The lemma that will be hard is `heptagon_width`; `pent_width` in
+`cirinpen-2-optimal` is the same step for the pentagon. Thread `hepincir-2-lower-bound`, argument
+in its `notes.md`, ranking of the whole arena in `labs/needles.md`. Next: `Proof.lean`.
+
+**`hepinoct/2`** — the same argument with an octagon container, `2(r+R) sin(π/8) = 1.67664566703`,
+which is the record's decimal. Do it after `hepincir/2` with the same lemma.
+
 ## Candidates: an argument is needed first
 
 All are non-trivial, unproved and have no Lean proof. Grouped by what the argument would have to

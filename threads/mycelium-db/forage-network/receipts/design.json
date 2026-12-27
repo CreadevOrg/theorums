@@ -71,18 +71,18 @@
     }
   },
   "pins": {
-    "gistory": "ea08fbd",
-    "mycelium": "a8e838bd",
+    "gistory": "eda251d",
+    "mycelium": "9e21db50",
     "p0_pr": 269,
     "p1_pr": 270,
     "p1b_pr": 271,
     "gistory_npm": "1.2.0",
     "gistory_relay": "27125938",
-    "mycelium_sync": "7817ffe",
+    "mycelium_sync": "d4c96de5",
     "mycelium_pr": 273,
     "sync_pr": 1,
     "gistory_issue": 136,
-    "coreforge": "1.10.4",
+    "coreforge": "1.11.0",
     "relay": "https://mycelium-sync.creadev.org"
   },
   "status": "implemented; production Pages/D1 deployment pending"

@@ -1,0 +1,20 @@
+name: certify cirindom-1-optimal
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging]
+    paths:
+      - threads/packing-arena/cirindom-1-optimal/Proof.lean
+      - .github/workflows/certify-cirindom-1-optimal.yml
+jobs:
+  certify:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: cirindom
+      n: 1
+      kind: optimal
+      proof: threads/packing-arena/cirindom-1-optimal/Proof.lean

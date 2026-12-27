@@ -1,0 +1,44 @@
+{
+  "adapter": "arena-live-smoke",
+  "generatedAt": "2026-12-27T03:05:00Z",
+  "pins": {
+    "mycelium": "61384e4c",
+    "mycelium_sync": "d4c96de5",
+    "gistory": "eda251d",
+    "coreforge": "1.11.0"
+  },
+  "relay": "https://mycelium-sync.creadev.org",
+  "health": {
+    "status": 200,
+    "ok": true,
+    "service": "mycelium-sync-relay",
+    "sync": true
+  },
+  "smoke": {
+    "chain": "smoke-67381b57",
+    "deviceA": "hypha-a",
+    "deviceB": "hypha-b",
+    "joinSeq": 1,
+    "claimSeqA": 3,
+    "claimSeqB": 4,
+    "publishSeq": 5,
+    "statusHead": 5,
+    "deviceCount": 2,
+    "claimCount": 2,
+    "receiptCount": 1,
+    "distinctClaims": true,
+    "signedRunVerified": true,
+    "publishFromForayRoot": true,
+    "roundTrip": true
+  },
+  "notes": "No passphrase, write secret, pairing token, signing key, ciphertext, or credential is recorded here. The publish command reads the foray root and selects receipts/.",
+  "sameDevice": {
+    "chain": "smoke-e9018ac2",
+    "device": "hypha-a",
+    "firstClaim": "cf6a5909fc7117aea85aeebb47188f74edaf746dcff9e62645fe17abddd72b5f",
+    "secondClaim": "0c9195ae53bdc30b7ca203d05f9d0cb394d94b254bbe4b6733ff5c23ccbf8268",
+    "distinct": true,
+    "statusClaims": 2,
+    "reason": "a stateless CLI now pulls its own live lease before selecting"
+  }
+}

@@ -27,6 +27,23 @@ python3 -m tools.theorums status
 `lint` is the gate for every change: it refuses a thread without a check, a pin, a receipt
 path, or with a key in a file.
 
+## The lab
+
+The repository is also a lab: the circle families are proved by five reusable cloud lanes, driven by a
+queue and a heartbeat, with the crew's memory versioned in `brain/` and declared in a `.this` container.
+
+- **[AGENTS.md](AGENTS.md)** - how to work here: threads, the arena rules, the Lean traps.
+- **[DEPLOY.md](DEPLOY.md)** - how the lab is deployed: container, brain, lanes, heartbeat, failure modes.
+- **[HUMANS.md](HUMANS.md)** - onboarding, and the gated steps only a person can do.
+- **`tools/gate.sh`** - the one command that checks everything; **`tools/lanes.py`** - the team;
+  **`tools/tick.py`** - one orchestration cycle.
+
+```sh
+sh tools/gate.sh                  # lint + tasks + .this doctor + keystone content
+python3 tools/lanes.py status     # the five lanes
+python3 tools/tick.py --apply     # observe, rotate idle lanes, run the gate
+```
+
 ## A thread
 
 ```toml

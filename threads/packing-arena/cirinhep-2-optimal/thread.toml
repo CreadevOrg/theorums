@@ -1,0 +1,25 @@
+id = "cirinhep-2-optimal"
+project = "packing-arena"
+kind = "lean-proof"
+status = "verified"
+title = "Two unit circles in a regular heptagon take 2 tan(pi/7)(1 + cos(pi/7)/sin(3 pi/7)), the record's value"
+owner = "openhands"
+created = "2026-12-27"
+
+[claim]
+family = "cirinhep"
+case = { piece = "circle", container = "heptagon", n = 2 }
+kind = "optimal"
+value = "-2-4*cos(pi/7)+8*cos(pi/7)*cos(pi/7)+8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)"
+theorem = "SquarePacking.cirinhep_2_optimal"
+
+[verify]
+adapter = "judge"
+proofs = ["Proof.lean"]
+receipt = "receipts/judge.json"
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+status = "none"

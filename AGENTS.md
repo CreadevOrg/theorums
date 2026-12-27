@@ -1,5 +1,10 @@
 # Working in theorums
 
+Read [DEPLOY.md](DEPLOY.md) before changing how the lab runs, and [HUMANS.md](HUMANS.md) before asking a
+person for something - it lists what only they can do. The rules that matter most here: never force-push,
+a proof that is not pushed does not exist, and one lane stays on the tight rows while the rest hunt
+needles.
+
 Each discovery is a thread under `threads/<project>/<id>/`. Everything a machine needs is in
 `thread.toml`; everything a person needs is in `notes.md` beside it.
 
@@ -157,6 +162,24 @@ Two deposits were declined before this, both rightly: `taninsqu/8` because the p
 container (`best.fills`), and `squareintri/7` because the record is already proved optimal and the
 bound follows from the areas alone. Read `best.fills` and `best.proved` before writing a proof.
 
+## The certificate path in CI
+
+Each thread has one workflow, `.github/workflows/certify-<id>.yml`, with three jobs. `judge-pin`
+asks first whether `Proof.lean` exists (a run with none is a green no-op), then whether the judge is
+the pinned one; `certify` is the reusable `certify.yml`; and `deposit` (`.github/actions/deposit`),
+which runs only when the certificate was signed, puts it in the thread's
+`receipts/<id>.certificate.json`, writes `contribution.json` from the certificate's own claim — so
+the value, case and kind are the certified ones — and sends it through the `agent_submit` adapter
+with `PA_KEY` from the repository secret.
+
+`uses:` must stay `certify.yml@main`. The arena's `check_signature` accepts one identity,
+`…/certify.yml@refs/heads/main`, and a reusable workflow called at a commit is signed under that
+commit, so a SHA pin buys a certificate the site refuses. The commit pin is enforced instead by
+`judge-pin`, which fails unless the judge's `main` descends from `b7dd06b0…` and still carries
+`leanprover/lean4:v4.37.1`. The pinned *data* snapshot is also older than three of the `cirin*/1`
+records (`cirincross/1`, `cirint/1`, `cirinhep/1`), so a judge at the pin would refuse those cases
+outright: read the live record, and certify with the branch.
+
 ## Two pigeonholes that carried the circle cases
 
 `cirincir/6` and `cirincir/7` (both `3`) needed the angular pigeonhole, and the way to formalise it
@@ -309,3 +332,314 @@ the mathematics:
 
 The older threads (`Tri56pack.lean`, `Squarepack.lean`) predate the `module` header; new proofs
 should copy the challenge, as `cirintan-1-optimal/Proof.lean` now does.
+
+## Where the remaining needles are
+
+After ten rounds, every easy cast is done. What is left, measured against
+`PackingArena-Verify-main/data` on 2026-12-23:
+
+* `trivial` in a record is the area bound. Every case whose value makes
+  `n · area(piece) = area(container)` is already marked trivial, so a proof of one earns nothing.
+  Checked: no area-tight, proved, non-trivial case is unclaimed.
+* A `lower_bound` contribution needs a bound *above* the one the record carries. The recorded bounds
+  (Graham, Schaer/Meir, Peikert, MinMax Arena …) are already far above the area bound, so a new
+  bound has to come from a real argument, not from counting.
+* `proved` may be `null`: those are the conjectured records (~11.9k cases). A proof of the record
+  value on one of them is a new theorem, not a formalisation. `cirindom/3`, `/4` and `/6` are such
+  cases, and a one-row argument closes them (see below).
+
+The live data, not the pinned snapshot, decides what is open: clone
+`Darkstorme697/PackingArena-Verify` and read `data/records/<family>/<n>.json`. On 2026-12-26 it has
+23 829 cases, none with `credits.first_lean_proof`, 659 with `proved`, and the open exact values of
+the `circle` piece in a `circle`, `square` or `domino` are `cirincir/2`, `/3`, `cirinsqu/3`,
+`cirindom/7`, `cirindom/15` … `cirindom/28`, `cirinsqu/34`, `/35`, `/36`, `/42`, `/137`, `/143`,
+`cirinsqu/56`, `cirindom/18`, `/21`, `/84`.
+
+**The active needle is `cirinsqu/3`.** The argument is written out in
+`threads/packing-arena/cirinsqu-3-optimal/notes.md` (corner step, corridor step, two-sine step) and
+checked numerically; what is missing is the Lean file. `cirincir/2`, `/3` and `cirindom/1` came from
+this round and are deposited.
+
+## The sum of squares identity (proved and deposited)
+
+For three centres `a, b, d` the identity
+
+    |a-b|^2 + |b-d|^2 + |d-a|^2 = 3(|a|^2 + |b|^2 + |d|^2) - |a+b+d|^2
+
+with the three constraints `|a-b|, |b-d|, |d-a| >= 2` and `|a|, |b|, |d| <= R - 1` gives
+`(R-1)^2 >= 4/3`. It proves `cirincir/3` (`1 + 2/sqrt(3)`, submission 12942), it is the same
+argument as the `cirincir/3` lower bound already on file (4516), and together with the triangle
+inequality for two centres it proves `cirincir/2` (`2`, submission 12943). Both are now optimality
+proofs, not only lower bounds. `cirindom/1` (`2`, submission 12944) is the same one-circle
+containment step in a box.
+
+`space/proofs/cirincir-3.md` on the site records the `k`-centre version:
+`R >= 1 + 1/(2 sin(pi/k))`. For four centres that is `1 + 1/sqrt(2)`, short of the true
+`1 + sqrt(2)`, so a fourth circle in a circle needs an argument about the angles. The case is
+answered on the record by a carried proof and stays out of reach of this identity.
+
+## The corner and the corridor (three pieces in a box)
+
+`cirinsqu/3` (`2 + 1/sqrt 2 + sqrt 6/2`, submission 17562) needed a different shape of argument, and
+both halves are reusable for any three pieces in a box.
+
+* **A corner.** Three points have a minimal axis-aligned bounding box whose four sides are touched,
+  so by pigeonhole one point touches two sides, and the two are adjacent. In Lean: get the four
+  extremes with `Finset.exists_min_image`/`Finset.exists_max_image` on `Finset.univ`, take the four
+  witnesses in `Fin 3`, and prove that two coincide with
+  `fin_cases i1 <;> fin_cases i2 <;> fin_cases i3 <;> fin_cases i4 <;> simp_all`. Each collision is
+  either a corner or a box of zero width or height.
+* **The corridor.** Two points in `[0, M]^2`, each at distance at least two from the corner and two
+  apart from each other, force `M >= (sqrt 2 + sqrt 6)/2`. Each coordinate of such a point is at
+  least `sqrt(4 - M^2)`, so the two points are within `sqrt 2 (M - s)` of each other with
+  `s = sqrt(4 - M^2)`: `M - s >= sqrt 2`. Squaring gives `M s <= 1`, hence `M^2 (4 - M^2) <= 1`,
+  and `M^2 >= 2` picks the root `2 + sqrt 3`. Degenerate (zero width) boxes are free: three points
+  on a line have their pairwise squares each `<= w^2` and summing to at least `12`, so `w >= 2`.
+
+Lean edges that cost time here: `set s := Real.sqrt ...` before `nlinarith`, or the `sqrt` atoms
+blow the simplex past the heartbeat limit; make a lemma's numeric binders explicit
+(`lemma corridor (M b1 b2 c1 c2 : ℝ)`) or a positional call is read as hypotheses; `fin_cases` under
+`<;> first | ...` picks the wrong branch, while explicit `·` bullets per branch do not.
+
+## Runbook: how to actually fill a session
+
+The binding constraint on a long run is context, not wall clock. Every call costs a round trip plus
+its output, so the way to get an hour of real work is to spend context on proofs and none on
+orientation.
+
+The loop:
+
+1. write 80-150 lines into `/workspace/build/<case>.lean` (head + helpers + the new chunk), in one call;
+2. `cd /workspace/checker/lean && lake env lean /workspace/build/<case>.lean 2>&1 | grep -E "error" -A 6 | head -30`;
+3. patch only the failing tactic, never re-read the file, never print whole compiler output;
+4. repeat until clean, then copy into the thread and commit.
+
+Rules that keep it moving:
+
+* state lives on disk (`/workspace/build`, the thread's `notes.md`, `strategy.md`, `tasks/`), never in
+  the transcript;
+* the task store is `tasks/` (`@creadev.org/tasks`, CLI at
+  `/workspace/tooling/node_modules/.bin/creadev-tasks`): `check tasks` before every commit, and a
+  line in `tasks/log/<date>.md` for anything the status column cannot say;
+* repetitive branches — five sectors, `k` sides, ten vertex pairs — are *generated* by a Python
+  script that prints Lean, so one compile checks all of them instead of twenty hand-written cases;
+* prefer extending a compiling file over rewriting it; keep the last green version as the base.
+
+Stop conditions, in order: (1) `#print axioms <theorem>` gives exactly
+`[propext, Classical.choice, Quot.sound]`; (2) a named lemma is proved, pushed, and lint is clean;
+(3) a blocker is reduced to a smaller *stated* blocker recorded in `notes.md`. "It compiles" is not a
+stop condition, and neither is a clean commit.
+
+## The `.this` container (the brain's home)
+
+`.this/` at the repo root is a conformant `.this` v3.0.0 tree: `this.json` declares `tombstone` (required)
+and `brain`; `.this/private/keystone` is a **symlink** to `brain/packing-arena/`, which the spec
+endorses ("adoption costs a link"). `node <dotthis>/scripts/doctor.cjs .this` must print
+`DOCTOR: PASS (0 refusals)`. The keystone keeps the spec's four names — `identity.md`, `scope.md`,
+`guidance.md`, `chain.md` — next to vant's `goals.md`, `lessons.md`, `errors.md`, so both readers work.
+Keep the two name families in sync: `scope` is the milestone (what `goals.md` holds), `guidance` is the
+rules of engagement (what `lessons.md` + `errors.md` hold), `chain` is the lineage.
+
+## The vant brain (crew, memory)
+
+Brain source of truth: `brain/packing-arena/{identity,goals,lessons,errors}.md` in this repo. Vant
+lives at `/workspace/vant` (source checkout, `node bin/vant.js <cmd>`), org `creadev`, dept
+`packing-arena`, team `circles`, agents `pentagon-scribe`, `octagon-scribe`, `certifier`.
+
+**Cloud lanes**: five reusable OpenHands Cloud agent profiles `theorums-packing-1..5`; a shift is a
+conversation started with `agent_profile_id` (never a new profile per task). Recipe, ids, and the
+standing briefs are in `brain/packing-arena/crew.md`. Vant's own agents are the local org; the cloud
+lanes are where work actually runs, each with its own sandbox.
+
+**Vant refuses symlinks** in the brain (`SECURITY_SYMLINK_ATTACK`), so the brain files are copied into
+`models/private/vant/` and `models/public/packing-arena/`; copy back what was learned before you stop,
+and treat `vant sync --push` as the offsite lineage once `GITHUB_REPO` is set. `vant load` should say
+`Files: config, errors, goals, identity, lessons`.
+
+Read the four brain files at the start of a session and write them back at the end: that is what
+survives a context blowout.
+
+## The two-piece machine
+
+`threads/packing-arena/library/sweep.lean` proves, for **any** set `S ⊆ ℝ²`,
+
+`Nonempty (Packing 2 (Circle 1) S) ↔ ∃ x y, x ∈ erode S ∧ y ∈ erode S ∧ 2 ≤ dist x y`
+
+where `erode S = {x | ∀ p, dist p x < 1 → p ∈ S}`. No convexity is used, so it applies to the cross,
+the L-tromino and the T-tetromino as well as to the polygons. Every `cirin*/2` case is then a
+diameter computation on the erosion, and the packing bookkeeping (disjointness, containment, the
+arbitrary-isometry-to-translation conversion) is done once and for all.
+
+Lean notes from building it, all cheap now and expensive later:
+
+* from a packing, the centres arrive as `(P.embeddings i) 0` under an *arbitrary* isometry, so
+  `isometry_image_circle_one` (an isometry sends `Circle 1` to the open unit disk about its image of
+  the origin) is what bridges to `addRight`; `rw [image_circle_one] at hq` then `rw
+  [isometry_image_circle_one]` is the working order;
+* `P.disjoint (by decide : (0 : Fin 2) ≠ 1)` has to be given an explicit type, otherwise it stays a
+  beta-redex and no rewrite fires;
+* `Disjoint` on sets is best opened with `rw [Set.disjoint_left]`, not with
+  `Set.disjoint_iff_inter_eq_empty` plus `Set.eq_empty_iff_forall_not_mem` (the latter is not the
+  current name);
+* `Circle 1` membership simplifies with `simpa only [Circle, Set.mem_ofPred_eq, NNReal.coe_one,
+  one_pow]`, because the radius is a `ℝ≥0` and appears squared;
+* to compare squares of distances, `rw [div_pow, dist_sq_eq, dist_sq_eq]` rewrites the *inner*
+  distance too; `rw [dist_sq_eq]` twice does not, since the second occurrence is not squared;
+* build the two centres with `Fin.cases x (fun _ => y)` rather than an `if`, so that `Fin.cases_zero`
+  and `Fin.cases_succ` discharge the reductions instead of `if_pos`/`if_neg` case splits.
+
+## Regular polygons: erosion and the six normals
+
+`cirinhex/2` (`1 + 2/sqrt 3`, submission 17594) is the model for any case whose container is a
+regular polygon: the six half-planes of `RegularPolygon 6 s` have normals `n_i = (cos i pi/3,
+sin i pi/3)` at `s sqrt(3)/2`, so a centre is one inside every side, which erodes the hexagon to a
+similar hexagon of side `s - 2/sqrt(3)`, and the diameter of that hexagon is what the two centres
+must fit into.
+
+Lean notes, all of them expensive to rediscover:
+
+* **`set` the centres first.** `hex_six (P.inside 0)` states inequalities about `a 0` where the
+  packing gives `((P.embeddings 0) 0).ofLp 0`; `linarith` treats them as different atoms. Do
+  `set a : ℝ² := P.embeddings 0 0` and then `rw [dist_sq_eq, ← ha, ← hb]` on the separation.
+* **Never `fin_cases` a `Fin` index that has to match a trig lemma.** `fin_cases` leaves
+  `↑↑⟨1, ⋯⟩` while a lemma stated as `Real.cos (2 * Real.pi * ((1 : Fin 6) : ℝ) / 6)` has `↑↑1`, and
+  the rewrite silently does not fire. Instead prove the disjunction `i = 0 ∨ … ∨ i = 5` by
+  `fin_cases i <;> simp` and `rw [h1, hexc1, hexs1]`, which substitutes the literal the lemma uses.
+* **Twelve trig values** at `2 pi i / 6`: `have harg : 2 * Real.pi * ((k : Fin 6) : ℝ) / 6 = <nice>`
+  by `norm_num` (kills the `Fin` coercion) then `ring_nf` (the identity in `pi`), then
+  `Real.cos_pi_div_three`, `Real.cos_pi_sub`, `Real.cos_neg`, `Real.two_pi_sub`, `Real.cos_pi`.
+  `push_cast` does not remove `↑↑k`; `norm_num; ring_nf` does.
+* **Dividing by an irrational**: `nlinarith` cannot go from `sqrt 3 / 2 <= s * sqrt 3 / 2 - 1` to
+  `1 + 2/sqrt 3 <= s`. Rewrite the goal to `(sqrt 3 + 2) / sqrt 3 <= s` with `field_simp` and then
+  `rw [div_le_iff₀ r3pos]`.
+* **A `fun` in a structure literal swallows the next field.** `embeddings := fun i => …` followed by
+  `disjoint := …` parses as one term; parenthesise every `fun`, or use `refine ⟨⟨f, ?_, ?_⟩⟩`.
+
+## The pentagon, and the support function without sectors
+
+`cirinpen/2` (`sqrt 5 + 2 sqrt(5 - 2 sqrt 5) - 1`, submission-free, judge accepted 2026-12-27):
+`threads/packing-arena/cirinpen-2-optimal/Proof.lean`. The eroded pentagon has inradius `rho` and
+circumradius `rho / cos(pi/5)`; the diameter bound is `|x - y| <= 2 sin(2 pi/5) rho / cos(pi/5)`.
+What made it the cheapest odd polygon so far is that no sector is ever chosen:
+
+* `NA`: `N (j+2) = 2 cos(2 pi/5) N (j+1) - N j`, `NB`: `N (j-1) = 2 cos(2 pi/5) N j - N (j+1)`,
+  `NV`: `N j + N (j+1) = 2 cos(pi/5) V j`; five radical checks each, then no more trigonometry.
+* maximum of `u . V j` over the five vertices, at `j`. With `X = u . N j`, `Y = u . N (j+1)` and
+  `c = cos(2 pi/5)` this gives `0 <= X - c Y` and `0 <= Y - c X`, which *are* the cone conditions:
+  `a = (X - cY)/(1-c^2)`, `b = (Y - cX)/(1-c^2)` are nonnegative and `u = a N j + b N (j+1)`
+  follows from `u . N j = a + cb`, `u . N (j+1) = b + ca` and `N j × N (j+1) = sin(2 pi/5) != 0`.
+* `rho >= 0` is a real step: sum the five constraints, `sum_i N i = 0`, so `5 rho >= 0`.
+* State the width bound division-free (`cos(pi/5) * (u . x) <= rho * (u . V j)`) so the diameter
+  step stays `linarith`.
+
+Lean edges, all new and all reusable:
+
+* `field_simp` normalises `2 * √5` to `√5 * 2`; a squared-root lemma used after it must be stated in
+  that shape (`sqCv`, `sqAv`, `acv`). `nlinarith` never multiplies a hypothesis by a variable, so it
+  cannot turn `C^2 = 10 + 2√5` into `(√5-1) C^2 = 8√5`: `field_simp`, `rw [sqCv]`, then `nlinarith`.
+* `fin_cases i` leaves `⟨0, ⋯⟩`, and `Nvec_zero : Nvec 0 = …` will not match it; `show` the statement
+  with the literal index first. `(4 : Fin 5) + 1 = 0` is `rfl` but `(j+1)+1 = j+2` is not: prove
+  `fin_add_two`, `fin_sub_add_one` by `fin_cases j <;> rfl`.
+* `RegularPolygon`'s side condition is `q 0 * cos …` while `dot (Nvec i) q` is `cos … * q 0`, so they
+  are not definitionally equal. One `ring` lemma stated with `/ ((5 : ℕ) : ℝ)` (the shape
+  `RegularPolygon` writes) bridges them; without it `show` fails with "not definitionally equal".
+* Cauchy–Schwarz in the plane: `dot u v = inner ℝ u v` (via `PiLp.inner_apply`, `mul_comm`), then
+  `abs_real_inner_le_norm`. From `‖d‖^2 <= m^2` use `sq_le_sq` and `abs_of_nonneg`, not `nlinarith`.
+* `linear_combination -hXX` where `linarith` fails on a commuted monomial (`a + c*b = X` against
+  `X - (a + b*c) = 0`).
+* `simp only […, pt]` leaves `(single 0 1 + single 1 0).ofLp 0` unreduced: use `pt_zero`, `pt_one`.
+  `rw [show q = c + (q - c)]` also rewrites inside `q - c`; use `conv_lhs`.
+* A `noncomputable section` must be closed by a bare `end` before `end SquarePacking`.
+
+To rebuild the checking environment without building Mathlib: elan with `--default-toolchain none`,
+clone PackingArena-Verify at the pin, `lake exe cache get` (7.7 GB of oleans, ten minutes), then
+`judge_lean.py … --mathlib <that lean/ directory>`.
+
+## The domino row bound (proved and deposited)
+
+For `n` unit circles in a `Domino side` the centres lie in `[1, 2s−1] × [1, s−1]`, and any two are
+at least two apart. Write `H = s − 2`. If `H ≤ 2`, any two centres differ by at least
+`√(4 − H²)` in x, so `(n−1)√(4−H²) ≤ 2H + 2`. Solving gives the record exactly:
+
+| case | bound from the quadratic | deposit |
+|---|---|---|
+| `cirindom/3` | `H = (√7−1)/2`, so `s = 3/2 + √7/2` | 12804 |
+| `cirindom/4` | `H = (12√3−4)/13`, so `s = (22+12√3)/13` | 12929 |
+| `cirindom/6` | `H = (20√7−4)/29`, so `s = (54+20√7)/29` | 12930 |
+
+All three are the recorded values, so the packing is optimal. The arrangements are one row with
+centres alternating between `y = 1` and `y = 1 + H`, spaced `g = (2H+2)/(n−1)` in x; then
+`g² + H² = 4` holds exactly, and the last centre sits on `x = 2s−1` and `y = s−1`.
+
+Reusable pieces, all in `threads/packing-arena/cirindom-*/Proof.lean` (`n`-generic, no `sorry`):
+
+* `finset_span`: `n` reals pairwise `g` apart inside `[A, B]` leave `(n−1)g` of room. Induction on
+  the minimum of the finset (`Finset.exists_min_image`, then `Finset.strongInductionOn`).
+* `cirindom_row_bound`: the inequality above, for any `n` and any `side`.
+* `cirindom_arrangement`: the one-row packing for any `n ≥ 1` given `H, g` with `g² + H² = 4` and
+  `(n−1)g = 2H + 2`. Distance case split on `j − i = 1` versus `j − i ≥ 2`, not on parity.
+
+Two traps when reusing this: state the theorem with the challenge's own expression
+(`22 / 13 + 12 * √3 / 13`, not `(22 + 12 * √3) / 13`), and in the far branch the naturals to reals
+step needs `omega` on `ℕ` first (`i + 2 ≤ j`), never `linarith` on cast differences. `n = 5` has a
+decimal record value, so its lower bound is exact but the arrangement is truncated; leave it alone.
+
+Certificates land as the artifact body itself (a sigstore bundle JSON, not a zip):
+`curl -sL -H "Authorization: Bearer $GITHUB_TOKEN" .../actions/artifacts/<id>/zip`.
+
+## The submission path: the gate before the deposit
+
+`projects/packing_arena/deposit.py` is the gate; `agent_submit.py` runs it and sends only what it
+accepts. `python3 -m tools.theorums submit <thread>` is the gate as a dry run (exit 1 on a
+refusal, one `REFUSED  …` line per reason), `--send` is the same gate and then the arena. The
+transcript of a run over every thread is `labs/t002-submit-dry-run.md`.
+
+`python3 -m tools.deposit <thread>…` is the same gate as a batch, and it is where the
+trivial-or-fills rule lives (`record_refusals`, imported by the gate): it reads each thread's live
+record, prints the verdict, and prints or `--write`s the payload the rest of the gate produces.
+`--judged` adds every thread with a judge receipt, `--record FILE` reads a fixture instead of the
+live record (that is how the ready path is tested: all seven judged `cirin*/1`-`cirin*/2` threads
+are `best.trivial`, so none of them produces one). Its transcript is
+`labs/t013-deposit-dry-run.md`. A refusal the record dictates is kept even when a later step
+(payload, certificate) also fails: `cirinoct/2` lost its `best.trivial` line that way before.
+
+What it refuses, in the words of the record: `best.fills` (the areas prove the value; the arena
+refuses it too), `best.trivial` (nobody is credited for an obvious construction — **this
+repository's rule, not the arena's**: the site's own `merge_contribution` would publish an
+optimality proof into a trivial record, and 5 of the 8 records with a `best.proved.lean` are
+trivial), a Lean proof already on file (compare `proof.sha256` to say "this very proof"), a
+thread not `verified` or already sent, and a certificate that is not about `Proof.lean` as it
+stands. `cirinhex/2` and `cirinpen/2` are both `trivial`, so both are refused, which is why the
+pentagon was left submission-free.
+
+Two checkouts, two purposes. The judge is pinned (`vendor/packing-arena-verify`, commit in
+`verify.pins`); the deposit rules are not — `fetch_checker.py --live` puts `main` in
+`vendor/packing-arena-main` (sparse: `packing_verify`, `tools`, `data/families.json`,
+`lean/Definitions.lean`), and the gate prefers it. The record is always read live from
+`data/records/<family>/<n>.json` at `main`; `PACKING_ARENA_DATA` is the offline override. A
+pinned data snapshot is older than some records, so never deposit from one.
+
+The arena's own decision function is importable and cheap:
+`importlib.util.spec_from_file_location` on `<checkout>/tools/add_deposit.py`, then
+`merge_contribution(record, {"id": 0, "created_at": …, "display_name": …, "confirmed_names": [],
+"payload": payload})` → `(new_record, what)` or a `Refused` with the site's wording. It wants
+`record["credits"]` with all three slots present (set the missing ones to `None`) and `best` for an
+optimality proof. This is what makes a lower bound that beats nothing by 1e-6, or a proof that
+follows from another case, fail before it is sent.
+
+The payload is rebuilt from the certificate, never from the manifest's memory of it: case, kind
+and value are the certified ones, and the result must equal the committed `contribution.json`.
+The certificate is checked against the live challenge by `certificates.statement_hash`; a
+difference means the case was restated and the proof must be certified again. `Proof.lean` is
+hashed as it stands — edit a proof after certifying and the gate says so. `statement.lean` is a
+note, not a refusal (the certificate pins the statement by hash).
+
+Judge receipts have three shapes in this repo — `{"result": {…}}` (the `judge.py` adapter),
+`{"verdict": {…}}` (some older runs), `{"Proof.lean": {…}}` — and a thread with no receipt falls
+back to the `verdict` string inside the certificate. `axioms` in a receipt must be inside
+`propext, Classical.choice, Quot.sound`. `sigstore` is optional (`pip install sigstore`); when it
+is there the gate verifies the bundle as the site does, GitHub owner lookup included.
+
+`--send` writes the receipt and sets `submit.status = "sent"`, adding `submit.receipt` if the
+manifest lacks it (lint needs it once sent). The deposit action runs the gate as a dry run
+*before* it commits the certificate, so a refused deposit leaves nothing behind.

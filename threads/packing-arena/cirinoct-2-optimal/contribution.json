@@ -1,0 +1,11 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "octagon",
+  "n": 2
+ },
+ "kind": "optimality",
+ "value": "(sqrt(2)-1)*(2+sqrt(2+sqrt(2)))",
+ "certificate": {}
+}
