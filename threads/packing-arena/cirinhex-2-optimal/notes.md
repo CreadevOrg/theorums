@@ -1,17 +1,16 @@
 # Two unit circles in a regular hexagon need side 1 + 2/sqrt(3)
 
-Status: draft. The argument below is complete on paper and checked numerically. In Lean, so far:
-`hex_bound` (the six inequalities give `d_x^2 + d_y^2 <= (4/3) h^2`, by four sign cases and the
-split `3 d_y^2 <= d_x^2`) compiles, as does `hex_support` (`s / (2 tan(pi/6)) = s sqrt(3)/2`) and
-`hex_erode` (a centre is one inside every side, by pushing a point of the disk to the boundary).
-`hex_six` (the six explicit sides, with the trig values at `2 pi i / 6`) and the two halves of the
-theorem are still open; the working file is `/workspace/build/hex1.lean` (the handoff point: the
-`set th` in `hex_erode` makes the hypothesis and the goal disagree on `c 0` against `c.ofLp 0`, so
-`hex_erode` should be restated without `set`).
+Status: draft. Argument complete on paper and checked numerically. In Lean the whole file
+`/workspace/build/hex_wip.lean` compiles except two places, both on the arrangement half:
 
-The record says `1+2/sqrt(3)` with `trivial: true`, `found` absent, `proved` absent, and a carried
-lower bound credited to Graham. Its certificate puts the two centres at `(-1, 0)` and `(1, 0)` in the
-hexagon that has a vertex at `+x`.
+* `hex_bound`, `hex_support`, the twelve trig values, `hex_erode` (a centre is one inside every
+  side) and `hex_six` (the six sides with the margin taken off) all check;
+* `disk_in_hex` reduces to six branches, one per side, and the branches do not close: after
+  `fin_cases` the goal's argument prints as `Real.pi * (↑1 * (2 * 6⁻¹))` while the lemmas state
+  `2 * Real.pi * ↑1 / 6`, so `simp only [hexc1, hexs1]` does not fire — state the trig lemmas in
+  the normalised shape, or normalise the goal with `norm_num` before rewriting;
+* the lower bound's last `nlinarith` (`s >= 1 + 2/sqrt 3` from `0 <= X` and `3/4 <= X^2`,
+  `X = s sqrt 3 / 2 - 1`) also needs the explicit step `X >= sqrt 3 / 2`.
 
 ## The arrangement
 
