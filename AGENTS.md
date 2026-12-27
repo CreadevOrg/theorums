@@ -1,5 +1,10 @@
 # Working in theorums
 
+Read [DEPLOY.md](DEPLOY.md) before changing how the lab runs, and [HUMANS.md](HUMANS.md) before asking a
+person for something - it lists what only they can do. The rules that matter most here: never force-push,
+a proof that is not pushed does not exist, and one lane stays on the tight rows while the rest hunt
+needles.
+
 Each discovery is a thread under `threads/<project>/<id>/`. Everything a machine needs is in
 `thread.toml`; everything a person needs is in `notes.md` beside it.
 
