@@ -378,6 +378,33 @@ blow the simplex past the heartbeat limit; make a lemma's numeric binders explic
 (`lemma corridor (M b1 b2 c1 c2 : ℝ)`) or a positional call is read as hypotheses; `fin_cases` under
 `<;> first | ...` picks the wrong branch, while explicit `·` bullets per branch do not.
 
+## Regular polygons: erosion and the six normals
+
+`cirinhex/2` (`1 + 2/sqrt 3`, submission 17594) is the model for any case whose container is a
+regular polygon: the six half-planes of `RegularPolygon 6 s` have normals `n_i = (cos i pi/3,
+sin i pi/3)` at `s sqrt(3)/2`, so a centre is one inside every side, which erodes the hexagon to a
+similar hexagon of side `s - 2/sqrt(3)`, and the diameter of that hexagon is what the two centres
+must fit into.
+
+Lean notes, all of them expensive to rediscover:
+
+* **`set` the centres first.** `hex_six (P.inside 0)` states inequalities about `a 0` where the
+  packing gives `((P.embeddings 0) 0).ofLp 0`; `linarith` treats them as different atoms. Do
+  `set a : ℝ² := P.embeddings 0 0` and then `rw [dist_sq_eq, ← ha, ← hb]` on the separation.
+* **Never `fin_cases` a `Fin` index that has to match a trig lemma.** `fin_cases` leaves
+  `↑↑⟨1, ⋯⟩` while a lemma stated as `Real.cos (2 * Real.pi * ((1 : Fin 6) : ℝ) / 6)` has `↑↑1`, and
+  the rewrite silently does not fire. Instead prove the disjunction `i = 0 ∨ … ∨ i = 5` by
+  `fin_cases i <;> simp` and `rw [h1, hexc1, hexs1]`, which substitutes the literal the lemma uses.
+* **Twelve trig values** at `2 pi i / 6`: `have harg : 2 * Real.pi * ((k : Fin 6) : ℝ) / 6 = <nice>`
+  by `norm_num` (kills the `Fin` coercion) then `ring_nf` (the identity in `pi`), then
+  `Real.cos_pi_div_three`, `Real.cos_pi_sub`, `Real.cos_neg`, `Real.two_pi_sub`, `Real.cos_pi`.
+  `push_cast` does not remove `↑↑k`; `norm_num; ring_nf` does.
+* **Dividing by an irrational**: `nlinarith` cannot go from `sqrt 3 / 2 <= s * sqrt 3 / 2 - 1` to
+  `1 + 2/sqrt 3 <= s`. Rewrite the goal to `(sqrt 3 + 2) / sqrt 3 <= s` with `field_simp` and then
+  `rw [div_le_iff₀ r3pos]`.
+* **A `fun` in a structure literal swallows the next field.** `embeddings := fun i => …` followed by
+  `disjoint := …` parses as one term; parenthesise every `fun`, or use `refine ⟨⟨f, ?_, ?_⟩⟩`.
+
 ## The domino row bound (proved and deposited)
 
 For `n` unit circles in a `Domino side` the centres lie in `[1, 2s−1] × [1, s−1]`, and any two are
