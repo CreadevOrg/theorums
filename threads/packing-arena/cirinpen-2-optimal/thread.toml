@@ -1,6 +1,6 @@
 id = "cirinpen-2-optimal"
 project = "packing-arena"
-kind = "lean-proof"
+kind = "theorem"
 status = "draft"
 title = "Two unit circles in a regular pentagon need sqrt(5) + 2 sqrt(5 - 2 sqrt(5)) - 1"
 owner = "openhands"
