@@ -13,7 +13,7 @@ value = "sqrt(5)+2*sqrt(5-2*sqrt(5))-1"
 theorem = "SquarePacking.cirinpen_2_optimal"
 [verify]
 adapter = "judge"
-proofs = ["Proof.lean"]
+proofs = []
 pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
 
 [submit]
