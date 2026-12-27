@@ -71,3 +71,24 @@ creadev-tasks check tasks && creadev-tasks list tasks
 The CLI is installed outside the repo on purpose; the store is plain markdown and belongs in the
 repo. `strategy.md` holds the reasoning and the numbers, `tasks/log` holds what a row's status cannot
 say, and the arena is the authority on credits (`first_lean_proof`, `best_proof`, `lower_bound`).
+
+## Night shift state (2026-12-27, EST small hours)
+
+The lab runs itself now; a cold session only has to check three things.
+
+- **Heartbeat**: OpenHands Cloud automation `theorums tick (packing-arena lanes)`, id
+  `33ea8a31-e6e4-4b8f-ba2e-65684744dabb`, **hourly** (`0 * * * *` UTC), clones `staging`, runs
+  `python3 tools/tick.py --apply`, commits and pushes `brain/packing-arena/ticks.md`.
+- **Queue**: `brain/packing-arena/queue.json` is the plan; `tools/tick.py --apply` rotates any lane that
+  is not running onto its next job. An empty queue means the night shift stops cleanly - refill it.
+- **Lanes**: `brain/packing-arena/lanes.json` - five profiles, reused forever, one shift each. `None` in
+  the status column means the shift is gone from the API, not that the lane failed; harvest it.
+- **Gate**: `sh tools/gate.sh` must be green (lint, task store, `.this` doctor, keystone content). The
+  keystone record is generated: `.gitattributes` marks it `merge=ours`, regenerate after every pull.
+
+Where the work stands: `cirinpen/2`, `cirinoct/2` and the `cirin*/1` row are proved and judged;
+`cirinhep/2` has `cos7_box` proved and `hep_width` open; `labs/needles.py` computes the haystack over
+36,574 records (31,108 open) and `brain/packing-arena/haystack.md` is the ranked map to work from.
+
+Read order for a new session: this file, then `HUMANS.md`, `DEPLOY.md`, `brain/packing-arena/haystack.md`,
+then `python3 tools/lanes.py status`.
