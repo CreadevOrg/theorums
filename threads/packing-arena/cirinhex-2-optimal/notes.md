@@ -1,16 +1,7 @@
 # Two unit circles in a regular hexagon need side 1 + 2/sqrt(3)
 
-Status: draft. Argument complete on paper and checked numerically. In Lean the whole file
-`/workspace/build/hex_wip.lean` compiles except two places, both on the arrangement half:
-
-* `hex_bound`, `hex_support`, the twelve trig values, `hex_erode` (a centre is one inside every
-  side) and `hex_six` (the six sides with the margin taken off) all check;
-* `disk_in_hex` reduces to six branches, one per side, and the branches do not close: after
-  `fin_cases` the goal's argument prints as `Real.pi * (↑1 * (2 * 6⁻¹))` while the lemmas state
-  `2 * Real.pi * ↑1 / 6`, so `simp only [hexc1, hexs1]` does not fire — state the trig lemmas in
-  the normalised shape, or normalise the goal with `norm_num` before rewriting;
-* the lower bound's last `nlinarith` (`s >= 1 + 2/sqrt 3` from `0 <= X` and `3/4 <= X^2`,
-  `X = s sqrt 3 / 2 - 1`) also needs the explicit step `X >= sqrt 3 / 2`.
+Status: proved. `Proof.lean` has no `sorry` and `#print axioms SquarePacking.cirinhex_2_optimal`
+gives `[propext, Classical.choice, Quot.sound]`.
 
 ## The arrangement
 
@@ -53,3 +44,28 @@ At `s = 1 + 2/sqrt(3)` the two centres sit exactly `1` from the two binding side
 `[2.73, 2.73, 1.87, 1.0, 1.0, 1.87]` over the six sides) and exactly `2` apart, and
 `2s - 4/sqrt(3) = 2` exactly. The ratio `|d| / ((2/sqrt(3)) max_i n_i . d)` peaks at `sqrt(3)/2`,
 attained when `d` points at a vertex.
+
+## In Lean
+
+`Proof.lean` keeps the head of the challenge and the helpers that do not mention a container
+(`pt`, `dist_sq_eq`, `image_circle_one`, `coord_abs_le_dist`, `centres_apart`, `shift_disjoint`), then
+
+* `hex_bound`, the six-sided heart: the six bounds on `d` give `d_x^2 + d_y^2 <= (4/3) h^2`. Four
+  sign cases (the hypothesis set is symmetric under `d_x -> -d_x` and `d_y -> -d_y`) and, inside
+  each, the split `3 d_y^2 <= d_x^2`: whichever of the three forms is largest is at least
+  `sqrt(3)/2 |d|`;
+* twelve trig values at `2 pi i / 6`, each `norm_num` to reduce the `Fin` coercion and `ring_nf` for
+  the identity in `pi`;
+* `hex_erode`: every centre is one inside every side. The point `c + t n_i` is in the disk for
+  `t < 1`, so `n_i . c + t < b` for all `t < 1` and `le_of_forall_pos_le_add` sends `t` to one;
+* `hex_six`: the six sides with the margin taken off;
+* `cirinhex_2_lower`. One trap: `hex_six` talks about `a 0` while the packing's centres arrive as
+  `((P.embeddings 0) 0).ofLp 0`, which `linarith` will not unify, so `set a := P.embeddings 0 0`
+  first and then `rw [dist_sq_eq, ← ha, ← hb]` on the separation;
+* `disk_in_hex` and `tri2hex`: the arrangement. Enumerate the six sides with a decidable
+  disjunction `i = 0 ∨ ... ∨ i = 5` proved by `fin_cases <;> simp` and then `rw [h1, hexc1, hexs1]`,
+  not `fin_cases` alone: the latter leaves `↑↑⟨1, ⋯⟩` while the trig lemmas state `↑↑1`, and the
+  rewrites do not fire.
+
+The closing step divides by `sqrt 3`: rewrite `1 + 2/sqrt 3` as `(sqrt 3 + 2)/sqrt 3` and use
+`div_le_iff₀`, because `nlinarith` cannot divide by an irrational.
