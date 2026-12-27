@@ -242,3 +242,11 @@ Three devices worth keeping:
 record is `best.trivial = true`, so the deposit gate refuses it as `best.trivial` (the pentagon's
 outcome, for the same reason). The value of the thread is the template: this is the first odd `k`
 whose cosine has no nested-radical form, and the only non-generic input is the pinned cubic.
+
+### Branch and commit
+
+`staging`; `Proof.lean` at `bae26d9` (`bae26d97e3e2632bc593e3d1d2702ebe341788b4`), sha256
+`7dddeb0ad866cb90004c235132e58b8ba9656d8d3059f8be9cade7c4f30fb95c`, 1216 lines. Pushed without
+force (`394eb9b..fab624d`, after a rebase-pull), and the file was checked present and byte-identical
+in a clean clone of `origin/staging`. The pushed tree also carries `receipts/judge.json` and the log
+entry in `tasks/log/2026-12-27.md`.
