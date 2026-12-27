@@ -52,3 +52,19 @@
   "would the site take it" and "does it earn anything" are different questions, and the deposit gate
   (`projects/packing_arena/deposit.py`) answers both before anything is sent. Read the live record;
   a `verdict` inside the certificate is a judge receipt when the thread has none.
+* The even-gon strip constant is `4 - 2 sqrt 2` for the octagon, and it comes out of three facts
+  about `a = |dx|, b = |dy|, M = 2 rho`: `a <= M`, `b <= M`, and `a + b <= sqrt 2 M` (the larger of
+  `|dx + dy|` and `|dy - dx|` is `a + b`). Split on `b <= (sqrt 2 - 1) M`: below it the two squares
+  are `M^2 + (sqrt 2 - 1)^2 M^2`, above it `a <= sqrt 2 M - b` turns the bound into
+  `(b - (sqrt 2 - 1)M)(b - M) <= 0`, which is free. Sharp at `(M, (sqrt 2 - 1)M)`, a normal
+  direction. Same shape as the hexagon's `4/3 h^2`, one more normal.
+* An even polygon's erosion has its vertices along the *original's* normals, so the extremal pair of
+  centres are `±(rho, (sqrt 2 - 1) rho)` — no trig in the arrangement at all if you write
+  `rho = sqrt(2 + sqrt 2)/2`. The distance then collapses with `(2 + sqrt 2)(4 - 2 sqrt 2) = 4`.
+* `Mathlib` has no `tan_pi_div_eight` (it has `tan_pi_div_four`, `_three`, `_six`). Get `sqrt 2 - 1`
+  from `Real.tan_two_mul` (`Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan`) at `pi/8`:
+  `2t/(1-t^2) = 1`, so `(t+1)^2 = 2` and `t > 0` picks the root. `field_simp at h` needs
+  `1 - t^2 != 0`, which is a one-line contradiction with the same `h`.
+* `RegularPolygon k s` writes `Real.pi / ↑k`, so a support lemma stated with `Real.pi / 8` will not
+  `rw` in a goal that came straight from the membership. State it with `(8 : ℕ)` (or restate with
+  `simpa`) — `rw` matches syntactically, not up to `Nat.cast_ofNat`.

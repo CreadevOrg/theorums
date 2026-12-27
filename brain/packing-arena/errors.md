@@ -21,3 +21,13 @@
 * `abs_lt_one_of_sq_lt_one (by nlinarith ...)` picks its implicit argument from the first atom the
   tactic can close, so it silently proved `|p 0| < 1` instead of the dot product I meant. Name the
   argument when the proof is a `by nlinarith`.
+* I wrote `oct_support` from the hexagon's template with `field_simp` on
+  `s / (2(√2-1)) = s(√2+1)/2` and it split on the sign of `s`, producing a side goal that is false
+  for `s < 0`. `div_eq_iff` (denominator nonzero) plus a `calc` through `(√2-1)(√2+1) = 1` is the
+  route; `field_simp` is not safe when the numerator is a free variable it can divide by.
+* I stated the four strip bounds with `(c0+c1)/√2` and then needed `|c0 + c1| <= √2 M`, a conversion
+  that cost two `mul_div_cancel₀` dances. Keeping the raw forms `c0*(√2/2) + c1*(√2/2)` from the
+  eight `cos`/`sin` values all the way to `oct_bound`, and converting only inside it, would have been
+  one place instead of three.
+* I tried to have `nlinarith` derive `0 < √2` from `√2^2 = 2`. It cannot, and it is right: the
+  negative root is a model. `Real.sqrt_nonneg`/`Real.sqrt_pos` has to be passed, every time.
