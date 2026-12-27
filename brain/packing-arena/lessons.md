@@ -17,3 +17,21 @@
   and nothing rewrites. Open `Disjoint` with `Set.disjoint_left`.
 * Build the two centres with `Fin.cases x (fun _ => y)`, not an `if`, so `Fin.cases_zero` and
   `Fin.cases_succ` do the reductions.
+* An odd polygon needs no sector case split at all. Take the vertex direction `j` that maximises
+  `u . V j`; then `0 <= u . (V j - V (j+1))` and `0 <= u . (V j - V (j-1))` are exactly the two cone
+  conditions on the Gram coefficients of `u` over the adjacent normals. Securing that needs
+  `N (j+2) = 2 cos(2 pi/5) N (j+1) - N j` (the fifth-root recursion) and `N j + N (j+1) = 2 cos(pi/5) V j`.
+  This is why `cirinpen/2` closed without the five-sector trigonometry the plan feared.
+* `rho >= 0` is a step, not a convention: sum the polygon's constraints and use `sum_i n_i = 0`.
+  Without it the step `rho * spread <= rho * diagonal` has no reason to hold.
+* State a support bound division-free (`cos * (u . x) <= rho * (u . V)`) so every later step is
+  `linarith`; `field_simp` inside a chain of inequalities costs a rewrite per fact.
+* `nlinarith` never multiplies a hypothesis by a variable, so a fact about `C^2` cannot reach a goal
+  containing `(sqrt 5 - 1) * C^2`. `field_simp`, then `rw` the squared-root lemma, then `nlinarith`.
+  And `field_simp` normalises `2 * sqrt 5` to `sqrt 5 * 2`: state that lemma in the normalised shape.
+* `fin_cases` puts `⟨0, ⋯⟩` in the goal, which no lemma stated for `(0 : Fin n)` matches; `show` the
+  statement with the literal index first. `(j + 1) + 1 = j + 2` is not `rfl` even though
+  `(4 : Fin 5) + 1 = 0` is: one `fin_cases j <;> rfl` bridge lemma.
+* A whole environment can be rebuilt without compiling Mathlib: elan `--default-toolchain none`,
+  the arena clone at the pin, `lake exe cache get`, then `judge_lean.py --mathlib <that lean/>`.
+  Ten minutes and 7.7 GB, and the judge is reproducible on a fresh container.
