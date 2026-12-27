@@ -67,4 +67,25 @@ sides and more than one inside the rest.
 4. The arrangement and the closing algebra, as in cirinhex/2 (`div_le_iff_0` for dividing by the
    irrational).
 
-Not started in Lean yet. The value is confirmed numerically and the argument is complete.
+## Lean state (2026-12-27)
+
+`trig.lean` is checked against Lean 4 + this Mathlib: the head of the challenge, then the four
+radical facts the pentagon needs
+
+* `sq5`, `pos5`: `(sqrt 5)^2 = 5`, `0 < sqrt 5`;
+* `psin36 : sin (pi/5) = sqrt (10 - 2 sqrt 5) / 4` — Mathlib has `cos_pi_div_five` but no
+  `sin_pi_div_five`, so square, `nlinarith`, and take the positive root;
+* `pcos72 : cos (2 pi/5) = (sqrt 5 - 1) / 4` from `cos_two_mul`;
+* `psin72 : sin (2 pi/5) = sqrt (10 + 2 sqrt 5) / 4` from `sin_two_mul`.
+
+Two Lean lessons: `√(a/16) = √a/4` is not a `rw [sqrt_div_self]` (that lemma is `√(x/x) = 1`), so
+square both sides and use `Real.sqrt_sq`; and `exact` after a `rw` loses the implicit `x` of
+`Real.sqrt_sq`, so keep `rw [← hsq, Real.sqrt_sq (by …)]` on one line.
+
+Remaining: the erosion (`pent_erode`, five sides), the width bound
+(`|x - y| <= R' (max_j v_j . u - min_j v_j . u) <= 2 R' sin(2 pi/5)`, the last step being
+`(v_i - v_j) . u <= |v_i - v_j| <= 2 sin(2 pi/5)` by Cauchy-Schwarz and the diagonal of the
+pentagon being its longest chord — a finite check over ten pairs), `pent_diameter`, the arrangement
+`(rho, 1/(2 cos(pi/5)))` and `(-1/sin(2 pi/5), 0)` with
+`rho = (1 + sqrt 5)/sqrt(10 + 2 sqrt 5)`, and the closing algebra to
+`sqrt 5 + 2 sqrt(5 - 2 sqrt 5) - 1`.
