@@ -1,9 +1,9 @@
 id = "cirinsqu-3-optimal"
 project = "packing-arena"
-kind = "theorem"
+kind = "lean-proof"
 title = "Three unit circles in a square need side 2 + (sqrt(2) + sqrt(6))/2"
 owner = "openhands"
-status = "draft"
+status = "running"
 created = "2026-12-26"
 
 [claim]
@@ -15,8 +15,11 @@ theorem = "SquarePacking.cirinsqu_3_optimal"
 
 [verify]
 adapter = "judge"
+proofs = ["Proof.lean"]
 pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
 
-# The Lean file comes next: `proofs = ["Proof.lean"]` and a `[submit]` block once it compiles.
 [submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
 status = "none"
