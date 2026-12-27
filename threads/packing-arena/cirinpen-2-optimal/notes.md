@@ -250,3 +250,34 @@ The certify job's own commit (`61eb4b8`, author `theorums`) landed
 bytes here were checked identical to it. So the thread is one repository secret away from a deposit:
 `PA_KEY` in Settings > Secrets and variables > Actions, then re-run the `deposit` job. Nothing else
 is missing.
+
+(The paragraph above ends "one repository secret away from a deposit". With the gate in place
+that is no longer so: a `PA_KEY` and a re-run of the `deposit` job would be refused as
+`best.trivial`, which is the point of the gate — see below.)
+## The submission path (T002), and why this thread is still not submitted
+
+The deposit gate is `projects/packing_arena/deposit.py`; `agent_submit.py` runs it and sends only
+what it accepts. Its dry run over this thread, verbatim in `labs/t002-submit-dry-run.md`:
+
+    record   cirinpen/2 ... best = sqrt(5)+2*sqrt(5-2*sqrt(5))-1  (no proof on file, trivial)
+    cert     receipts/cirinpen-2-optimal.certificate.json: optimal cirinpen/2 ...
+    sig      verified: a run of certify.yml@main, on GitHub, for a public repo of a person
+    sha256   576900b23b9a (the file, 41974 bytes without comments)
+    judge    accepted: checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda
+    axioms   depends on axioms: [propext, Classical.choice, Quot.sound]
+    payload  contribution.json is the certificate's own case, kind and value
+    arena    check_contribution: ok (Lean proof of 41974 bytes, certified on 2026-12-27; ...)
+    arena    merge_contribution: would publish 'proof that ... is optimal by CreadevOrg'
+    REFUSED  best.trivial: an obvious construction, and nobody is credited for it; ...
+
+`#print axioms SquarePacking.cirinpen_2_optimal` is
+`[propext, Classical.choice, Quot.sound]`, and the judge accepted the proof
+(`{"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron,
+lean4lean, nanoda"}`, `receipts/judge.json`). The certificate is genuine (Sigstore, GitHub owner
+lookup included) and the arena would publish it, so the only thing that keeps it out is
+`best.trivial`: the record credits nobody for the construction, and a proof of it earns nothing.
+That is the repository's rule, not the arena's — five of the eight records that carry a
+`best.proved.lean` are `trivial` too. `submit.status` stays `not-submitted`, and nothing was sent.
+
+The gate landed on `staging` in `192f6ad` (the adapter, the live-rules checkout, the CI wiring
+and the transcript); this note is the commit after it.
