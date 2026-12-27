@@ -1,0 +1,21 @@
+id = "symbiont-mode"
+project = "mycelium-db"
+kind = "theorem"
+title = "Symbiont mode: opt-in idle-cycle foraging as the inverse of telemetry"
+owner = "openhands"
+status = "verified"
+created = "2026-12-27"
+
+[claim]
+design = "mycelium-symbiont@1"
+value = "a user can lend a bounded, idle-only share of compute to a pinned public foray on a separate compute chain; the result is a signed, bound receipt and a better shared default, never a stream of observations about the user"
+cost = "idle compute, duplicate claims under concurrency, and compute-chain bytes; no token and no transfer of user data"
+refuted_by = "opt-in too low to improve the frontier, duplicate claims costing more than a coordinator, compute-chain growth beyond the relay budget, a forged or unbound receipt passing verification, or a consent default that runs without an explicit start"
+
+[verify]
+adapter = "design"
+receipt = "receipts/check.json"
+pins = { gistory_sync = "1.3.0", gistory = "6111122", gistory_base = "fa0bbeb", mycelium = "9b8c5759", mycelium_sync = "9c00bee", protocol = "1b6a454", relay = "https://mycelium-sync.creadev.org" }
+
+[submit]
+status = "none"
