@@ -56,3 +56,22 @@ record's `conversation_url`, which is the sandbox agent-server API.
 
 Billing and concurrency: prefer five running at once; a lane's shift can be stopped and its profile
 reused the next day. Nothing here creates a new agent, so the count stays at five.
+
+## Vant per lane: not tied yet, and why
+
+The lanes are **not** wired to the parent's vant install. Each lane has its own sandbox and cannot see
+`/workspace/vant`. What they do have is better for the job: the brain is *in the repo*
+(`brain/packing-arena/`), so every lane clones it and reads identity, goals, lessons and errors without
+any vant process at all. Memory that travels with git needs no runtime to travel.
+
+A per-lane vant would add the wake/sleep discipline, a local memory store, brain branches and lineage,
+and later mesh/traveller. That is real, but it is not free: install + init + brain copy per lane per
+shift, and a second memory that can drift from `brain/`.
+
+Decision: **pilot on one lane**. `theorums-packing-1` was asked to install `vant-os` in its own
+workspace, `vant init --yes`, copy `brain/packing-arena/*.md` into `models/private/vant/`, and report
+three things: whether `vant load` lists the four files, the install+init wall time, and whether a
+per-lane brain beats reading `brain/` from the repo. No mesh, no traveller, no relay, no carriers, no
+sync, no token sharing.
+
+Promote to all five only if the pilot says the runtime earns its cost.
