@@ -1,0 +1,37 @@
+{
+ "org": "creadev",
+ "dept": "packing-arena",
+ "team": "circles",
+ "lanes": {
+  "theorums-packing-1": {
+   "profile": "5aea2a49-d1a8-4f16-b14d-d614f6d4b89e",
+   "task": "T005a",
+   "conversation": "4db2690a60064d3583fd35ef0f24db29",
+   "brief": "Lean env bring-up, then cirincir/1"
+  },
+  "theorums-packing-2": {
+   "profile": "22ca495f-664c-4ec6-98db-29d6afe88970",
+   "task": "T005b",
+   "conversation": "79af3735c9094da5943af50911597b0c",
+   "brief": "cirincross/1, cirinl/1, cirint/1, cirinhep/1"
+  },
+  "theorums-packing-3": {
+   "profile": "d2a52e1d-3f77-4f82-a365-59bfe03fbd83",
+   "task": "T006",
+   "conversation": "61683d180c9a42d4a330bc66aa209f1c",
+   "brief": "cirinpen/2: pent_width, pent_diameter, arrangement, algebra"
+  },
+  "theorums-packing-4": {
+   "profile": "08861a49-a7cb-49ac-beed-3c3e0f3dfb42",
+   "task": "T002",
+   "conversation": "cc66dac61ae44b6c89acf025079e4744",
+   "brief": "certify and submit adapters"
+  },
+  "theorums-packing-5": {
+   "profile": "6bc2e2e8-2b1e-4558-b9ea-9dbb43bd9df3",
+   "task": "T010",
+   "conversation": "019fbc2359604e6e84f3e1df1a4149b3",
+   "brief": "area-tight tier reconnaissance"
+  }
+ }
+}
