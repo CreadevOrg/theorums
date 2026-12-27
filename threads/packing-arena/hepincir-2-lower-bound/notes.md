@@ -108,3 +108,17 @@ A `lower_bound` at `r + R` beats the recorded `2.076521396572` by 5.2 % and the 
    disjoint — Mathlib has the separation theorem for disjoint convex sets; the width additivity
    along the normal is then a `Finset`/`Set` projection argument;
 4. `lowerBounds` statement, judge, deposit as `lower_bound`.
+
+## What closed, and what did not
+
+Closed: the target-selection question — this case is the needle, and the lower bound is a
+separating line plus one width lemma, with that lemma already stated in
+`../cirinhep-2-optimal/Proof.lean`. The ranking that produced this answer is `labs/needles.md`
+(5780 unflagged open cases, five candidates).
+
+Not closed: `Proof.lean` does not exist, so there is **no `#print axioms` line and no judge
+result** for this thread. Nothing was submitted (`submit.status = "none"`), and there is no
+receipt. The next session's first measurable goal is a compiling `heptagon_width` whose
+`#print axioms` is exactly `[propext, Classical.choice, Quot.sound]`.
+
+Branch `staging`, commit `b946767` (this note's sha is in `tasks/log/2026-12-27.md`).
