@@ -114,3 +114,8 @@ at the pinned judge `456059aa74a010998c5d2f521776c8af2d651a16`:
     {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
 
 Branch `staging`; nothing changed in the proof and nothing was deposited.
+**Pushed and clean-clone verified.** Branch `staging`, commit `3b779d65a3a1591503a88a2b2f2d94c7ae2e54be` (`3b779d6`),
+pushed without force after one rebase over `aafa850` (no conflict). A fresh
+`git clone --depth 1 --branch staging` at that commit carries this thread's `Proof.lean`,
+sha256 byte-identical to the bytes compiled and judged here. This note is the commit after
+`3b779d6`.
