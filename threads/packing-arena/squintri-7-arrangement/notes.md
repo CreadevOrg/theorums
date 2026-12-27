@@ -61,3 +61,21 @@ it is done and judged.
 python3 -m tools.theorums verify squintri-7-arrangement --no-sandbox
 {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda"}
 ```
+
+## T016: re-verified from a clean clone (2026-12-27)
+
+The committed `Proof.lean` was recompiled and re-judged from a fresh clone of `origin/staging`, not
+from the warm tree and not from the earlier receipt. `lake env lean` on the committed bytes is clean
+(exit 0, no error, no warning), `grep -c sorry` = 0, `grep -c native_decide` = 0, and
+
+    #print axioms SquarePacking.squintri_7_arrangement
+    -- 'SquarePacking.squintri_7_arrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py squintri 7 arrangement Proof.lean --value '4+2/sqrt(3)' --no-sandbox --mathlib lean/` at the
+pinned judge `b7dd06b055525e47f21297b41372210d041c6c44`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; the results table and task row `T018-ARENA-VFY13` landed in `f0b5e5f`, and
+`Proof.lean` is byte-identical (md5 `b7cccaf14a6651b3876b62d6b47f2f02`) in a clean `--depth 1` clone of `origin/staging` at that
+commit. No thread failed to reproduce. This note is the commit after `f0b5e5f`.

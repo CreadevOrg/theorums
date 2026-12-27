@@ -156,3 +156,21 @@ No proof changed; this is the deposit verdict for the thread, recorded where the
   clean `--depth 1` clone of `staging` at that commit carries this `Proof.lean` (md5
   `d5e132310a3d8238471e6da00fd37a9e`), the theorem exactly once, `grep -c sorry` = 0.
 
+
+## T016: re-verified from a clean clone (2026-12-27)
+
+The committed `Proof.lean` was recompiled and re-judged from a fresh clone of `origin/staging`, not
+from the warm tree and not from the earlier receipt. `lake env lean` on the committed bytes is clean
+(exit 0, no error, no warning), `grep -c sorry` = 0, `grep -c native_decide` = 0, and
+
+    #print axioms SquarePacking.cirinoct_2_optimal
+    -- 'SquarePacking.cirinoct_2_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py cirinoct 2 optimal Proof.lean --value '(sqrt(2)-1)*(2+sqrt(2+sqrt(2)))' --no-sandbox --mathlib lean/` at the
+pinned judge `b7dd06b055525e47f21297b41372210d041c6c44`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; the results table and task row `T018-ARENA-VFY13` landed in `f0b5e5f`, and
+`Proof.lean` is byte-identical (md5 `d5e132310a3d8238471e6da00fd37a9e`) in a clean `--depth 1` clone of `origin/staging` at that
+commit. No thread failed to reproduce. This note is the commit after `f0b5e5f`.

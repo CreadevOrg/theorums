@@ -81,3 +81,21 @@ No proof changed; this is the deposit verdict for the thread, recorded where the
 * **Branch and commit.** `staging` `5560ae0`; the transcript is `labs/t013-deposit-dry-run.md`. A
   clean `--depth 1` clone of `staging` at that commit carries this `Proof.lean` (md5 `9839bb35c59dca3d0066ec4a953cf02d`), the
   theorem exactly once, `grep -c sorry` = 0.
+
+## T016: re-verified from a clean clone (2026-12-27)
+
+The committed `Proof.lean` was recompiled and re-judged from a fresh clone of `origin/staging`, not
+from the warm tree and not from the earlier receipt. `lake env lean` on the committed bytes is clean
+(exit 0, no error, no warning), `grep -c sorry` = 0, `grep -c native_decide` = 0, and
+
+    #print axioms SquarePacking.cirinl_1_optimal
+    -- 'SquarePacking.cirinl_1_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py cirinl 1 optimal Proof.lean --value '(2+sqrt(2))/2' --no-sandbox --mathlib lean/` at the
+pinned judge `456059aa74a010998c5d2f521776c8af2d651a16`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; the results table and task row `T018-ARENA-VFY13` landed in `f0b5e5f`, and
+`Proof.lean` is byte-identical (md5 `9839bb35c59dca3d0066ec4a953cf02d`) in a clean `--depth 1` clone of `origin/staging` at that
+commit. No thread failed to reproduce. This note is the commit after `f0b5e5f`.

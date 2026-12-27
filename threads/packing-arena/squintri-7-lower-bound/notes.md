@@ -61,3 +61,21 @@ certify workflow, `submit.status` moved from `none` to `not-submitted`.
 `Proof.lean` repeats the measure lemmas of the taninsqu thread (`volume_square`, `volume_line`,
 `volume_tan_one`, `volume_image`) because a judged proof is a single self-contained file. When a
 third thread needs them, factor them into a shared file and have the certify workflow append it.
+
+## T016: re-verified from a clean clone (2026-12-27)
+
+The committed `Proof.lean` was recompiled and re-judged from a fresh clone of `origin/staging`, not
+from the warm tree and not from the earlier receipt. `lake env lean` on the committed bytes is clean
+(exit 0, no error, no warning), `grep -c sorry` = 0, `grep -c native_decide` = 0, and
+
+    #print axioms SquarePacking.squintri_7_lower_bound
+    -- 'SquarePacking.squintri_7_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py squintri 7 lower_bound Proof.lean --value 'sqrt(28/sqrt(3))' --no-sandbox --mathlib lean/` at the
+pinned judge `b7dd06b055525e47f21297b41372210d041c6c44`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; the results table and task row `T018-ARENA-VFY13` landed in `f0b5e5f`, and
+`Proof.lean` is byte-identical (md5 `bfd24be5aaf366e1d5fc0ff56b442984`) in a clean `--depth 1` clone of `origin/staging` at that
+commit. No thread failed to reproduce. This note is the commit after `f0b5e5f`.
