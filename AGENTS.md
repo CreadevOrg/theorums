@@ -407,6 +407,20 @@ Stop conditions, in order: (1) `#print axioms <theorem>` gives exactly
 (3) a blocker is reduced to a smaller *stated* blocker recorded in `notes.md`. "It compiles" is not a
 stop condition, and neither is a clean commit.
 
+## The vant brain (crew, memory)
+
+Brain source of truth: `brain/packing-arena/{identity,goals,lessons,errors}.md` in this repo. Vant
+lives at `/workspace/vant` (source checkout, `node bin/vant.js <cmd>`), org `creadev`, dept
+`packing-arena`, team `circles`, agents `pentagon-scribe`, `octagon-scribe`, `certifier`.
+
+**Vant refuses symlinks** in the brain (`SECURITY_SYMLINK_ATTACK`), so the brain files are copied into
+`models/private/vant/` and `models/public/packing-arena/`; copy back what was learned before you stop,
+and treat `vant sync --push` as the offsite lineage once `GITHUB_REPO` is set. `vant load` should say
+`Files: config, errors, goals, identity, lessons`.
+
+Read the four brain files at the start of a session and write them back at the end: that is what
+survives a context blowout.
+
 ## The two-piece machine
 
 `threads/packing-arena/library/sweep.lean` proves, for **any** set `S ⊆ ℝ²`,
