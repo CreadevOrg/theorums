@@ -84,3 +84,20 @@ the tree contradicts its own rules, one issue each, with the command that shows 
 The Node 20 failure is proven on Node 20.19.0 specifically; other 20.x will behave the same because
 `node:sqlite` is absent throughout. The vendored diffs assume `27125938` is the intended pin, which
 the notice and `DEPLOY.md` both state.
+
+## Session receipt
+
+- What closed: four issues filed against `dhaupin/mycelium-sync` (#10, #11, #12, #13), no fix and
+  nothing pushed to that repo; this thread, `tasks/MYC.md`, and the log entry record the hunt.
+- Gates: `python3 -m tools.theorums lint` -> 61 threads, 0 invalid; `creadev-tasks check tasks` ->
+  PASS (17 tasks, 5 open, 0 problems). `theorums check relay-break-hunt` -> exit 0 (design: 5
+  invariants, 4 refutations).
+- `#print axioms`: not applicable, no Lean file ships here. No Lean judge result either; the gate
+  verdicts are the two `npm` runs (`check`, `relay:migrate:check`) green on Node 24.22.0 and the
+  Node 20.19.0 failure in issue #12.
+- Branch and commit: `staging` at `34adef8c276830e0f203708d65cb57bc9fec8051` (`34adef8`), pushed as
+  `441e2c3..34adef8` after one rebase (conflict only in `tasks/log/2026-12-27.md`, both entries
+  kept), never force.
+- Clean-clone verified: `git clone --depth 1 --branch staging` at `34adef8` carries
+  `tasks/MYC.md`, `thread.toml`, `notes.md`, `receipts/design.json`, the row `T017-MYC-WCDSG`, and
+  all four issue refs. This note is the commit after `34adef8`.
