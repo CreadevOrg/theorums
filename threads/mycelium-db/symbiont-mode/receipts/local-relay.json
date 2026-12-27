@@ -1,0 +1,48 @@
+{
+  "corpus": "fixed-64",
+  "date": "2026-12-27",
+  "foray": "local-symbiont-e2e",
+  "grid": {
+    "base_bits": [
+      6
+    ],
+    "block": [
+      0
+    ],
+    "dim": [
+      64
+    ],
+    "fit": [
+      "per-block-center-scale"
+    ],
+    "kernel": [
+      "e8"
+    ],
+    "residual_bits": [
+      5
+    ]
+  },
+  "kind": "local-relay-e2e",
+  "mycelium": "7bed8d69",
+  "mycelium_sync": "d46763c",
+  "notes": "Local Cloudflare Pages/D1 relay; no production chain; no credential or chain id recorded.",
+  "relay": "http://127.0.0.1:8790",
+  "result": {
+    "exit": 0,
+    "published": 1,
+    "signed": true,
+    "status": {
+      "claims": 1,
+      "head": 2,
+      "receipts": 1,
+      "roster": 2
+    },
+    "units": 1,
+    "verify": {
+      "checked": 1,
+      "unsigned": 0,
+      "valid": true
+    }
+  },
+  "wrangler": "4.177.0"
+}

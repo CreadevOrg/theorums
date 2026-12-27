@@ -16,7 +16,7 @@ foray: no collection names, queries, vectors, passphrases, or usage history.
 
 ## What was implemented
 
-Pinned at `dhaupin/mycelium` `9b8c5759`:
+Pinned at `dhaupin/mycelium` `7bed8d69`:
 
 - `mycelium/gistory.py` is now a policy wrapper over the published
   `gistory-sync>=1.3.0` package. Gistory owns pairing tokens, PBKDF2, AES-GCM
@@ -37,7 +37,7 @@ Pinned at `dhaupin/mycelium` `9b8c5759`:
 - `MYCELIUM_CODE_PIN` or `MYCELIUM_GIT_COMMIT`, when set, must match the
   foray's `pins.code`.
 
-The transport and relay records are at `dhaupin/mycelium-sync` `9c00bee`
+The transport and relay records are at `dhaupin/mycelium-sync` `d46763c`
 (operator docs, separate compute chain) and `dhaupin/gistory` `6111122` (the
 Gistory-side boundary). `gistory-sync` 1.3.0 is the published Python package;
 no Rust dialect was added.
@@ -50,17 +50,21 @@ report. The targeted Python battery covers the binding failures:
 
 - a rehashed receipt with a changed `spec` is rejected;
 - empty metrics and changed pins are rejected;
+- a receipt is checked to carry no collection, query, vector, passphrase, token, or private-key field;
 - a receipt republished under another foray is rejected;
 - `search: ["flat", "exact"]` expands to two units with different shard ids;
 - a code-pin mismatch is refused;
 - the symbiont claims, runs, verifies, and publishes against a fake transport;
 - `--no-publish` runs locally without a chain.
 
-The full `mycelium` Python suite passes in the pinned worktree: 4,336 passed,
-82 skipped. The design receipt is checked by `projects/mycelium_db/design.py`;
-this is a design check, not a measured opt-in result. `mycelium-sync` runs 39
-coreforge gates and its relay typecheck/function build clean, and Gistory's
-`check-docs` passes over the new boundary page.
+The full `mycelium` Python suite passes in the pinned worktree: 4,339 passed,
+82 skipped. The local wheel includes `symbiont.py`, `forage.py`, `colony.py`,
+and `gistory.py` plus the `gistory-sync>=1.3.0` dependency. Mycelium's
+`coreforge check` runs 42 gates and its site build renders 28 routes; the
+mycelium-sync build renders its pages and compiles the relay Functions; Gistory
+typechecks and its `check-docs` passes over the new boundary page. The design
+receipt is checked by `projects/mycelium_db/design.py`; this is a design check,
+not a measured opt-in result.
 
 ## What supports the idea
 
@@ -110,6 +114,17 @@ numbers, not a relaunch under a friendlier name.
 - `gistory-sync` 1.3.0 (PyPI)
 - Gistory docs/boundary: `6111122`; base `fa0bbeb`
 - shared protocol vectors: `1b6a454`
-- Mycelium: `9b8c5759`
-- mycelium-sync: `9c00bee`
+- Mycelium: `7bed8d69`
+- mycelium-sync: `d46763c`
 - relay: `https://mycelium-sync.creadev.org`
+
+## Local end-to-end check
+
+The transport and scheduler were run together against a local `mycelium-sync`
+Pages/D1 relay at `http://127.0.0.1:8790`, using a generated compute chain and
+a signed `fixed-64` foray unit. The client printed `symbiont ran 1 unit(s)`,
+wrote one signed receipt, `forage verify --require-signature` returned
+`valid: true, checked: 1, unsigned: 0`, and `forage status` read the same chain
+back as `head: 2, roster: 2, claims: 1, receipts: 1`. The receipt is in
+`receipts/local-relay.json`; it contains no token, passphrase, signing seed, or
+chain id.
