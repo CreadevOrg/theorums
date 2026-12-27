@@ -56,11 +56,8 @@ def main(apply):
         if not lane:
             continue
         st = by.get(lane.get("conversation"), {}).get("execution_status", "none")
-        if lane.get("task") == job["id"] and st == "running":
-            lines.append("  %s %s running on %s" % (name, job["id"], lane["conversation"][:8]))
-            continue
-        if lane.get("task") != job["id"]:
-            lines.append("  %s busy with %s (%s)" % (name, lane.get("task"), st))
+        if st == "running":
+            lines.append("  %s running %s on %s" % (name, lane.get("task"), (lane.get("conversation") or "")[:8]))
             continue
         # the lane's shift for this job is not running: rotate it
         lines.append("  %s %s IDLE (%s) -> new shift" % (name, job["id"], st))

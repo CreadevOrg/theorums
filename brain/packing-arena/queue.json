@@ -7,12 +7,6 @@
    "prompt": "Task T007: prove cirinoct/2 - the regular octagon of side s holds two unit disks iff s >= 1 + sqrt(2). `library/sweep.lean` reduces it to a diameter of the rounded erosion. The octagon's normals come in opposite pairs, so the strip relaxation is valid here; Mathlib has `cos_pi_div_eight`. Compute the constant numerically first, then write Proof.lean, judge it, push."
   },
   {
-   "id": "T008",
-   "lane": "theorums-packing-3",
-   "title": "theorums-packing-3: cirinhep/2 (T008)",
-   "prompt": "Task T008: cirinhep/2, the heptagon at n = 2 with the opaque cos(pi/7) constant. Pin the constant numerically (Pari-free: python mpmath is fine) before any Lean. The heptagon has no opposite normal pairs, so use the support-function route from lane 3's pentagon work: threads/packing-arena/cirinpen-2-optimal/notes.md. Prove, judge, push."
-  },
-  {
    "id": "T009",
    "lane": "theorums-packing-2",
    "title": "theorums-packing-2: cross/L/T at n = 2 (T009)",
