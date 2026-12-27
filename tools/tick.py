@@ -16,7 +16,7 @@ from tools import lanes as L
 
 ROOT = L.ROOT
 QUEUE = os.path.join(ROOT, "brain", "packing-arena", "queue.json")
-LOG = os.path.join(ROOT, "tasks", "log")
+LOG = os.path.join(ROOT, "brain", "packing-arena", "ticks.md")
 
 
 def q_load():
@@ -74,8 +74,10 @@ def main(apply):
     ok, tail = gate()
     lines.append("  gate: %s %s" % ("green" if ok else "RED", " | ".join(tail[-2:])))
     block = "\n".join(lines) + "\n"
-    os.makedirs(LOG, exist_ok=True)
-    with open(os.path.join(LOG, "tick-%s.md" % datetime.now(timezone.utc).date()), "a") as f:
+    if not os.path.exists(LOG):
+        with open(LOG, "w") as f:
+            f.write("# ticks\n\nOperational telemetry, one block per orchestration cycle.\n\n")
+    with open(LOG, "a") as f:
         f.write(block)
     print(block)
     print("shift(s) launched:", moved, "(apply)" if apply else "(plan only)")
