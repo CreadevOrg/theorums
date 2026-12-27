@@ -1,7 +1,13 @@
 # Two unit circles in a regular hexagon need side 1 + 2/sqrt(3)
 
-Status: draft. The argument below is complete on paper and checked numerically; the Lean file is
-being written.
+Status: draft. The argument below is complete on paper and checked numerically. In Lean, so far:
+`hex_bound` (the six inequalities give `d_x^2 + d_y^2 <= (4/3) h^2`, by four sign cases and the
+split `3 d_y^2 <= d_x^2`) compiles, as does `hex_support` (`s / (2 tan(pi/6)) = s sqrt(3)/2`) and
+`hex_erode` (a centre is one inside every side, by pushing a point of the disk to the boundary).
+`hex_six` (the six explicit sides, with the trig values at `2 pi i / 6`) and the two halves of the
+theorem are still open; the working file is `/workspace/build/hex1.lean` (the handoff point: the
+`set th` in `hex_erode` makes the hypothesis and the goal disagree on `c 0` against `c.ofLp 0`, so
+`hex_erode` should be restated without `set`).
 
 The record says `1+2/sqrt(3)` with `trivial: true`, `found` absent, `proved` absent, and a carried
 lower bound credited to Graham. Its certificate puts the two centres at `(-1, 0)` and `(1, 0)` in the
