@@ -273,3 +273,9 @@ check` 42 gates, `build:verify` 29/29 pages, `update --check` up to date,
 The relay is still vendored from Gistory `v1.2.0` / `27125938`; only
 `api/health.ts` is a local fork. No credential or database id is recorded in
 this thread.
+
+Gistory closed #137 and #138 at `eda251d`: both D1 lanes call
+`scripts/normalize-cloudflare-secrets.mjs --verify`, and `npm pack --dry-run`
+includes `migrations/`, `schema.sql`, `scripts/db-migrate.mjs`, and
+`scripts/db-maintain.mjs`. Issue #136 (transport-only Python client and shared
+conformance vectors) remains open.
