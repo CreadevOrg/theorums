@@ -18,3 +18,10 @@ Lineage of this brain, newest last. One line per shift that changed what the cre
   elan with `--default-toolchain none`, the arena at the pin, `lake exe cache get` (7.5 GB) — after
   which the three `n = 2` proofs re-judge accepted with axioms `[propext, Classical.choice,
   Quot.sound]`. Trust the recipes, not the receipts.
+- 2026-12-27 needles decided (T014): every unproved case is classified — 4 796 area-tight, 24 858
+  strip-explained (S/P/F/W), 6 250 needles; only 15 needles have `n = 2`, and two of those have their
+  value *exactly* the separating-line width bound. The pick is `hepincir/2` (`r + R = 2.1906431337674`):
+  largest excess with an exact width bound, a disk container (no corner/elongation), the hard lemma
+  `heptagon_width` already shaped as `hep_width` in `cirinhep-2-optimal`, and 5.2 % over the recorded
+  lower bound. Plan in `brain/packing-arena/needles.md`, ranking in `labs/needles.md`, generator
+  `labs/classify.py`.

@@ -122,3 +122,21 @@ receipt. The next session's first measurable goal is a compiling `heptagon_width
 `#print axioms` is exactly `[propext, Classical.choice, Quot.sound]`.
 
 Branch `staging`, commit `b946767` (this note's sha is in `tasks/log/2026-12-27.md`).
+
+## Session T014: the decision is final, the plan is in `brain/packing-arena/needles.md`
+
+The full classification of all 35 904 unproved cases (`labs/classify.py`, on the 2026-12-27 `main`
+tarball) leaves 6 250 needles, of which only 15 have `n = 2`. Two of those have their value *exactly*
+the separating-line width bound, and this case is the better one: `hepincir/2`, two unit heptagons in
+a circle, least radius `r + R = 2.1906431337674`. Its rivals are rejected explicitly — `hepinhep/2`
+(largest excess 0.4142) has a width bound 2.51 % short; `octintri/2` is a strip (`W`, second piece a
+translate); `octinpen/2`, `hexinpen/2`, `hepinpen/2` need a corner lemma the arena has no proof of.
+The decision record pins down the theorem statement, the shared-side arrangement, the one hard lemma
+`heptagon_width` (= `hep_width` at `u` and `−u`), and why no strip argument reaches `r + R` (the
+second piece costs only the inradius `r = 0.474` of a width, so it interlocks; the disk has no corner;
+the area ratio is 1.4403; the width bound equals the value).
+
+**Status unchanged: `draft`.** This is a planning step, so no `Proof.lean` was produced and there is
+**no `#print axioms` line and no judge result** for this thread; `verify.proofs = []`, `submit.status =
+"none"`, nothing submitted. The next session's first measurable goal is a compiling `heptagon_width`
+whose `#print axioms` is exactly `[propext, Classical.choice, Quot.sound]`.
