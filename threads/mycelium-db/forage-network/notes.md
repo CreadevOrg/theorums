@@ -279,3 +279,42 @@ Gistory closed #137 and #138 at `eda251d`: both D1 lanes call
 includes `migrations/`, `schema.sql`, `scripts/db-migrate.mjs`, and
 `scripts/db-maintain.mjs`. Issue #136 (transport-only Python client and shared
 conformance vectors) remains open.
+
+## Re-test and coverage review (2026-12-27)
+
+The core path is exercised end to end. Unit coverage: `tests/test_forage.py`,
+`tests/test_colony.py`, and `tests/test_gistory.py` are 21 passing tests. The
+profile guard is separate but was checked before the codec run: all ten
+registered hashes match.
+
+Live relay re-test at `mycelium` `d26c93cc` (PR #287 head), `mycelium-sync`
+`d4c96de5`, Gistory `eda251d`, Coreforge `1.11.0`:
+
+- Two devices joined the same `smoke-*` chain; the status view saw both.
+- Each device claimed one shard; the claims were different.
+- Device A ran only its claimed shard, signed the receipt, and
+  `forage verify --require-signature` passed.
+- `forage publish <foray-root>` pushed one receipt; device B's status saw one
+  receipt and two claims.
+
+The first live publish failed: `forage publish <root>` globbed
+`<root>/*.json`, picked up the foray manifest at `<root>/foray.json`, and
+reported `receipt hash does not match its body`. `load_receipts` now selects
+`<root>/receipts/` when present and requires the receipt schema; passing the
+receipts directory still works. Regression tests cover both the loader and the
+CLI publish path. Fixed in `dhaupin/mycelium#287`.
+
+Coverage that is still deliberately open:
+
+- `/network`: the authenticated colony view and the public aggregate board are
+  specified but not built.
+- Duplicate-claim rate and the coordinator trigger are unmeasured. Claims are
+  at-least-once by design; a repeated claim on one device can do duplicate work
+  because the relay excludes a device's own blobs on pull and the CLI does not
+  cache its own live leases locally.
+- The relay cap, retention window, and large-colony behaviour are not tested at
+  scale.
+- The live checks are smoke tests, not a soak or a forged-receipt test.
+
+The smoke is recorded in `receipts/live-2026-12-27.json`; it contains no token,
+passphrase, signing key, or ciphertext.
