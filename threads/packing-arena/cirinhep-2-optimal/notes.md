@@ -141,3 +141,104 @@ the challenge file (its own header, `Circle`, `RegularPolygon`, `Packing`, and t
 statement of `cirinhep_2_optimal` with the challenge's `sorry`) plus the pinned constants and the
 stated lemma; it carries exactly one `sorry` of our own, in `hep_width`. Nothing here has been sent
 to the arena, and this case is `trivial: true` anyway.
+
+## The constant pinned numerically first (2026-12-27)
+
+Before any Lean, with `mpmath` at 50 digits:
+
+| quantity | value |
+|---|---|
+| record `best.value` `-2-4c+8c²+8s+8sc-16sc²` | `1.8532329734403149058199349641` |
+| `2 tan(pi/7) (1 + cos(pi/7)/sin(3 pi/7))` | `1.8532329734403149058199349641` |
+| difference | `-5.3e-51` |
+| `8c³ - 4c² - 4c + 1` at `c = cos(pi/7)` | `5.3e-51` |
+| `cos(pi/7)`, `sin(pi/7)`, `cos(2 pi/7)` | `0.9009688679…`, `0.4338837391…`, `0.6234898018…` |
+
+So the record's closed form *is* the generic diagonal value, and the pin is the cubic: no nested
+radical is needed anywhere.
+
+## Lean state (2026-12-27, finished)
+
+`Proof.lean` is the challenge file verbatim (its `module` header, `Circle`, `RegularPolygon`,
+`Packing`, and the challenge's own statement of `cirinhep_2_optimal`) plus `public import
+Mathlib.Tactic` and the proof. 1216 lines, no `sorry`, and
+
+    #print axioms SquarePacking.cirinhep_2_optimal
+    -- 'SquarePacking.cirinhep_2_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Judge, run in this sandbox against the pinned checker with the pinned toolchain:
+
+    python3 tools/judge_lean.py cirinhep 2 optimal <Proof.lean> --value '<record value>' \
+      --no-sandbox --mathlib lean/
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron,
+     lean4lean, nanoda", "details": ""}
+
+The pinned data snapshot (`b7dd06b0`) predates `cirinhep/2`, so the judge refuses to pick the value
+from its own copy — hence `--value`, read from the live record `data/records/cirinhep/2.json` at
+`main` (`best.value` is exactly the string above, `best.trivial = true`, `best.proved = null`).
+The receipt is `receipts/judge.json`.
+
+### What closed, and how
+
+`hep_width` is proved, and the route is the pentagon's, with one structural change: the normals and
+vertex directions are indexed by **integers** (`Nz m = dir (2 pi m / 7)`, `Vz m = dir (2 pi m / 7 +
+pi / 7)`) and the `Fin 7` versions are the integer ones unfolded once (`Nvec_succ`,
+`Nvec_add_two`, `Nvec_sub_one`, each `fin_cases` plus `Nz_period`). That makes the two recursions
+
+    Nz_step      : Nz (m + 2) = 2 cos (2 pi / 7) • Nz (m + 1) - Nz m
+    Nz_step_back : Nz (m - 1) = 2 cos (2 pi / 7) • Nz m - Nz (m + 1)
+
+plain algebra on `ℤ`, with no `Fin` wraparound to case split — this is the part that was open.
+
+Everything else follows from five lemmas about the single function `dir θ = (cos θ, sin θ)`:
+`dir_period`, `dir_add` (the bisector formula, from `Real.cos_add_cos` / `Real.sin_add_sin`),
+`dir_step` (the recursion, from `Real.cos_add` / `Real.cos_sub`), `dir_dot` (`cos (a - b)`) and
+`dir_det` (`sin (b - a)`). No heptagon index is ever evaluated by hand.
+
+Three devices worth keeping:
+
+* **`rho >= 0` from three constraints**, not from `sum_i n_i = 0` and not from a sum over `Fin 7`:
+  sides `3` and `4` have `cos (6 pi / 7) = cos (8 pi / 7) = -cos (pi / 7)` and opposite sines, so
+  adding them gives `-cos (pi / 7) * x 0 <= rho`, which together with `x 0 <= rho` (side `0`) gives
+  `0 <= rho (1 + cos (pi / 7))`. That replaced the pentagon's `Nvec_sum` entirely.
+* **The diagonal bound without a 49-case pair enumeration**: for `a, b` unit, the hypothesis needed
+  is `cos (6 pi / 7) <= cos (a - b)`, which for the seven vertex directions is
+  `cos (2 pi t / 7) >= cos (6 pi / 7)` with `t = |p - q| <= 6`. `cos_seven_step` proves that for
+  every `t : ℕ` with `t <= 6` by `by_cases t <= 3` and, in the other case, the complementary step
+  `7 - t <= 3` together with `Real.cos_two_pi_sub` — 7 cases, not 49.
+* **The arrangement**, at the ends of the longest diagonal of the eroded heptagon:
+  `cen0 = (R cos (pi / 7), R sin (pi / 7))` and `cen1 = (-R, 0)` with `R = 1 / sin (3 pi / 7)`.
+  `cen0` is tight on sides `0` and `1`, `cen1` on sides `3` and `4`; `dist cen0 cen1 = 2` follows
+  from `sin² (3 pi / 7) = (1 + cos (pi / 7)) / 2`. The seven side checks for `cen0` are the seven odd
+  multiples of `pi / 7` (`cos_odd_pi_div_seven`, 7 branches), those for `cen1` are `cos_seven_step`.
+
+### Lean edges, all new
+
+* `simp only [dir, pt_zero, …]` does **not** reduce `(pt a b) ⟨0, ⋯⟩`; full `simp [dir, pt, …]`
+  does. Every coordinate proof here is `ext k; fin_cases k; simp [dir, pt, <trig lemma>]`.
+* `Real.cos_le_cos_of_nonneg_of_le_pi (hx : 0 ≤ x) (hy : y ≤ π) (hxy : x ≤ y) : cos y ≤ cos x` is
+  the *decreasing* direction: to get `cos (6 pi / 7) <= cos |d|` the instantiation is `x = |d|`,
+  `y = 6 pi / 7` (with `|d| <= 6 pi / 7`), not the other way round.
+* `Real.cos_two_mul'` in this Mathlib is `cos (2x) = cos x ^ 2 - sin x ^ 2`, not `1 - 2 sin ^ 2 x`.
+* `le_or_lt` is not in scope from these imports; `by_cases` works everywhere.
+* `nlinarith` will not turn `3 s - 4 s ^ 3 = s (4 c ^ 2 - 1)` out of `c ^ 2 + s ^ 2 = 1`: it needs
+  the product as a hint, `have : s * (c ^ 2 + s ^ 2) = s`.
+* A statement about an angle has to use the cast shape the goal has: after `Nvec`, `Nz`, `dir`
+  unfold, the index arrives as three casts (`Fin → ℕ → ℤ → ℝ`), so a `show ... = ...` in those
+  terms will not match; a bridging lemma `Vvec_angle`, stated with `((j : ℕ) : ℝ)`, is what makes
+  the `rw` fire.
+* `field_simp` closes `y / y = 1` only if the non-vanishing is in context or is `inv_mul_cancel₀`;
+  for `R7 * sin (3 pi / 7) = 1` write `rw [R7, one_div, inv_mul_cancel₀ (ne_of_gt sin3_pos)]`.
+* The closing identity, cleared by `c * (4 c ^ 2 - 1)`, is
+  `c (4c²-1) E - (2 s (4c²-1) + 2 c) = (8c³-4c²-4c+1) * (-8c²s + 4c² + 2s)` — a `ring` identity
+  times the cubic, exactly as the notes predicted; then `field_simp` finishes the division.
+* `change dot (Nvec k) cen0 + 1 <= …` after `fin_cases i` on `Fin 2`: `cen 0` is `![cen0, cen1] 0`
+  and `cen_zero` is stated for the literal `0`, which `fin_cases` does not produce.
+
+### Status
+
+`kind = "lean-proof"`, `status = "verified"`, `verify.proofs = ["Proof.lean"]`,
+`verify.receipt = "receipts/judge.json"`, `submit.status = "none"` — and it stays that way: the
+record is `best.trivial = true`, so the deposit gate refuses it as `best.trivial` (the pentagon's
+outcome, for the same reason). The value of the thread is the template: this is the first odd `k`
+whose cosine has no nested-radical form, and the only non-generic input is the pinned cubic.
