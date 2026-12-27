@@ -89,3 +89,21 @@ apart is at most `2 sin(2 pi/5)` because `(v_i - v_j) . u <= |v_i - v_j| <= 2 si
 (Cauchy-Schwarz, then the pentagon's longest chord is its diagonal). Two Lean jobs remain for it:
 `x in P` implies `u . x <= R' * max_j (v_j . u)` (via the cone of adjacent normals), and the finite
 check over the ten vertex pairs.
+
+## The plan after the generic machine
+
+`library/sweep.lean` proves `Nonempty (Packing 2 (Circle 1) S) <-> exists x y in erode S, 2 <= dist x y`
+for **any** `S`. So `cirinpen/2` no longer needs any packing bookkeeping: it needs the diameter of the
+eroded pentagon. The remaining Lean jobs, in order:
+
+1. `pent_width`: for unit `u` and `x` in the eroded pentagon, `u . x <= R' * (max_j u . (v_j))` where
+   `R' = rho / cos 36`; the cone-of-adjacent-normals argument, five sectors.
+2. `pent_diameter`: `dist x y <= 2 * R' * sin (2 pi / 5)` from the spread bound
+   `(v_i - v_j) . u <= |v_i - v_j| <= 2 sin (2 pi / 5)`.
+3. the arrangement at `(rho, 1/(2 cos (pi/5)))` and `(-1/sin (2 pi/5), 0)`, `rho = (1 + sqrt 5) / sqrt (10 + 2 sqrt 5)`,
+   each one inside two sides and more than one inside the rest (verified numerically);
+4. the closing algebra to `sqrt 5 + 2 * sqrt (5 - 2 * sqrt 5) - 1`.
+
+Note that steps 1 and 2 are exactly the `pent_width`/`pent_diameter` pair, so a single support-function
+lemma serves every regular polygon whose `k` is odd, and the heptagon reuses it with `cos (pi/7)`
+carried as an opaque constant.

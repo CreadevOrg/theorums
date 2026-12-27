@@ -62,3 +62,35 @@ the sanity check on the arena's own values.
 arena's values there are decimals, i.e. numerical conjectures (`1.803169100047`, `2.287509484142`, …).
 Nailing any one of those is a real-world result, not an arena point. It needs the exact algebraic form
 found first, then a computer-assisted bound, and it is the one programme here that can fail honestly.
+
+## Field notes, 2026-12-27 (later)
+
+**The two-piece machine is proved** (`library/sweep.lean`): two unit disks fit in any `S` iff two
+points of the rounded erosion are two apart. Everything below is a diameter, not a packing.
+
+**The `cirin*/1` row is the cheap tier — five unproved cases, all inradius computations:**
+`cirincir/1 = 1`, `cirincross/1 = sqrt 2`, `cirinl/1 = (2 + sqrt 2)/2`, `cirint/1 = 8/5`,
+`cirinhep/1` (the inradius of the heptagon in sin(pi/7) form). Each is "the disk at the centre fits
+iff `r >= 1`" plus one inward-containment estimate, and `polygon_erode` already does the second half
+for polygons. Cheapest real deposits on the board.
+
+**The cross, L-tromino and T-tetromino at `n = 2` (value 2) are not trivial after all.** I expected a
+width argument; the width is not what binds:
+
+* a *single* unit disk already fits in a cross of side `sqrt 2`, not 2, because the disk centred at
+  the origin only needs `|x| < s/2 or |y| < s/2` pointwise, and its diagonal reaches `1/sqrt 2`;
+* for `s >= 2` the erosion is easy: every point of a disk centred on the axis with `|y| <= ...`
+  stays inside the horizontal strip `|y| < s/2`, so the erosion contains the segment
+  `|x| < 3s/2 - 1, y = 0` and its mirror, giving diameter `3s - 2 >= 4` at `s = 2`. So the upper
+  bound (two disks do fit at 2) is cheap;
+* the *lower* bound (`s < 2` admits no two disks) is the work: for `s < 2` no disk lies in either
+  strip, so the erosion is a small rounded body, and the proof needs the four diagonal clauses
+  "`c_x +- 1/sqrt 2 < s/2 or c_y +- 1/sqrt 2 < s/2`" to bound the erosion's diameter below two.
+
+So the cross/L/T cases need one lemma each — call it the diagonal-clause lemma — and it is the honest
+novel content there, not bookkeeping.
+
+**`triinsqu` check:** the arena's `5..15` values are decimals, `trivial: none`. Friedman's page says
+no optimality proof is known in that range, so the arena is quoting a conjectured optimum; a proof of
+any one of them has to first identify the exact algebraic value, which suggests `4..15` are not
+algebraic in a small field and the honest route is a certified numerical bound rather than `IsLeast`.
