@@ -54,6 +54,12 @@ record's `conversation_url`, which is the sandbox agent-server API.
 | theorums-packing-4 | cc66dac61ae44b6c89acf025079e4744 | running |
 | theorums-packing-5 | 019fbc2359604e6e84f3e1df1a4149b3 | running |
 
+**The push mandate (learned the hard way).** Two lanes proved theorems tonight and both were stranded in
+their sandboxes, because a finished conversation does not hand you its worktree. Every brief must end
+with: green lint, `creadev-tasks check tasks`, then `git push origin staging` (rebase-pull on refusal,
+never force-push, fall back to an `agent-openhands/<slug>` branch), and a clean-clone check that the
+`Proof.lean` is really in the pushed tree. A proof that is not pushed does not exist.
+
 Billing and concurrency: prefer five running at once; a lane's shift can be stopped and its profile
 reused the next day. Nothing here creates a new agent, so the count stays at five.
 
