@@ -1,7 +1,7 @@
 # Three unit circles in a square need side 2 + (sqrt(2) + sqrt(6))/2
 
-Status: draft. The argument is complete on paper and checked numerically; the Lean file is the next
-step, not written yet.
+Status: proved, certified and deposited (submission 17562). `Proof.lean` has no `sorry` and
+`#print axioms SquarePacking.cirinsqu_3_optimal` gives `[propext, Classical.choice, Quot.sound]`.
 
 ## The value
 
@@ -81,3 +81,20 @@ So `w >= c` and `s = 2 + w >= 2 + c`, which is the arrangement's value.
   monotonicity of `sin` on `[0, pi/2]`, and `sin(5 pi / 12) = (sqrt 6 + sqrt 2)/4`.
 * The arrangement: the three centres above, `disk_inside_square` from `cirinsqu-2-optimal`, and
   `circle_images_disjoint` with the pairwise distances.
+
+## In Lean
+
+`Proof.lean` keeps the shapes from the challenge, the helpers of `cirinsqu-2-optimal`, and adds
+
+* `corridor`, the box lemma: four numbers in `[0, M]`, two of them at distance two from the corner
+  and two apart, force `M >= (sqrt 2 + sqrt 6)/2`. In the form `M - sqrt(4 - M^2) >= sqrt 2` it is
+  one variable: squaring gives `M s <= 1` with `s = sqrt(4 - M^2)`, so `M^2 (4 - M^2) <= 1`, and
+  `M^2 >= 2` picks the root `2 + sqrt 3 = ((sqrt 2 + sqrt 6)/2)^2`;
+* `three_in_square`: the four extremes of the three points are attained
+  (`Finset.exists_min_image`, `Finset.exists_max_image`), four witnesses in `Fin 3` collide, and the
+  collision is either a corner of the bounding box, which is `corridor`, or a degenerate box, where
+  the three points lie on a line and each pairwise square `<= w^2` while their sum is at least `12`,
+  so `w >= 2`;
+* the arrangement, `tri3sq`, and `packing_of_centres` for the upper bound.
+
+The certify run on commit `cf8ae4d`… is the receipt named in this thread's `receipts/`.
