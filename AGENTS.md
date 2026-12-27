@@ -413,6 +413,11 @@ Brain source of truth: `brain/packing-arena/{identity,goals,lessons,errors}.md` 
 lives at `/workspace/vant` (source checkout, `node bin/vant.js <cmd>`), org `creadev`, dept
 `packing-arena`, team `circles`, agents `pentagon-scribe`, `octagon-scribe`, `certifier`.
 
+**Cloud lanes**: five reusable OpenHands Cloud agent profiles `theorums-packing-1..5`; a shift is a
+conversation started with `agent_profile_id` (never a new profile per task). Recipe, ids, and the
+standing briefs are in `brain/packing-arena/crew.md`. Vant's own agents are the local org; the cloud
+lanes are where work actually runs, each with its own sandbox.
+
 **Vant refuses symlinks** in the brain (`SECURITY_SYMLINK_ATTACK`), so the brain files are copied into
 `models/private/vant/` and `models/public/packing-arena/`; copy back what was learned before you stop,
 and treat `vant sync --push` as the offsite lineage once `GITHUB_REPO` is set. `vant load` should say
