@@ -270,3 +270,29 @@ this thread as a draft; the state below is the pushed one.
   clean `--depth 1` clone of `staging` at that commit carries this `Proof.lean` (md5
   `6531afc09643cb900a8de6e382c39454`), the theorem exactly once, `grep -c sorry` = 0.
 
+
+## T012: the pushed proof re-checked (2026-12-27)
+
+This session's task was the file's last `sorry`, `hep_width`. It was already closed: T008 (`bae26d9`)
+landed the whole case, and nothing here was re-proved. What was done instead is an independent check
+of the pushed file, in a container that had neither Lean nor the checker (elan with
+`--default-toolchain none`, `PackingArena-Verify` at `b7dd06b0`, `lake exe cache get`):
+
+    lake env lean Proof.lean                        -- no error, no warning
+    #print axioms SquarePacking.hep_width           -- [propext, Classical.choice, Quot.sound]
+    #print axioms SquarePacking.cirinhep_2_optimal  -- [propext, Classical.choice, Quot.sound]
+
+    tools/judge_lean.py cirinhep 2 optimal Proof.lean --value '<record value>' \
+      --no-sandbox --mathlib lean/
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron,
+     lean4lean, nanoda", "details": ""}
+
+`Proof.lean` sha256 `7dddeb0ad866cb90004c235132e58b8ba9656d8d3059f8be9cade7c4f30fb95c`, 1216 lines,
+no `sorry`. `T008-ARENA-H5Q2Z` is `done`.
+
+One number to keep for any lane that reuses the *raw* `Vvec = Nvec j + Nvec (j+1)` — of length
+`2 cos(pi/7)` — instead of the normalised `Vvec` this file defines (`NV : Nvec j + Nvec (j+1)
+= 2 cos(pi/7) • Vvec j`): the support bound then needs the constant `1 + cos(2 pi/7) = 2 cos^2(pi/7)`
+on the left, not `cos(pi/7)`. With `cos(pi/7)` the diameter step gives only
+`rho >= 1/(2 sin(3 pi/7)) = 0.5129`, short of the `0.9241` the record needs. The `hepincir/2` lower
+bound, which wants the heptagon's own width, is the place that would meet this.
