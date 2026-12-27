@@ -378,6 +378,35 @@ blow the simplex past the heartbeat limit; make a lemma's numeric binders explic
 (`lemma corridor (M b1 b2 c1 c2 : ℝ)`) or a positional call is read as hypotheses; `fin_cases` under
 `<;> first | ...` picks the wrong branch, while explicit `·` bullets per branch do not.
 
+## The two-piece machine
+
+`threads/packing-arena/library/sweep.lean` proves, for **any** set `S ⊆ ℝ²`,
+
+`Nonempty (Packing 2 (Circle 1) S) ↔ ∃ x y, x ∈ erode S ∧ y ∈ erode S ∧ 2 ≤ dist x y`
+
+where `erode S = {x | ∀ p, dist p x < 1 → p ∈ S}`. No convexity is used, so it applies to the cross,
+the L-tromino and the T-tetromino as well as to the polygons. Every `cirin*/2` case is then a
+diameter computation on the erosion, and the packing bookkeeping (disjointness, containment, the
+arbitrary-isometry-to-translation conversion) is done once and for all.
+
+Lean notes from building it, all cheap now and expensive later:
+
+* from a packing, the centres arrive as `(P.embeddings i) 0` under an *arbitrary* isometry, so
+  `isometry_image_circle_one` (an isometry sends `Circle 1` to the open unit disk about its image of
+  the origin) is what bridges to `addRight`; `rw [image_circle_one] at hq` then `rw
+  [isometry_image_circle_one]` is the working order;
+* `P.disjoint (by decide : (0 : Fin 2) ≠ 1)` has to be given an explicit type, otherwise it stays a
+  beta-redex and no rewrite fires;
+* `Disjoint` on sets is best opened with `rw [Set.disjoint_left]`, not with
+  `Set.disjoint_iff_inter_eq_empty` plus `Set.eq_empty_iff_forall_not_mem` (the latter is not the
+  current name);
+* `Circle 1` membership simplifies with `simpa only [Circle, Set.mem_ofPred_eq, NNReal.coe_one,
+  one_pow]`, because the radius is a `ℝ≥0` and appears squared;
+* to compare squares of distances, `rw [div_pow, dist_sq_eq, dist_sq_eq]` rewrites the *inner*
+  distance too; `rw [dist_sq_eq]` twice does not, since the second occurrence is not squared;
+* build the two centres with `Fin.cases x (fun _ => y)` rather than an `if`, so that `Fin.cases_zero`
+  and `Fin.cases_succ` discharge the reductions instead of `if_pos`/`if_neg` case splits.
+
 ## Regular polygons: erosion and the six normals
 
 `cirinhex/2` (`1 + 2/sqrt 3`, submission 17594) is the model for any case whose container is a
