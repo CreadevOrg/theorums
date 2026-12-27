@@ -1,0 +1,45 @@
+{
+  "schema": "mycelium-lane-design@1",
+  "claim": "Official pools are public, data-only selections of pinned forays. '*' combines every pool. A symbiont runs them locally by default, without a pool token or membership, and may publish the receipts to the user's own colony or any colony whose token the user holds.",
+  "invariants": [
+    "the official catalog is shipped data (mycelium-pools@1), not executable code and not a chain",
+    "a pool carries no token, passphrase, write secret, membership list, or allocation authority",
+    "the '*' selector is the catch-all and resolves to every official pool; an unknown id fails closed",
+    "a symbiont with no explicit foray defaults to '*' and to local execution; no token is required",
+    "--publish is the explicit opt-in that uses a compute chain; --no-publish forces local even when credentials exist",
+    "a colony is a Gistory chain; the relay stores ciphertext and metadata and has no pool object or scheduler",
+    "each pool's receipts live under forays/<foray>/receipts and forage verify checks every foray in the tree"
+  ],
+  "refutations": [
+    "a local pool run that requires a token or a colony join",
+    "an official catalog that carries code instead of a foray object",
+    "a '*' selector that silently omits an official pool or accepts an unknown id",
+    "a receipt published to a chain different from the one the user named",
+    "the relay scheduling a pool, decrypting a receipt, or holding pool membership",
+    "a pool definition that changes the default lane or a release constant"
+  ],
+  "prototype": {
+    "format": "mycelium-pools@1",
+    "catalog": "mycelium/data/pools/official.json",
+    "command": "mycelium forage symbiont --pool '*' --out DIR --max-units 1 --once --always",
+    "publish_command": "mycelium forage symbiont --pool '*' --out DIR --publish --relay URL",
+    "example": {
+      "default": "*",
+      "pools": [
+        {"id": "e8-64", "foray": "mycelium-official-e8-64", "corpus": "fixed-64", "units": 2},
+        {"id": "d4-64", "foray": "mycelium-official-d4-64", "corpus": "fixed-64", "units": 2},
+        {"id": "e8-128", "foray": "mycelium-official-e8-128", "corpus": "fixed-128", "units": 2},
+        {"id": "d4-128", "foray": "mycelium-official-d4-128", "corpus": "fixed-128", "units": 2}
+      ],
+      "units": 8
+    }
+  },
+  "pins": {
+    "mycelium": "627c5415",
+    "mycelium_sync": "a32ea69",
+    "gistory": "aa240ba",
+    "code_pin": "7bed8d69",
+    "schema": "mycelium-pools@1"
+  },
+  "status": "implemented and exercised locally; production publish and release remain maintainer decisions"
+}

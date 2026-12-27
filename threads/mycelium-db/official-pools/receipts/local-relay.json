@@ -1,0 +1,13 @@
+{
+  "kind": "official-pool-local-relay",
+  "date": "2026-12-27",
+  "relay": "http://127.0.0.1:8790",
+  "pool": "*",
+  "units": 3,
+  "published": 3,
+  "signed": true,
+  "verify": {"valid": true, "checked": 3, "unsigned": 0},
+  "forays": ["mycelium-official-e8-64", "mycelium-official-d4-64"],
+  "claimed": 3,
+  "notes": "Local D1 relay; no production chain; no chain id, token, passphrase, or signing seed recorded."
+}

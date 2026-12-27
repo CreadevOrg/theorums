@@ -4,7 +4,8 @@ Codec and lane discoveries for https://github.com/dhaupin/mycelium, measured on 
 arena (bytes, MSE, recall@k, latency). Threads of kind `codec-proposal` carry a data-only
 proposal (the arena refuses code in a submission) and their receipts: the arena report that
 justifies them. Threads of kind `theorem` may instead be design notes checked by
-`design.py`; they carry no payload and submit nothing.
+`design.py`; they carry no payload and submit nothing. The symbiont and
+official-pool threads are design notes; they record a boundary, not a lane.
 
 ## A thread
 

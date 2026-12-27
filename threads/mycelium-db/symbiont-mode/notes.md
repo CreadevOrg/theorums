@@ -16,7 +16,7 @@ foray: no collection names, queries, vectors, passphrases, or usage history.
 
 ## What was implemented
 
-Pinned at `dhaupin/mycelium` `7bed8d69`:
+Pinned at `dhaupin/mycelium` `627c5415`:
 
 - `mycelium/gistory.py` is now a policy wrapper over the published
   `gistory-sync>=1.3.0` package. Gistory owns pairing tokens, PBKDF2, AES-GCM
@@ -37,8 +37,8 @@ Pinned at `dhaupin/mycelium` `7bed8d69`:
 - `MYCELIUM_CODE_PIN` or `MYCELIUM_GIT_COMMIT`, when set, must match the
   foray's `pins.code`.
 
-The transport and relay records are at `dhaupin/mycelium-sync` `d46763c`
-(operator docs, separate compute chain) and `dhaupin/gistory` `6111122` (the
+The transport and relay records are at `dhaupin/mycelium-sync` `a32ea69`
+(operator docs, separate compute chain) and `dhaupin/gistory` `aa240ba` (the
 Gistory-side boundary). `gistory-sync` 1.3.0 is the published Python package;
 no Rust dialect was added.
 
@@ -57,7 +57,7 @@ report. The targeted Python battery covers the binding failures:
 - the symbiont claims, runs, verifies, and publishes against a fake transport;
 - `--no-publish` runs locally without a chain.
 
-The full `mycelium` Python suite passes in the pinned worktree: 4,339 passed,
+The full `mycelium` Python suite passes in the pinned worktree: 4,344 passed,
 82 skipped. The local wheel includes `symbiont.py`, `forage.py`, `colony.py`,
 and `gistory.py` plus the `gistory-sync>=1.3.0` dependency. Mycelium's
 `coreforge check` runs 42 gates and its site build renders 28 routes; the
@@ -112,10 +112,10 @@ numbers, not a relaunch under a friendlier name.
 ## Pins
 
 - `gistory-sync` 1.3.0 (PyPI)
-- Gistory docs/boundary: `6111122`; base `fa0bbeb`
+- Gistory docs/boundary: `aa240ba`; base `fa0bbeb`
 - shared protocol vectors: `1b6a454`
-- Mycelium: `7bed8d69`
-- mycelium-sync: `d46763c`
+- Mycelium: `627c5415`
+- mycelium-sync: `a32ea69`
 - relay: `https://mycelium-sync.creadev.org`
 
 ## Local end-to-end check

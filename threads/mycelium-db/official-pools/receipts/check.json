@@ -1,0 +1,8 @@
+{
+  "schema": "mycelium-lane-design-check@1",
+  "thread": "official-pools",
+  "status": "reproduced",
+  "invariants": 7,
+  "refutations": 6,
+  "errors": []
+}
