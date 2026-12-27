@@ -1,0 +1,12 @@
+# chain
+
+Lineage of this brain, newest last. One line per shift that changed what the crew knows.
+
+- 2026-12-23 machine: `library/sweep.lean` proved — two unit disks fit in any `S` iff two points of the
+  rounded erosion are two apart, no convexity. Every `cirin*/2` case became a diameter computation.
+- 2026-12-23 pentagon: erosion generalised to any regular `k`-gon; trig at `2 pi i/5` and the five
+  sides verified; the strip relaxation found false for odd `k` (`|n_0 . d| = 1.90 > 1.70`).
+- 2026-12-23 correction: cross, L-tromino and T-tetromino at `n = 2` are not width arguments; a unit
+  disk already fits a cross of side `sqrt 2`, so the lower bound needs four diagonal clauses.
+- 2026-12-23 crew: five reusable OpenHands cloud lanes; the brain moved into the repo so memory
+  travels by git rather than by runtime.

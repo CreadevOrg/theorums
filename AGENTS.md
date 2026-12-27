@@ -425,6 +425,16 @@ Stop conditions, in order: (1) `#print axioms <theorem>` gives exactly
 (3) a blocker is reduced to a smaller *stated* blocker recorded in `notes.md`. "It compiles" is not a
 stop condition, and neither is a clean commit.
 
+## The `.this` container (the brain's home)
+
+`.this/` at the repo root is a conformant `.this` v3.0.0 tree: `this.json` declares `tombstone` (required)
+and `brain`; `.this/private/keystone` is a **symlink** to `brain/packing-arena/`, which the spec
+endorses ("adoption costs a link"). `node <dotthis>/scripts/doctor.cjs .this` must print
+`DOCTOR: PASS (0 refusals)`. The keystone keeps the spec's four names — `identity.md`, `scope.md`,
+`guidance.md`, `chain.md` — next to vant's `goals.md`, `lessons.md`, `errors.md`, so both readers work.
+Keep the two name families in sync: `scope` is the milestone (what `goals.md` holds), `guidance` is the
+rules of engagement (what `lessons.md` + `errors.md` hold), `chain` is the lineage.
+
 ## The vant brain (crew, memory)
 
 Brain source of truth: `brain/packing-arena/{identity,goals,lessons,errors}.md` in this repo. Vant
