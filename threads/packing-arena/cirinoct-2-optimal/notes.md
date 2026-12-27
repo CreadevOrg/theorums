@@ -106,3 +106,32 @@ the run date, branch and commit.
 - Branch `staging`; the proof is in commit `7516633fa432b421851ffce7aacb38a1893d4c1f`.
 - Pushed tree verified from a clean clone at `bd20574`: `Proof.lean` md5
   `d5e132310a3d8238471e6da00fd37a9e`, and the judge accepted that clone's copy as well.
+
+
+## Independent re-verification (2026-12-27, rebuilt container)
+
+The container was rebuilt, so the proof was re-checked from scratch rather than trusting the earlier
+receipt. `elan 4.5.0` (`--default-toolchain none`), a clone of `Darkstorme697/PackingArena-Verify` at
+the pin `b7dd06b055525e47f21297b41372210d041c6c44`, and `lake exe cache get` (7.7 GB of oleans)
+reproduce the checker; `lean-toolchain` is `leanprover/lean4:v4.37.1`.
+
+- **The constant, recomputed first.** `(√2-1)(2+√(2+√2)) = 1.59379398947637`. The live record
+  `data/records/cirinoct/2.json` carries `best.value = 1.593793989477` (`trivial: true`,
+  `credits.first_lean_proof: null`), so `--value` is exact and matches the record. The task brief's
+  stated `1 + √2 = 2.4142…` is geometrically wrong: at side `1 + √2` the eroded octagon has apothem
+  `1.914` and diameter `2·1.914/cos(π/8) = 4.14`, far more than `2`, so two unit disks fit at a
+  much smaller side. At `s = (√2-1)(2+√(2+√2))` the diameter is exactly `2`. The hint was not used;
+  the geometry and the live record fix the value.
+- **Compiles, no `sorry`.** `lake env lean` on this `Proof.lean` under the pin: exit 0,
+  `grep -c sorry` = 0, one `^theorem cirinoct_2_optimal`.
+- **Axioms.** `#print axioms SquarePacking.cirinoct_2_optimal` →
+  `'SquarePacking.cirinoct_2_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+- **Judge, re-run.** `python3 tools/judge_lean.py cirinoct 2 optimal Proof.lean
+  --value "(sqrt(2)-1)*(2+sqrt(2+sqrt(2)))" --no-sandbox --mathlib <checker>/lean` returned
+  `{"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron,
+  lean4lean, nanoda", "details": ""}` — identical to `receipts/judge.json`.
+- **Checks.** `python3 -m tools.theorums lint` → 60 threads, 0 invalid; `creadev-tasks check tasks`
+  → PASS (15 tasks, 6 open, 0 problems).
+- **Branch / commit.** `staging`. `Proof.lean` is present at
+  `deb682b6dd87a8a084d649b0552fd9dc43858807` (origin/staging tip when re-verified); this note is the
+  child commit. `Proof.lean` md5 `d5e132310a3d8238471e6da00fd37a9e`.
