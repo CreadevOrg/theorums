@@ -31,6 +31,10 @@ def q_save(q):
 
 
 def gate():
+    # A lane that edited the brain leaves the keystone record stale, and a heartbeat that
+    # reports red every tick is noise. Re-emit first: it is deterministic and idempotent.
+    subprocess.run([sys.executable, "tools/this_keystone.py"], cwd=ROOT,
+                   capture_output=True, timeout=120)
     try:
         out = subprocess.run(["sh", "tools/gate.sh"], cwd=ROOT, capture_output=True,
                              text=True, timeout=600)

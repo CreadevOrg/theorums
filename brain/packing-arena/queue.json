@@ -1,22 +1,16 @@
 {
  "jobs": [
   {
-   "id": "T007",
-   "lane": "theorums-packing-1",
-   "title": "theorums-packing-1: cirinoct/2 (T007)",
-   "prompt": "Task T007: prove cirinoct/2 - the regular octagon of side s holds two unit disks iff s >= 1 + sqrt(2). `library/sweep.lean` reduces it to a diameter of the rounded erosion. The octagon's normals come in opposite pairs, so the strip relaxation is valid here; Mathlib has `cos_pi_div_eight`. Compute the constant numerically first, then write Proof.lean, judge it, push."
-  },
-  {
-   "id": "T009",
-   "lane": "theorums-packing-2",
-   "title": "theorums-packing-2: cross/L/T at n = 2 (T009)",
-   "prompt": "Task T009: cross, L-tromino and T-tetromino at n = 2, unit containers, two unit disks. Not a width argument - a unit disk already fits a cross of side sqrt 2, so the lower bound needs FOUR diagonal clauses. Compute candidate arrangements numerically per shape, state the finite conjunction, reduce each clause to an inequality in s, prove, push."
-  },
-  {
-   "id": "T011",
+   "id": "T014",
    "lane": "theorums-packing-5",
-   "title": "theorums-packing-5: triinsqu (T011)",
-   "prompt": "Task T011: triinsqu, a triangle in a square, one unit disk. Compute the minimal scale numerically, then decide whether the value is area-tight (if it is, say so and stop - it is not a needle) before writing Lean. If it is not area-tight, state the arrangement, prove the lower bound, judge, push."
+   "title": "theorums-packing-5: the next needle, decided (T014)",
+   "prompt": "Task T014: your reconnaissance is on staging. Now decide. For each remaining unproved case take the computed value and the area bound, and classify it: area-tight (no needle), strip-explained (not a needle), or needle. Then pick the single best needle and write the full plan for it: the theorem statement, the arrangement, the one hard lemma, and why no strip argument can shortcut it. Append to `brain/packing-arena/` and `tasks/log/`."
+  },
+  {
+   "id": "T015-MYC",
+   "lane": "theorums-packing-3",
+   "title": "theorums-packing-3: mycelium-sync break hunt (T015-MYC)",
+   "prompt": "Task T015-MYC: the MYC workstream, a different beast with the same shape. Repo `dhaupin/mycelium-sync` (branch main) is a self-hosted relay for Mycelium colonies. Read `AGENTS.md` first and obey it: the relay is vendored at a pinned commit, no vendored file may be edited without recording the divergence in `THIRD_PARTY_NOTICES.md` and `DEPLOY.md`, and `npm run check` plus `npm run relay:migrate:check` must pass. Your job is a break hunt, not a fix: read the code against those rules, run both checks, and report every place the repo contradicts its own AGENTS.md (a vendored drift with no notice, a check that fails, a secret-shape string, a migration that does not match schema.sql). File at most one issue per real break in `dhaupin/mycelium-sync` with the exact command and output, and put the full list in `tasks/MYC.md` here. Do not push to mycelium-sync."
   }
  ]
 }
