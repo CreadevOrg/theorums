@@ -3,8 +3,8 @@
   "thread": "residual-knee-128-lg-7r7",
   "payload": "threads/mycelium-db/residual-knee-128-lg-7r7/proposal.json",
   "repo": "/workspace/mycelium",
-  "head": "d26c93cc698a7799fa09960745c743f5f9dbc27b",
-  "pin": "d26c93cc",
+  "head": "61384e4c74aba96d40a3864ad3e97ea55fdcf738",
+  "pin": "61384e4c",
   "validator": {
     "valid": true,
     "status": "reproduced",

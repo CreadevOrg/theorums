@@ -22,7 +22,7 @@ unedited harness output, not a hand-built table.
 
 ## Method
 
-Pinned: `dhaupin/mycelium` at `d26c93cc`, code 0.5.0, harness 1, numpy 2.5.5,
+Pinned: `dhaupin/mycelium` at `61384e4c`, code 0.5.0, harness 1, numpy 2.5.5,
 scikit-learn 1.10.0. Corpus: registered `fixed-128-lg` (512 fit vectors, 128
 queries, hash `74acfcd3…`), deterministic generator, so there are no seeds to
 vary.

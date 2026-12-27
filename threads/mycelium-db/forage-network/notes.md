@@ -308,13 +308,29 @@ Coverage that is still deliberately open:
 
 - `/network`: the authenticated colony view and the public aggregate board are
   specified but not built.
-- Duplicate-claim rate and the coordinator trigger are unmeasured. Claims are
-  at-least-once by design; a repeated claim on one device can do duplicate work
-  because the relay excludes a device's own blobs on pull and the CLI does not
-  cache its own live leases locally.
+- A repeated claim on one device is now idempotent: the CLI pulls a stable
+  observer identity that includes its own live lease, and the live test claimed
+  two different shards on consecutive calls. The duplicate-claim **rate**
+  across concurrent devices and the coordinator trigger remain unmeasured.
 - The relay cap, retention window, and large-colony behaviour are not tested at
   scale.
 - The live checks are smoke tests, not a soak or a forged-receipt test.
 
+The Python pairing-token parser also now accepts the browser's
+case-insensitive `GS1-` prefix; the earlier case-sensitive parser rejected
+`gs1-...` only on the Python side. Both fixes are in `dhaupin/mycelium#287`.
+
 The smoke is recorded in `receipts/live-2026-12-27.json`; it contains no token,
 passphrase, signing key, or ciphertext.
+
+## Gistory #136
+
+Gistory accepted the shape as a sibling `gistory-python` transport package plus
+language-neutral vectors under `tests/vectors/`. I posted the implementation
+contract — exact Python surface, vector families, runners, CI matrix, and
+acceptance criteria — at
+[gistory#136 (comment)](https://github.com/dhaupin/gistory/issues/136#issuecomment-8110273409).
+The contract includes the token case-insensitivity found above, fixed payload
+tags, fixed-IV crypto vectors, fake relay responses, unknown-field preservation,
+and the rule that merge/colony semantics stay in Mycelium. No Python code is
+being added to the Gistory repo while another agent has it checked out.
