@@ -1,0 +1,21 @@
+id = "cirinhex-2-optimal"
+project = "packing-arena"
+kind = "theorem"
+title = "Two unit circles in a regular hexagon need side 1 + 2/sqrt(3)"
+owner = "openhands"
+status = "draft"
+created = "2026-12-27"
+
+[claim]
+family = "cirinhex"
+case = { piece = "circle", container = "hexagon", n = 2 }
+kind = "optimal"
+value = "1+2/sqrt(3)"
+theorem = "SquarePacking.cirinhex_2_optimal"
+
+[verify]
+adapter = "judge"
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+status = "none"
