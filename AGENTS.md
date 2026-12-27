@@ -355,6 +355,29 @@ containment step in a box.
 `1 + sqrt(2)`, so a fourth circle in a circle needs an argument about the angles. The case is
 answered on the record by a carried proof and stays out of reach of this identity.
 
+## The corner and the corridor (three pieces in a box)
+
+`cirinsqu/3` (`2 + 1/sqrt 2 + sqrt 6/2`, submission 17562) needed a different shape of argument, and
+both halves are reusable for any three pieces in a box.
+
+* **A corner.** Three points have a minimal axis-aligned bounding box whose four sides are touched,
+  so by pigeonhole one point touches two sides, and the two are adjacent. In Lean: get the four
+  extremes with `Finset.exists_min_image`/`Finset.exists_max_image` on `Finset.univ`, take the four
+  witnesses in `Fin 3`, and prove that two coincide with
+  `fin_cases i1 <;> fin_cases i2 <;> fin_cases i3 <;> fin_cases i4 <;> simp_all`. Each collision is
+  either a corner or a box of zero width or height.
+* **The corridor.** Two points in `[0, M]^2`, each at distance at least two from the corner and two
+  apart from each other, force `M >= (sqrt 2 + sqrt 6)/2`. Each coordinate of such a point is at
+  least `sqrt(4 - M^2)`, so the two points are within `sqrt 2 (M - s)` of each other with
+  `s = sqrt(4 - M^2)`: `M - s >= sqrt 2`. Squaring gives `M s <= 1`, hence `M^2 (4 - M^2) <= 1`,
+  and `M^2 >= 2` picks the root `2 + sqrt 3`. Degenerate (zero width) boxes are free: three points
+  on a line have their pairwise squares each `<= w^2` and summing to at least `12`, so `w >= 2`.
+
+Lean edges that cost time here: `set s := Real.sqrt ...` before `nlinarith`, or the `sqrt` atoms
+blow the simplex past the heartbeat limit; make a lemma's numeric binders explicit
+(`lemma corridor (M b1 b2 c1 c2 : ℝ)`) or a positional call is read as hypotheses; `fin_cases` under
+`<;> first | ...` picks the wrong branch, while explicit `·` bullets per branch do not.
+
 ## The domino row bound (proved and deposited)
 
 For `n` unit circles in a `Domino side` the centres lie in `[1, 2s−1] × [1, s−1]`, and any two are
