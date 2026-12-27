@@ -77,3 +77,5 @@ arrangement at `s = 2` (centres `(±1, 0)`, clearance `1.000000`). `lake env lea
 Judge: accepted, *checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda*.
 The live record still says `best.value` `2` with `best.trivial: true` and
 `credits.first_lean_proof` null, so nothing is submitted.
+
+Branch `staging`, commit `a2aa75b` (this note is the commit after it).
