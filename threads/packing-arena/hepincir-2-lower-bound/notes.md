@@ -140,3 +140,9 @@ the area ratio is 1.4403; the width bound equals the value).
 **no `#print axioms` line and no judge result** for this thread; `verify.proofs = []`, `submit.status =
 "none"`, nothing submitted. The next session's first measurable goal is a compiling `heptagon_width`
 whose `#print axioms` is exactly `[propext, Classical.choice, Quot.sound]`.
+
+Landed on `staging` in `692756b` (full `692756ba3549a55a4af5a9353973f562d9815115`), pushed without
+force after one rebase over the T008 heptagon push. A clean clone at that sha carries this thread's
+`{thread.toml, notes.md, statement.lean}` and `brain/packing-arena/needles.md`; it carries **no
+`Proof.lean` for this case**, so there is no `#print axioms` line and no judge result, and the thread
+stays `draft`.
