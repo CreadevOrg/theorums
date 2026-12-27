@@ -1,0 +1,25 @@
+id = "hepincir-2-lower-bound"
+project = "packing-arena"
+kind = "theorem"
+title = "Two unit heptagons in a circle need radius 1/(2 tan(pi/7)) + 1/(2 sin(pi/7))"
+owner = "openhands"
+status = "draft"
+created = "2026-12-27"
+
+[claim]
+family = "hepincir"
+case = { piece = "heptagon", container = "circle", n = 2 }
+kind = "lower_bound"
+value = "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)"
+theorem = "SquarePacking.hepincir_2_lower_bound"
+
+[verify]
+adapter = "check"
+statement = "statement.lean"
+pins = { repo = "Darkstorme697/PackingArena-Verify", record = "data/records/hepincir/2.json", read = "2026-12-27", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "none"
