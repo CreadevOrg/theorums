@@ -95,3 +95,12 @@ and `div_eq_iff` plus a `calc` with `(√2-1)(√2+1) = 1` does instead.
 
 See `receipts/judge.json` for the verdict of the pinned `tools/judge_lean.py`, and the log entry for
 the run date, branch and commit.
+
+## Report
+
+- Theorem closed: `SquarePacking.cirinoct_2_optimal`, `IsLeast` of `(√2-1)(2+√(2+√2))`.
+- `#print axioms` → `[propext, Classical.choice, Quot.sound]`.
+- Judge (`tools/judge_lean.py`, pinned checker, `--no-sandbox`, `--mathlib` the built checker):
+  `accepted: true`, "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda".
+  Verdict in `receipts/judge.json`.
+- Branch `staging`; the proof is in commit `0f99f2ed18dcbb3b970d74dc28b09e2ebcab0738`.
