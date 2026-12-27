@@ -283,7 +283,7 @@ conformance vectors) remains open.
 ## Re-test and coverage review (2026-12-27)
 
 The core path is exercised end to end. Unit coverage: `tests/test_forage.py`,
-`tests/test_colony.py`, and `tests/test_gistory.py` are 21 passing tests. The
+`tests/test_colony.py`, and `tests/test_gistory.py` are 22 passing tests. The
 profile guard is separate but was checked before the codec run: all ten
 registered hashes match.
 
