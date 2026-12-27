@@ -187,7 +187,11 @@ def cmd_verify(args):
 
 def cmd_submit(args):
     folder, manifest = next(selected([args.id]))
-    module = adapter(manifest["project"], manifest["submit"]["adapter"])
+    submit = manifest["submit"]
+    if submit.get("status") == "none":
+        print("     internal thread: nothing to deposit")
+        return 0
+    module = adapter(manifest["project"], submit["adapter"])
     dry_run = not args.send
     return module.run(folder, manifest, dry_run=dry_run)
 

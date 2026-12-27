@@ -60,3 +60,9 @@ structure Packing (n : ℕ) (s : Set ℝ²) (S : Set ℝ²) where
   /-- The images of the embeddings are all inside the larger set `S` -/
   inside : ∀ i : Fin n, embeddings i '' s ⊆ S
 
+theorem cirinhex_2_optimal :
+    IsLeast
+      {s : ℝ | Nonempty (Packing 2 (Circle 1) (RegularPolygon 6 s))} (1 + 2 / √3) := by
+  sorry
+
+end SquarePacking

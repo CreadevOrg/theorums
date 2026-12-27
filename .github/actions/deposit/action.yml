@@ -2,9 +2,12 @@ name: deposit
 description: >
   Takes the certificate a certify run left as an artifact, puts it in the thread's receipts/,
   writes the contribution payload from the certificate itself (so the value, the case and the kind
-  are the certified ones), and sends it through projects/packing_arena/agent_submit.py with the
-  account key in PA_KEY. The answer goes to receipts/submission.json and the manifest is marked
-  sent. Nothing is invented here: the adapters are the project's own.
+  are the certified ones), runs the deposit gate of projects/packing_arena/deposit.py on it, and
+  only then commits and sends it through agent_submit.py with the account key in PA_KEY. The gate
+  refuses a thread whose record needs no proof (best.fills), credits none (best.trivial), already
+  carries a Lean proof, or whose certificate is not about Proof.lean as it stands, so nothing is
+  committed for a deposit that would earn nothing. The answer goes to receipts/submission.json and
+  submit.status becomes sent. Nothing is invented here: the adapters are the project's own.
 inputs:
   thread:
     description: the thread id, its folder under threads/packing-arena/
@@ -56,6 +59,29 @@ runs:
         print("wrote %s" % payload)
         PY
 
+    - name: the arena's live rules and the record
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 projects/packing_arena/fetch_checker.py --live
+
+    - name: can this thread be deposited at all
+      shell: bash
+      env:
+        THREAD: ${{ inputs.thread }}
+      run: |
+        set -uo pipefail
+        status=0
+        python3 -m tools.theorums submit "$THREAD" > .gate.log 2>&1 || status=$?
+        cat .gate.log
+        {
+          echo "### deposit gate"
+          echo '```'
+          cat .gate.log
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+        exit $status
+
     - name: the certificate and the contribution, committed
       shell: bash
       env:
@@ -98,9 +124,6 @@ runs:
         set -euo pipefail
         folder="threads/packing-arena/$THREAD"
         taken=$(python3 -c 'import json,sys; print("yes" if "id" in json.load(open(sys.argv[1])) else "no")' "$folder/receipts/submission.json")
-        if [ "$taken" = yes ]; then
-          sed -i 's/^status = "not-submitted"$/status = "sent"/' "$folder/thread.toml"
-        fi
         git add "$folder/receipts/submission.json" "$folder/thread.toml"
         if ! git diff --cached --quiet; then
           git commit -q -m "certify $THREAD: the arena answered"

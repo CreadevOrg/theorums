@@ -581,3 +581,51 @@ decimal record value, so its lower bound is exact but the arrangement is truncat
 
 Certificates land as the artifact body itself (a sigstore bundle JSON, not a zip):
 `curl -sL -H "Authorization: Bearer $GITHUB_TOKEN" .../actions/artifacts/<id>/zip`.
+
+## The submission path: the gate before the deposit
+
+`projects/packing_arena/deposit.py` is the gate; `agent_submit.py` runs it and sends only what it
+accepts. `python3 -m tools.theorums submit <thread>` is the gate as a dry run (exit 1 on a
+refusal, one `REFUSED  …` line per reason), `--send` is the same gate and then the arena. The
+transcript of a run over every thread is `labs/t002-submit-dry-run.md`.
+
+What it refuses, in the words of the record: `best.fills` (the areas prove the value; the arena
+refuses it too), `best.trivial` (nobody is credited for an obvious construction — **this
+repository's rule, not the arena's**: the site's own `merge_contribution` would publish an
+optimality proof into a trivial record, and 5 of the 8 records with a `best.proved.lean` are
+trivial), a Lean proof already on file (compare `proof.sha256` to say "this very proof"), a
+thread not `verified` or already sent, and a certificate that is not about `Proof.lean` as it
+stands. `cirinhex/2` and `cirinpen/2` are both `trivial`, so both are refused, which is why the
+pentagon was left submission-free.
+
+Two checkouts, two purposes. The judge is pinned (`vendor/packing-arena-verify`, commit in
+`verify.pins`); the deposit rules are not — `fetch_checker.py --live` puts `main` in
+`vendor/packing-arena-main` (sparse: `packing_verify`, `tools`, `data/families.json`,
+`lean/Definitions.lean`), and the gate prefers it. The record is always read live from
+`data/records/<family>/<n>.json` at `main`; `PACKING_ARENA_DATA` is the offline override. A
+pinned data snapshot is older than some records, so never deposit from one.
+
+The arena's own decision function is importable and cheap:
+`importlib.util.spec_from_file_location` on `<checkout>/tools/add_deposit.py`, then
+`merge_contribution(record, {"id": 0, "created_at": …, "display_name": …, "confirmed_names": [],
+"payload": payload})` → `(new_record, what)` or a `Refused` with the site's wording. It wants
+`record["credits"]` with all three slots present (set the missing ones to `None`) and `best` for an
+optimality proof. This is what makes a lower bound that beats nothing by 1e-6, or a proof that
+follows from another case, fail before it is sent.
+
+The payload is rebuilt from the certificate, never from the manifest's memory of it: case, kind
+and value are the certified ones, and the result must equal the committed `contribution.json`.
+The certificate is checked against the live challenge by `certificates.statement_hash`; a
+difference means the case was restated and the proof must be certified again. `Proof.lean` is
+hashed as it stands — edit a proof after certifying and the gate says so. `statement.lean` is a
+note, not a refusal (the certificate pins the statement by hash).
+
+Judge receipts have three shapes in this repo — `{"result": {…}}` (the `judge.py` adapter),
+`{"verdict": {…}}` (some older runs), `{"Proof.lean": {…}}` — and a thread with no receipt falls
+back to the `verdict` string inside the certificate. `axioms` in a receipt must be inside
+`propext, Classical.choice, Quot.sound`. `sigstore` is optional (`pip install sigstore`); when it
+is there the gate verifies the bundle as the site does, GitHub owner lookup included.
+
+`--send` writes the receipt and sets `submit.status = "sent"`, adding `submit.receipt` if the
+manifest lacks it (lint needs it once sent). The deposit action runs the gate as a dry run
+*before* it commits the certificate, so a refused deposit leaves nothing behind.
