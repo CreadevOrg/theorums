@@ -589,6 +589,15 @@ accepts. `python3 -m tools.theorums submit <thread>` is the gate as a dry run (e
 refusal, one `REFUSED  …` line per reason), `--send` is the same gate and then the arena. The
 transcript of a run over every thread is `labs/t002-submit-dry-run.md`.
 
+`python3 -m tools.deposit <thread>…` is the same gate as a batch, and it is where the
+trivial-or-fills rule lives (`record_refusals`, imported by the gate): it reads each thread's live
+record, prints the verdict, and prints or `--write`s the payload the rest of the gate produces.
+`--judged` adds every thread with a judge receipt, `--record FILE` reads a fixture instead of the
+live record (that is how the ready path is tested: all seven judged `cirin*/1`-`cirin*/2` threads
+are `best.trivial`, so none of them produces one). Its transcript is
+`labs/t013-deposit-dry-run.md`. A refusal the record dictates is kept even when a later step
+(payload, certificate) also fails: `cirinoct/2` lost its `best.trivial` line that way before.
+
 What it refuses, in the words of the record: `best.fills` (the areas prove the value; the arena
 refuses it too), `best.trivial` (nobody is credited for an obvious construction — **this
 repository's rule, not the arena's**: the site's own `merge_contribution` would publish an

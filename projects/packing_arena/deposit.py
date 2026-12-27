@@ -34,6 +34,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from tools.deposit import record_refusals
+
 ROOT = Path(__file__).resolve().parents[2]
 RAW = "https://raw.githubusercontent.com/Darkstorme697/PackingArena-Verify/main/data/records/%s/%d.json"
 STANDARD_AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -88,12 +90,18 @@ def _add_deposit(where):
     return module
 
 
-def live_record(family, n):
+def live_record(family, n, source=None):
     """(record, where) of a case: data/records/<family>/<n>.json of the arena's main.
 
     The data snapshot of a pinned checker is older than some records, so the record is read
-    live unless PACKING_ARENA_DATA names a directory that holds records/ (work offline).
+    live unless PACKING_ARENA_DATA names a directory that holds records/ (work offline), or
+    `source` names one record file (a test of the ready path, or a pinned copy).
     """
+    if source:
+        path = Path(source)
+        if not path.is_file():
+            raise Refused("no record file %s" % path)
+        return json.loads(path.read_text()), str(path)
     data = os.environ.get("PACKING_ARENA_DATA")
     if data:
         path = Path(data) / "records" / family / ("%d.json" % n)
@@ -168,8 +176,12 @@ def would_publish(arena, record, payload, claim):
     return "publish", what
 
 
-def inspect(folder, manifest):
-    """(payload, lines, refusals): the deposit, what was found, and why it cannot go."""
+def inspect(folder, manifest, record=None, source=None):
+    """(payload, lines, refusals): the deposit, what was found, and why it cannot go.
+
+    `record` is the case's record already read; `source` names a record file to read instead of
+    the live one. Neither is needed by `theorums submit`, which reads the live record itself.
+    """
     lines, refusals = [], []
 
     def say(fmt, *args):
@@ -179,25 +191,6 @@ def inspect(folder, manifest):
         refusals.extend(reasons)
 
     thread, submit = manifest["id"], manifest["submit"]
-    if manifest["kind"] != "lean-proof":
-        return None, lines, ["%s is a %s: only a Lean proof has a certificate to deposit"
-                             % (thread, manifest["kind"])]
-    if not manifest["verify"].get("proofs"):
-        return None, lines, ["verify.proofs is empty: there is no proof to deposit"]
-    if submit.get("status") == "none":
-        return None, lines, ["the thread is internal (submit.status = none): nothing to deposit"]
-    if manifest["status"] != "verified":
-        refuse("the thread is %r, not verified" % manifest["status"])
-    sent = submission(folder, submit)
-    if sent.get("id"):
-        refuse("already sent as submission %s (%s): nothing to send"
-               % (sent["id"], sent.get("status")))
-
-    try:
-        arena = Arena()
-    except Refused as error:
-        return None, lines, error.reasons
-
     claim_doc = manifest["claim"]
     case = claim_doc.get("case") or {}
     family = claim_doc.get("family")
@@ -210,10 +203,13 @@ def inspect(folder, manifest):
     if not isinstance(value, str) or not value:
         return None, lines, ["claim.value is required"]
 
-    try:
-        record, where = live_record(family, case["n"])
-    except Refused as error:
-        return None, lines, error.reasons
+    if record is None:
+        try:
+            record, where = live_record(family, case["n"], source)
+        except Refused as error:
+            return None, lines, error.reasons
+    else:
+        where = "the record given"
     best, credits = record.get("best") or {}, record.get("credits") or {}
     proved = best.get("proved") or {}
     flags = [name for name in ("trivial", "fills") if best.get(name)]
@@ -228,28 +224,45 @@ def inspect(folder, manifest):
             % (credits.get("lower_bound") or {}).get("value", "?"))
     if record.get("case") != case:
         refuse("the record is about another case: %s" % (record.get("case"),))
+    refuse(*record_refusals(record))
 
-    if best.get("fills"):
-        refuse("best.fills: the pieces fill the container, so the areas already prove the value;"
-               " no proof is needed and none is credited")
-    if best.get("trivial"):
-        refuse("best.trivial: an obvious construction, and nobody is credited for it;"
-               " a proof of the value earns nothing")
+    stop = []
+    if manifest["kind"] != "lean-proof":
+        stop.append("%s is a %s: only a Lean proof has a certificate to deposit"
+                    % (thread, manifest["kind"]))
+    if not manifest["verify"].get("proofs"):
+        stop.append("verify.proofs is empty: there is no proof to deposit")
+    if submit.get("status") == "none":
+        stop.append("the thread is internal (submit.status = none): nothing to deposit")
+    if stop:
+        return None, lines, refusals + stop
+    if manifest["status"] != "verified":
+        refuse("the thread is %r, not verified" % manifest["status"])
+    sent = submission(folder, submit)
+    if sent.get("id"):
+        refuse("already sent as submission %s (%s): nothing to send"
+               % (sent["id"], sent.get("status")))
+
+    try:
+        arena = Arena()
+    except Refused as error:
+        return None, lines, refusals + error.reasons
+
     if best and kind == "optimal" and best.get("value") and not same_value(arena, value, best["value"]):
         refuse("the thread proves %s, and the record is now %s" % (value, best["value"]))
 
     try:
         previous = json.loads((folder / submit["payload"]).read_text())
     except (OSError, ValueError) as error:
-        return None, lines, ["no readable payload %s: %s" % (submit["payload"], error)]
+        return None, lines, refusals + ["no readable payload %s: %s" % (submit["payload"], error)]
     try:
         bundle, cert_where = certificate(folder, manifest, previous)
     except Refused as error:
-        return None, lines, error.reasons
+        return None, lines, refusals + error.reasons
     try:
         claim = arena.certificates.read(bundle)
     except arena.certificates.Invalid as error:
-        return None, lines, ["%s: %s" % (cert_where, error)]
+        return None, lines, refusals + ["%s: %s" % (cert_where, error)]
     proof, pin = claim["proof"], manifest["verify"].get("pins") or {}
     say("cert     %s: %s %s/%d %s (signed %s, bundle %.1f kB)"
         % (cert_where, claim["kind"], family, case["n"], claim["value"], claim["date"],
@@ -290,7 +303,8 @@ def inspect(folder, manifest):
     try:
         data = (folder / manifest["verify"]["proofs"][0]).read_bytes()
     except OSError as error:
-        return None, lines, ["no readable proof %s: %s" % (manifest["verify"]["proofs"][0], error)]
+        return None, lines, refusals + ["no readable proof %s: %s"
+                                        % (manifest["verify"]["proofs"][0], error)]
     digest = hashlib.sha256(data).hexdigest()
     if proof["path"] != expected:
         refuse("the certificate names %s, the thread's proof is %s" % (proof["path"], expected))

@@ -9,6 +9,11 @@ The lab's own machinery, so the next session inherits a loop instead of a habit.
 - `lanes.py launch <lane> <title> --prompt-file <f>` — one shift on an existing profile. Profiles are
   identities and are reused; a conversation is a shift and is disposable.
 - `gate.sh` — thread lint + `creadev-tasks check` + `.this` doctor + keystone content, one command.
+- `deposit.py <thread>…` — the deposit path as a dry run: the live record, the project's gate, and
+  the payload or the refusal. `record_refusals` (this repository's `best.trivial` / `best.fills`
+  rule) lives here and the gate imports it. `--judged` adds every thread with a judge receipt,
+  `--write DIR` keeps a payload, `--record FILE` reads a fixture. Nothing is sent; that is
+  `theorums submit --send`. Transcript: `labs/t013-deposit-dry-run.md`.
 - `this_keystone.py` — emit or `--verify` the `.this` keystone record for the brain.
 
 ## The operating loop

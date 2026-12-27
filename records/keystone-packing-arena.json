@@ -1,11 +1,11 @@
 {
- "id": "sha256:92e25dde390386d19ec6ccbaaf34ecdc2862f305b8db42cb21a4972ef7163d8a:keystone",
+ "id": "sha256:97e3ac6ef10bf202494e1136a490164a6cd0ceb90dca2dc321ebe4b64342e7ec:keystone",
  "kind": "keystone",
  "subject": "packing-arena",
  "producer": "theorums this_keystone.py 1",
  "at": "2026-12-23T00:00:00Z",
  "payload": {
-  "sha256": "92e25dde390386d19ec6ccbaaf34ecdc2862f305b8db42cb21a4972ef7163d8a",
+  "sha256": "97e3ac6ef10bf202494e1136a490164a6cd0ceb90dca2dc321ebe4b64342e7ec",
   "location": "private/keystone",
   "mediaType": "text/markdown"
  },
@@ -14,7 +14,7 @@
   "files": [
    {
     "path": "chain.md",
-    "sha256": "d719091d41a5fed60668a3312d4b411b906400dd073065b16d38df9a2c576a14"
+    "sha256": "737dee8d27b3ae404f998f47467ec3d14be4e7c96855376a0b6a95a0146fb65f"
    },
    {
     "path": "crew.md",
@@ -22,11 +22,11 @@
    },
    {
     "path": "errors.md",
-    "sha256": "dfb427ed397f5b586e3c7b5f14ab71d31dcb0a05f5977947b0b3426004c2edf9"
+    "sha256": "df1c7c577928193646e3ac8adb45954408aa2be769b383102b818cd866741115"
    },
    {
     "path": "goals.md",
-    "sha256": "3331f5cfa3610f90665957b13af6cd6de38985c20c88163b69b225e194577a89"
+    "sha256": "70492ed0f517fc1d07b40e7b9e17a350dcc2b0ac9ad9e47db5c386e95fe4f38a"
    },
    {
     "path": "guidance.md",
@@ -38,7 +38,11 @@
    },
    {
     "path": "lessons.md",
-    "sha256": "c3805cc46421a98a2cc2d1bd52642a8f21638cbf296bc412812a8e259b455063"
+    "sha256": "b072e896518ab845de9bdf2a726267ac33aafc68d1003a92777f08593ff0e96c"
+   },
+   {
+    "path": "needles.md",
+    "sha256": "b4b7a9008c0a688e0567d36696f22a1b4ccb0a78be32e7132264e7695e55e58d"
    },
    {
     "path": "scope.md",
