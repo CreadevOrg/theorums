@@ -10,5 +10,5 @@ Each lane is a file with its own table and its own diff. Session notes go in
 | lane | todo | in progress | blocked | done | open |
 | --- | --- | --- | --- | --- | --- |
 | ARENA | 7 | 1 | 1 | 0 | 9 |
-| CORE | 1 | 1 | 0 | 1 | 2 |
+| CORE | 1 | 1 | 0 | 2 | 2 |
 | MYC | 0 | 0 | 0 | 0 | 0 |

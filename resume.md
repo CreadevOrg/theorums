@@ -33,6 +33,14 @@ diameter + arrangement + closing algebra (plan in the thread's `notes.md`) → h
 as an opaque constant → `cirincross/2`, `cirinl/2`, `cirint/2` with the four-diagonal-clause lemma →
 area-tight bulk tier (~500 exact fillings) → `triinsqu` (needs an exact value first).
 
+## Crew
+
+Vant brain at `/workspace/vant` (source checkout, `node bin/vant.js <cmd>`). Org `creadev`, dept
+`packing-arena`, team `circles`; agents `pentagon-scribe`, `octagon-scribe` (prover) and `certifier`
+(verifier). The memory that survives a context blowout is `brain/packing-arena/`, versioned here and
+symlinked into `models/public/`. Read `identity.md`, `goals.md`, `lessons.md`, `errors.md` before
+starting work, and write back what you learned before you stop.
+
 ## Ledger
 
 `tasks/` is the store (`@creadev.org/tasks`): one lane file per workstream, `CORE.md`, `ARENA.md`,
