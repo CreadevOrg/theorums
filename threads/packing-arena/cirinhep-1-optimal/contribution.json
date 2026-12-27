@@ -1,0 +1,11 @@
+{
+ "format": "packing-arena-contribution-1",
+ "case": {
+  "piece": "circle",
+  "container": "heptagon",
+  "n": 1
+ },
+ "kind": "optimality",
+ "value": "8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+ "certificate": {}
+}

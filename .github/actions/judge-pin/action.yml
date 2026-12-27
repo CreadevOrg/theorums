@@ -1,0 +1,54 @@
+name: judge pin
+description: >
+  A certificate names the workflow that signed it, and Packing Arena accepts one identity only:
+  Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@refs/heads/main
+  (packing_verify/certificates.py, check_signature). A reusable workflow called at a commit is
+  signed under that commit, so the call cannot be pinned by commit without losing the deposit.
+  This checks the branch instead: it must still descend from the judge commit the threads pin, and
+  still carry the pinned Lean toolchain. Anything else fails before the three hours of judging.
+inputs:
+  repository:
+    description: the judge repository
+    default: Darkstorme697/PackingArena-Verify
+  commit:
+    description: the commit the threads pin (verify.pins.commit)
+    default: b7dd06b055525e47f21297b41372210d041c6c44
+  toolchain:
+    description: the toolchain the threads pin (verify.pins.toolchain)
+    default: leanprover/lean4:v4.37.1
+runs:
+  using: composite
+  steps:
+    - name: the branch descends from the pinned judge, on the pinned toolchain
+      shell: bash
+      env:
+        JUDGE: ${{ inputs.repository }}
+        PIN: ${{ inputs.commit }}
+        TOOLCHAIN: ${{ inputs.toolchain }}
+      run: |
+        set -euo pipefail
+        git init -q judge
+        git -C judge remote add origin "https://github.com/$JUDGE"
+        git -C judge fetch -q --filter=blob:none origin main:refs/remotes/origin/main
+        git -C judge fetch -q --filter=blob:none origin "$PIN" || true
+        if ! git -C judge cat-file -e "$PIN^{commit}" 2>/dev/null; then
+          echo "::error::$JUDGE has no commit $PIN: the pin in the thread manifests is gone"
+          exit 1
+        fi
+        judge=$(git -C judge rev-parse refs/remotes/origin/main)
+        if ! git -C judge merge-base --is-ancestor "$PIN" "$judge"; then
+          echo "::error::$JUDGE main ($judge) does not descend from the pinned $PIN: the judge the certificate names is not the one the threads pin. Re-pin verify.pins, or wait until the judge carries the pin again."
+          exit 1
+        fi
+        got=$(git -C judge show "$judge:lean/lean-toolchain")
+        if [ "$got" != "$TOOLCHAIN" ]; then
+          echo "::error::$JUDGE main uses $got, the threads pin $TOOLCHAIN"
+          exit 1
+        fi
+        {
+          echo "### judge"
+          echo "- repository: \`$JUDGE\`"
+          echo "- main: \`$judge\`"
+          echo "- pinned commit: \`$PIN\` (an ancestor of main)"
+          echo "- toolchain: \`$got\`"
+        } >> "$GITHUB_STEP_SUMMARY"

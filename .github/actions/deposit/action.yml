@@ -1,0 +1,115 @@
+name: deposit
+description: >
+  Takes the certificate a certify run left as an artifact, puts it in the thread's receipts/,
+  writes the contribution payload from the certificate itself (so the value, the case and the kind
+  are the certified ones), and sends it through projects/packing_arena/agent_submit.py with the
+  account key in PA_KEY. The answer goes to receipts/submission.json and the manifest is marked
+  sent. Nothing is invented here: the adapters are the project's own.
+inputs:
+  thread:
+    description: the thread id, its folder under threads/packing-arena/
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: the certificate, into the thread's receipts
+      shell: bash
+      env:
+        THREAD: ${{ inputs.thread }}
+      run: |
+        set -euo pipefail
+        folder="threads/packing-arena/$THREAD"
+        mkdir -p "$folder/receipts"
+        cp ".certificate/$THREAD.certificate.json" "$folder/receipts/$THREAD.certificate.json"
+        echo "certificate: \`$folder/receipts/$THREAD.certificate.json\`" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: the contribution, from the certificate
+      shell: bash
+      env:
+        THREAD: ${{ inputs.thread }}
+      run: |
+        set -euo pipefail
+        python3 - "$THREAD" <<'PY'
+        import base64, json, os, sys, tomllib
+        from pathlib import Path
+
+        thread = sys.argv[1]
+        folder = Path("threads/packing-arena") / thread
+        toolchain = tomllib.loads((folder / "thread.toml").read_text())["verify"]["pins"]["toolchain"]
+        bundle = json.loads((folder / "receipts" / (thread + ".certificate.json")).read_text())
+        claim = json.loads(base64.b64decode(bundle["dsseEnvelope"]["payload"]))["predicate"]
+        if claim["lean"] != toolchain:
+            sys.exit("the certificate was judged with %s, the thread pins %s" % (claim["lean"], toolchain))
+        if claim["proof"]["repository"] != os.environ["GITHUB_REPOSITORY"]:
+            sys.exit("the certificate credits %s, not this repository" % claim["proof"]["repository"])
+        if claim["proof"]["path"] != "threads/packing-arena/%s/Proof.lean" % thread:
+            sys.exit("the certificate is about %s, not this thread" % claim["proof"]["path"])
+        kind = "optimality" if claim["kind"] == "optimal" else claim["kind"]
+        payload = folder / "contribution.json"
+        previous = json.loads(payload.read_text()) if payload.is_file() else {}
+        doc = {"format": "packing-arena-contribution-1", "case": claim["case"], "kind": kind,
+               "certificate": bundle}
+        doc["value" if kind == "optimality" else "bound"] = claim["value"]
+        if "paper" in previous:
+            doc["paper"] = previous["paper"]
+        payload.write_text(json.dumps(doc, indent=1) + "\n")
+        print("wrote %s" % payload)
+        PY
+
+    - name: the certificate and the contribution, committed
+      shell: bash
+      env:
+        THREAD: ${{ inputs.thread }}
+      run: |
+        set -euo pipefail
+        folder="threads/packing-arena/$THREAD"
+        git config user.name "theorums"
+        git config user.email "theorums@users.noreply.github.com"
+        git add "$folder/receipts/$THREAD.certificate.json" "$folder/contribution.json"
+        if git diff --cached --quiet; then
+          echo "the certificate and the contribution are already in the thread"
+          exit 0
+        fi
+        git commit -q -m "certify $THREAD: the certificate and its contribution"
+        for attempt in 1 2 3; do
+          git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+        done
+        echo "::error::could not push the receipts to $GITHUB_REF_NAME"
+        exit 1
+
+    - name: the contribution, sent
+      shell: bash
+      env:
+        THREAD: ${{ inputs.thread }}
+      run: |
+        set -euo pipefail
+        if [ -z "${PA_KEY:-}" ]; then
+          echo "::error::PA_KEY is empty: add the Packing Arena account key as the repository secret PA_KEY (Settings > Secrets and variables > Actions), then re-run this job."
+          exit 1
+        fi
+        python3 -m tools.theorums submit "$THREAD" --send
+
+    - name: the answer, in the thread
+      shell: bash
+      env:
+        THREAD: ${{ inputs.thread }}
+      run: |
+        set -euo pipefail
+        folder="threads/packing-arena/$THREAD"
+        taken=$(python3 -c 'import json,sys; print("yes" if "id" in json.load(open(sys.argv[1])) else "no")' "$folder/receipts/submission.json")
+        if [ "$taken" = yes ]; then
+          sed -i 's/^status = "not-submitted"$/status = "sent"/' "$folder/thread.toml"
+        fi
+        git add "$folder/receipts/submission.json" "$folder/thread.toml"
+        if ! git diff --cached --quiet; then
+          git commit -q -m "certify $THREAD: the arena answered"
+          for attempt in 1 2 3; do
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && break
+            git pull -q --rebase origin "$GITHUB_REF_NAME"
+          done
+        fi
+        if [ "$taken" = no ]; then
+          echo "::error::the arena did not take it: $(cat "$folder/receipts/submission.json")"
+          exit 1
+        fi

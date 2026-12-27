@@ -1,0 +1,27 @@
+id = "cirinhep-1-optimal"
+project = "packing-arena"
+kind = "theorem"
+title = "cirinhep/1: the side of the smallest regular heptagon that holds one unit circle"
+owner = "openhands"
+status = "draft"
+created = "2026-12-27"
+
+[claim]
+family = "cirinhep"
+case = { piece = "circle", container = "heptagon", n = 1 }
+kind = "optimal"
+value = "8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)"
+theorem = "SquarePacking.cirinhep_1_optimal"
+
+[verify]
+adapter = "judge"
+proofs = []
+pins = { repo = "Darkstorme697/PackingArena-Verify", commit = "b7dd06b055525e47f21297b41372210d041c6c44", toolchain = "leanprover/lean4:v4.37.1" }
+
+[submit]
+adapter = "agent_submit"
+credential_env = "PA_KEY"
+public_repo = "CreadevOrg/theorums"
+status = "not-submitted"
+receipt = "receipts/submission.json"
+payload = "contribution.json"

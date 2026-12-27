@@ -107,3 +107,13 @@ eroded pentagon. The remaining Lean jobs, in order:
 Note that steps 1 and 2 are exactly the `pent_width`/`pent_diameter` pair, so a single support-function
 lemma serves every regular polygon whose `k` is odd, and the heptagon reuses it with `cos (pi/7)`
 carried as an opaque constant.
+
+## The certify path
+
+`.github/workflows/certify-cirinpen-2-optimal.yml` runs when `Proof.lean` lands in this folder:
+`judge-pin` checks that the judge branch still descends from `b7dd06b0` on Lean `v4.37.1`,
+`certify` calls `certify.yml@main` (the only identity the arena accepts a signature under), and
+`deposit` puts the certificate in `receipts/cirinpen-2-optimal.certificate.json`, writes
+`contribution.json` from the certificate and sends it with `PA_KEY`. The manifest stays
+`kind = "theorem"` with `proofs = []` until `Proof.lean` exists; the lane flips it to `lean-proof`
+in the same commit.

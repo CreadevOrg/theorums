@@ -1,0 +1,62 @@
+name: certify cirinhep-1-optimal
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging]
+    paths:
+      - threads/packing-arena/cirinhep-1-optimal/Proof.lean
+      - .github/workflows/certify-cirinhep-1-optimal.yml
+concurrency:
+  group: certify-cirinhep-1-optimal
+  cancel-in-progress: false
+jobs:
+  judge-pin:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      proof: ${{ steps.proof.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: proof
+        name: is there a proof to certify
+        run: |
+          if [ -f "threads/packing-arena/cirinhep-1-optimal/Proof.lean" ]; then
+            echo "exists=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=no" >> "$GITHUB_OUTPUT"
+            echo "no Proof.lean in threads/packing-arena/cirinhep-1-optimal: nothing to certify yet" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.proof.outputs.exists == 'yes'
+        uses: ./.github/actions/judge-pin
+  certify:
+    needs: judge-pin
+    if: needs.judge-pin.outputs.proof == 'yes'
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: cirinhep
+      n: 1
+      kind: optimal
+      proof: threads/packing-arena/cirinhep-1-optimal/Proof.lean
+  deposit:
+    needs: certify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      PA_KEY: ${{ secrets.PA_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: cirinhep-1-optimal.certificate.json
+          path: .certificate
+      - uses: ./.github/actions/deposit
+        with:
+          thread: cirinhep-1-optimal

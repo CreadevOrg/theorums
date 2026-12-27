@@ -157,6 +157,24 @@ Two deposits were declined before this, both rightly: `taninsqu/8` because the p
 container (`best.fills`), and `squareintri/7` because the record is already proved optimal and the
 bound follows from the areas alone. Read `best.fills` and `best.proved` before writing a proof.
 
+## The certificate path in CI
+
+Each thread has one workflow, `.github/workflows/certify-<id>.yml`, with three jobs. `judge-pin`
+asks first whether `Proof.lean` exists (a run with none is a green no-op), then whether the judge is
+the pinned one; `certify` is the reusable `certify.yml`; and `deposit` (`.github/actions/deposit`),
+which runs only when the certificate was signed, puts it in the thread's
+`receipts/<id>.certificate.json`, writes `contribution.json` from the certificate's own claim — so
+the value, case and kind are the certified ones — and sends it through the `agent_submit` adapter
+with `PA_KEY` from the repository secret.
+
+`uses:` must stay `certify.yml@main`. The arena's `check_signature` accepts one identity,
+`…/certify.yml@refs/heads/main`, and a reusable workflow called at a commit is signed under that
+commit, so a SHA pin buys a certificate the site refuses. The commit pin is enforced instead by
+`judge-pin`, which fails unless the judge's `main` descends from `b7dd06b0…` and still carries
+`leanprover/lean4:v4.37.1`. The pinned *data* snapshot is also older than three of the `cirin*/1`
+records (`cirincross/1`, `cirint/1`, `cirinhep/1`), so a judge at the pin would refuse those cases
+outright: read the live record, and certify with the branch.
+
 ## Two pigeonholes that carried the circle cases
 
 `cirincir/6` and `cirincir/7` (both `3`) needed the angular pigeonhole, and the way to formalise it
