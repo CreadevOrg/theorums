@@ -1,0 +1,69 @@
+{
+  "schema": "mycelium-lane-design@1",
+  "claim": "A Mycelium user can inspect local work by foray and official pool, see how much of each official pool is done, and read the colony roster with claims and receipt counts. The work and pool views are local and read-only; the device view reads a chain the caller already pulled and decrypted; the site mirrors the shipped catalog. No view writes a chain, uploads a receipt, or adds a credential.",
+  "invariants": [
+    "forage work reads a receipt directory and verifies each receipt's own hash; it does not recompute the measurement, upload anything, or use the network",
+    "forage pools --dir counts distinct shards done per official pool against the units expand_units derives from the pinned foray, and it never invents a pool",
+    "forage devices is a view over the caller's decrypted colony state; it marks this device and counts claims and receipts, but it has no write or revoke operation",
+    "the /pools page fetches only web/public/data/pools.json, which is byte-equal to the shipped mycelium/data/pools/official.json",
+    "a local work or pool view needs no token, passphrase, signing key, or relay",
+    "no view changes a default lane, a release constant, or an existing collection"
+  ],
+  "refutations": [
+    "a view that pushes to a colony, uploads a receipt, or starts a network request on the local work/pool path",
+    "a local view that demands a token or a chain",
+    "a pool progress table that omits a catalog pool or counts a shard twice",
+    "a device view that claims to revoke access, though the chain has no per-device revocation",
+    "a site catalog that drifts from the shipped catalog, or a page that uploads the viewer's receipts"
+  ],
+  "prototype": {
+    "format": "mycelium-local-views@1",
+    "example": {
+      "work": {
+        "schema": "mycelium-work@1",
+        "receipts": 1,
+        "signed": 0,
+        "forays": [
+          {
+            "pool": "e8-64",
+            "foray": "mycelium-official-e8-64",
+            "units": 1,
+            "receipts": 1,
+            "signed": 0,
+            "lanes": ["e8.v1.d64.b8.q6.r5"]
+          }
+        ]
+      },
+      "pools": {
+        "schema": "mycelium-pools@1",
+        "units": 8,
+        "done": 1,
+        "receipts": 1,
+        "pools": [
+          {"id": "e8-64", "units": 2, "done": 1, "receipts": 1, "signed": 0},
+          {"id": "d4-64", "units": 2, "done": 0, "receipts": 0, "signed": 0},
+          {"id": "e8-128", "units": 2, "done": 0, "receipts": 0, "signed": 0},
+          {"id": "d4-128", "units": 2, "done": 0, "receipts": 0, "signed": 0}
+        ]
+      },
+      "devices": {
+        "schema": "mycelium-devices@1",
+        "roster": 1,
+        "thisDevice": "5eec0dc419aa8337",
+        "devices": [
+          {"name": "laptop", "claims": 0, "receipts": 1, "this": true}
+        ]
+      }
+    }
+  },
+  "pins": {
+    "mycelium": "d6d29bda912506f51de150f76374989889c5dcaf",
+    "mycelium_sync": "a32ea69",
+    "gistory": "40faa88",
+    "pool_catalog": "mycelium/data/pools/official.json",
+    "site_catalog": "web/public/data/pools.json",
+    "schema": "mycelium-work@1",
+    "device_schema": "mycelium-devices@1"
+  },
+  "status": "implemented in the pinned mycelium checkout; the device view is a roster, not an access-control surface"
+}
