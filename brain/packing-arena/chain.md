@@ -14,3 +14,7 @@ Lineage of this brain, newest last. One line per shift that changed what the cre
   judged accepted, axioms clean. The cross needs the four diagonal clauses plus the arm step
   `s/2 ≤ |c 0| ⇒ s ≥ 2`, and then `|c 0| + |c 1| ≤ s - 1` per centre; the L-tromino's erosion below
   two is a square of side `s - 1`; the T-tetromino is contained in the cross, so it inherits the bound.
+- 2026-12-27 rebuild: the checking environment goes back from nothing in about a quarter of an hour —
+  elan with `--default-toolchain none`, the arena at the pin, `lake exe cache get` (7.5 GB) — after
+  which the three `n = 2` proofs re-judge accepted with axioms `[propext, Classical.choice,
+  Quot.sound]`. Trust the recipes, not the receipts.

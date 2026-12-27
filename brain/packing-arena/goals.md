@@ -10,7 +10,7 @@ the four earns a credit (`best.trivial: true`), so nothing was deposited. Then, 
 2. `cirinpen/2` — diameter bound by support function, then the arrangement at `(rho, 1/(2 cos(pi/5)))`
    and `(-1/sin(2 pi/5), 0)`, then the closing algebra;
 3. `cirinhep/2` — `cos(pi/7)` carried as an opaque constant with its cubic relations;
-4. `cirincross/2`, `cirinl/2`, `cirint/2` — the four diagonal clauses;
+4. `cirincross/2`, `cirinl/2`, `cirint/2` — the four diagonal clauses *(done 2026-12-27)*;
 5. the area-tight tier (~500 exact fillings: one area lemma plus one parametric tiling per family);
 6. `triinsqu` 5..15 — needs an exact value before any proof.
 
