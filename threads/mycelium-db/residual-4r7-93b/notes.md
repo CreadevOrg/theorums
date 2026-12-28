@@ -69,6 +69,10 @@ Digits per seed (candidate minus default): seed 7 **+0.367**, seed 11 **+0.417**
 **+0.483** points. The sign is positive on all three seeds. Digits MSE is lower on every seed;
 text and synthetic MSE are slightly higher.
 
+Latency was not used to rank these lanes: both are 93 B, flat search, and the proposal's
+fit/encode/decode/search timings are single-run advisory measurements on a shared host. A
+latency tie-break would need a dedicated run on an idle machine.
+
 ### Confirmation on independent splits
 
 The confirmation run used digits seed 31 and repo-markdown text seed 13, neither used in the

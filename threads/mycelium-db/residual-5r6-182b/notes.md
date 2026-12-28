@@ -49,6 +49,9 @@ submission for `e8.v1.d128.b8.q5.r6`; the recall evidence is in `receipts/`.
 The fixed-128-lg gain is **+0.234 recall points** at identical bytes, with a 0.4% lower MSE.
 The 24-query `fixed-128` profile recovers its one missed query and has 3.3% lower MSE.
 
+Latency was not used to rank the lanes: both are 182 B with flat search, and the proposal's
+timings are single-run advisory on a shared host, not a controlled benchmark.
+
 ### 128D repo-markdown text (seed 7, 900/300)
 
 | lane | bytes | recall@10 | MSE |
