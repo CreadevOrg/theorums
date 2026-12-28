@@ -1,0 +1,35 @@
+{
+  "schema": "mycelium-lane-arena-check@1",
+  "thread": "outlier-64-85-93",
+  "payload": "threads/mycelium-db/outlier-64-85-93/proposal.json",
+  "repo": "/workspace/mycelium",
+  "head": "02fe1fe97a5ca4a66db5c35f3c77fb668121355b",
+  "pin": "02fe1fe97a5ca4a66db5c35f3c77fb668121355b",
+  "validator": {
+    "valid": true,
+    "status": "reproduced",
+    "lane_id": "e8.v1.d64.b8.q5.r5.t1-hadamard-s123",
+    "spec_hash": "cc3d6ee88e456560da3455c0617b09b914a3261c480f25be5dd5e45e57d9bb1c",
+    "corpus_hash": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+    "corpus_profile": "synthetic-64",
+    "checks": {
+      "lane_id": "e8.v1.d64.b8.q5.r5.t1-hadamard-s123",
+      "spec_hash": "cc3d6ee88e456560da3455c0617b09b914a3261c480f25be5dd5e45e57d9bb1c",
+      "search_policy": "flat",
+      "bench_backend": "compute",
+      "corpus_profile": "synthetic-64",
+      "measured_metrics": {
+        "bytes_per_code": 85,
+        "compression_ratio": 3.011764705882353,
+        "mse": 0.00046063,
+        "self_hit": 1.0
+      },
+      "mismatched_metrics": [],
+      "reproduced_metrics": true
+    },
+    "errors": []
+  },
+  "report": "threads/mycelium-db/outlier-64-85-93/report.json",
+  "report_corpus": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+  "status": "reproduced"
+}

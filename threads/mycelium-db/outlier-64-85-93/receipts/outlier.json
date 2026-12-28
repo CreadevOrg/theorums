@@ -1,0 +1,415 @@
+{
+  "schema": "mycelium-lane-outlier@1",
+  "generated_at": "2026-12-28T22:54:30.391171+00:00",
+  "code_version": "0.5.1",
+  "harness_version": "1",
+  "corpus": {
+    "generator": "mycelium.lane_lab.build_corpus",
+    "dim": 64,
+    "samples": 600,
+    "clusters": 8,
+    "generator_seed": 33,
+    "outlier_dims": 8,
+    "outlier_scale": 8.0,
+    "hash": "1d6de18d246216eeb95697da15c6f21c52ff57fe32723e1d6f4a0f794320d81d",
+    "train": 450,
+    "queries": 150,
+    "split_seeds": [
+      7,
+      11,
+      23
+    ]
+  },
+  "transform_seed": 123,
+  "lanes": [
+    "d4.v1.d64.b4.q8",
+    "e8.v1.d64.b8.q4.r5",
+    "e8.v1.d64.b8.q5.r5",
+    "e8.v1.d64.b8.q6.r5",
+    "e8.v1.d64.b8.q5.r6"
+  ],
+  "rows": [
+    {
+      "seed": 7,
+      "lane": "d4.v1.d64.b4.q8",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 64,
+      "mse": 0.02928014,
+      "recall_at_10": 0.978
+    },
+    {
+      "seed": 7,
+      "lane": "d4.v1.d64.b4.q8",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 64,
+      "mse": 0.03151211,
+      "recall_at_10": 0.991333
+    },
+    {
+      "seed": 7,
+      "lane": "e8.v1.d64.b8.q4.r5",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 77,
+      "mse": 0.07573938,
+      "recall_at_10": 0.992667
+    },
+    {
+      "seed": 7,
+      "lane": "e8.v1.d64.b8.q4.r5",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 77,
+      "mse": 0.01570393,
+      "recall_at_10": 0.995333
+    },
+    {
+      "seed": 7,
+      "lane": "e8.v1.d64.b8.q5.r5",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 85,
+      "mse": 0.01616771,
+      "recall_at_10": 0.995333
+    },
+    {
+      "seed": 7,
+      "lane": "e8.v1.d64.b8.q5.r5",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 85,
+      "mse": 0.00345934,
+      "recall_at_10": 0.999333
+    },
+    {
+      "seed": 7,
+      "lane": "e8.v1.d64.b8.q6.r5",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 93,
+      "mse": 0.00394827,
+      "recall_at_10": 0.995333
+    },
+    {
+      "seed": 7,
+      "lane": "e8.v1.d64.b8.q6.r5",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 93,
+      "mse": 0.00079832,
+      "recall_at_10": 0.998
+    },
+    {
+      "seed": 7,
+      "lane": "e8.v1.d64.b8.q5.r6",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 93,
+      "mse": 0.00377799,
+      "recall_at_10": 0.999333
+    },
+    {
+      "seed": 7,
+      "lane": "e8.v1.d64.b8.q5.r6",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 93,
+      "mse": 0.00081728,
+      "recall_at_10": 0.999333
+    },
+    {
+      "seed": 11,
+      "lane": "d4.v1.d64.b4.q8",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 64,
+      "mse": 0.0297127,
+      "recall_at_10": 0.982
+    },
+    {
+      "seed": 11,
+      "lane": "d4.v1.d64.b4.q8",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 64,
+      "mse": 0.03022713,
+      "recall_at_10": 0.991333
+    },
+    {
+      "seed": 11,
+      "lane": "e8.v1.d64.b8.q4.r5",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 77,
+      "mse": 0.07922577,
+      "recall_at_10": 0.986667
+    },
+    {
+      "seed": 11,
+      "lane": "e8.v1.d64.b8.q4.r5",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 77,
+      "mse": 0.0145362,
+      "recall_at_10": 0.994
+    },
+    {
+      "seed": 11,
+      "lane": "e8.v1.d64.b8.q5.r5",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 85,
+      "mse": 0.01714693,
+      "recall_at_10": 0.994
+    },
+    {
+      "seed": 11,
+      "lane": "e8.v1.d64.b8.q5.r5",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 85,
+      "mse": 0.00323037,
+      "recall_at_10": 0.999333
+    },
+    {
+      "seed": 11,
+      "lane": "e8.v1.d64.b8.q6.r5",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 93,
+      "mse": 0.00393243,
+      "recall_at_10": 0.998
+    },
+    {
+      "seed": 11,
+      "lane": "e8.v1.d64.b8.q6.r5",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 93,
+      "mse": 0.00075571,
+      "recall_at_10": 0.998667
+    },
+    {
+      "seed": 11,
+      "lane": "e8.v1.d64.b8.q5.r6",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 93,
+      "mse": 0.00402418,
+      "recall_at_10": 0.996667
+    },
+    {
+      "seed": 11,
+      "lane": "e8.v1.d64.b8.q5.r6",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 93,
+      "mse": 0.00074746,
+      "recall_at_10": 0.999333
+    },
+    {
+      "seed": 23,
+      "lane": "d4.v1.d64.b4.q8",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 64,
+      "mse": 0.02893966,
+      "recall_at_10": 0.979333
+    },
+    {
+      "seed": 23,
+      "lane": "d4.v1.d64.b4.q8",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 64,
+      "mse": 0.03132619,
+      "recall_at_10": 0.993333
+    },
+    {
+      "seed": 23,
+      "lane": "e8.v1.d64.b8.q4.r5",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 77,
+      "mse": 0.0740217,
+      "recall_at_10": 0.988667
+    },
+    {
+      "seed": 23,
+      "lane": "e8.v1.d64.b8.q4.r5",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 77,
+      "mse": 0.0155305,
+      "recall_at_10": 0.994667
+    },
+    {
+      "seed": 23,
+      "lane": "e8.v1.d64.b8.q5.r5",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 85,
+      "mse": 0.01568678,
+      "recall_at_10": 0.994
+    },
+    {
+      "seed": 23,
+      "lane": "e8.v1.d64.b8.q5.r5",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 85,
+      "mse": 0.00342594,
+      "recall_at_10": 0.996
+    },
+    {
+      "seed": 23,
+      "lane": "e8.v1.d64.b8.q6.r5",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 93,
+      "mse": 0.00380221,
+      "recall_at_10": 0.998667
+    },
+    {
+      "seed": 23,
+      "lane": "e8.v1.d64.b8.q6.r5",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 93,
+      "mse": 0.00079683,
+      "recall_at_10": 0.999333
+    },
+    {
+      "seed": 23,
+      "lane": "e8.v1.d64.b8.q5.r6",
+      "transform": "identity",
+      "transform_seed": 0,
+      "bytes_per_code": 93,
+      "mse": 0.00368945,
+      "recall_at_10": 0.999333
+    },
+    {
+      "seed": 23,
+      "lane": "e8.v1.d64.b8.q5.r6",
+      "transform": "hadamard",
+      "transform_seed": 123,
+      "bytes_per_code": 93,
+      "mse": 0.00080184,
+      "recall_at_10": 0.998
+    }
+  ],
+  "summary": {
+    "d4.v1.d64.b4.q8": {
+      "identity": {
+        "bytes_per_code": 64,
+        "recall_at_10": 0.979778,
+        "mse": 0.02931083,
+        "per_seed": [
+          0.978,
+          0.982,
+          0.979333
+        ]
+      },
+      "hadamard": {
+        "bytes_per_code": 64,
+        "recall_at_10": 0.992,
+        "mse": 0.03102181,
+        "per_seed": [
+          0.991333,
+          0.991333,
+          0.993333
+        ]
+      }
+    },
+    "e8.v1.d64.b8.q4.r5": {
+      "identity": {
+        "bytes_per_code": 77,
+        "recall_at_10": 0.989334,
+        "mse": 0.07632895,
+        "per_seed": [
+          0.992667,
+          0.986667,
+          0.988667
+        ]
+      },
+      "hadamard": {
+        "bytes_per_code": 77,
+        "recall_at_10": 0.994667,
+        "mse": 0.01525688,
+        "per_seed": [
+          0.995333,
+          0.994,
+          0.994667
+        ]
+      }
+    },
+    "e8.v1.d64.b8.q5.r5": {
+      "identity": {
+        "bytes_per_code": 85,
+        "recall_at_10": 0.994444,
+        "mse": 0.01633381,
+        "per_seed": [
+          0.995333,
+          0.994,
+          0.994
+        ]
+      },
+      "hadamard": {
+        "bytes_per_code": 85,
+        "recall_at_10": 0.998222,
+        "mse": 0.00337188,
+        "per_seed": [
+          0.999333,
+          0.999333,
+          0.996
+        ]
+      }
+    },
+    "e8.v1.d64.b8.q6.r5": {
+      "identity": {
+        "bytes_per_code": 93,
+        "recall_at_10": 0.997333,
+        "mse": 0.0038943,
+        "per_seed": [
+          0.995333,
+          0.998,
+          0.998667
+        ]
+      },
+      "hadamard": {
+        "bytes_per_code": 93,
+        "recall_at_10": 0.998667,
+        "mse": 0.00078362,
+        "per_seed": [
+          0.998,
+          0.998667,
+          0.999333
+        ]
+      }
+    },
+    "e8.v1.d64.b8.q5.r6": {
+      "identity": {
+        "bytes_per_code": 93,
+        "recall_at_10": 0.998444,
+        "mse": 0.00383054,
+        "per_seed": [
+          0.999333,
+          0.996667,
+          0.999333
+        ]
+      },
+      "hadamard": {
+        "bytes_per_code": 93,
+        "recall_at_10": 0.998889,
+        "mse": 0.00078886,
+        "per_seed": [
+          0.999333,
+          0.999333,
+          0.998
+        ]
+      }
+    }
+  }
+}
