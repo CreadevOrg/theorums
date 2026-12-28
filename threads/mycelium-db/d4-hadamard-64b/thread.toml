@@ -1,0 +1,33 @@
+id = "d4-hadamard-64b"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "Hadamard lifts d4 q8 on all four corpora at 64 B"
+owner = "openhands"
+status = "verified"
+created = "2026-12-28"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "synthetic-64"
+baseline_lane = "d4.v1.d64.b4.q8"
+candidate_lane = "d4.v1.d64.b4.q8.t1-hadamard-s123"
+transform = "hadamard"
+transform_seed = 123
+bytes_per_code = { baseline = 64, candidate = 64, delta = 0 }
+hypothesis = "Hadamard on d4 q8 at 64 B raises recall on all four real corpora with no extra byte"
+recall_at_10 = { digits_baseline = 0.960889, digits_candidate = 0.982222, digits_delta_points = 2.133, text_baseline = 0.993333, text_candidate = 0.995111, text_delta_points = 0.178, sift_baseline = 0.982967, sift_candidate = 0.983933, sift_delta_points = 0.097, mnist_baseline = 0.987000, mnist_candidate = 0.990533, mnist_delta_points = 0.353, mean_baseline = 0.981047, mean_candidate = 0.987950, mean_delta_points = 0.690 }
+mse = { digits_baseline = 0.172523, digits_candidate = 0.031337, text_baseline = 9.9997e-05, text_candidate = 7.516e-05, sift_baseline = 12.7138, sift_candidate = 13.5535, mnist_baseline = 376.002, mnist_candidate = 353.046, synthetic_baseline = 3.012e-03, synthetic_candidate = 3.2178e-03 }
+per_seed = { digits = "3/3 wins", text = "3/3 wins", sift = "2 wins, 1 tie", mnist = "3/3 wins", mse = "digits, text and MNIST improve on every seed; SIFT MSE regresses on every seed" }
+frontier = { d4_q7_56b_mean = 0.976592, candidate_64b_mean = 0.987950, e8_6r5_93b_mean = 0.998067, bytes_saved_vs_93b = 29, recall_given_up_vs_93b_points = 1.012, knee = "64 B is the knee: 56 -> 64 B buys +1.136 points for 8 B, 64 -> 93 B buys +1.012 points for 29 B" }
+value = "at 64 B, d4 q8 with Hadamard seed 123 raises mean recall@10 from 0.981047 to 0.987950 (+0.690 points) with no extra byte and wins on every corpus (digits +2.133, text +0.178, SIFT-PCA64 +0.097, MNIST-PCA64 +0.353); digits MSE falls 81.8%, text 24.8% and MNIST 6.1%, while SIFT MSE rises 6.6% and synthetic MSE 6.8%; this is the low-byte frontier knee, giving up 1.012 points versus the 93 B e8 lane for 29 fewer bytes"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", node = "24.22.3" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

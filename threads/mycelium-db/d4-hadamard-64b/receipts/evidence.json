@@ -1,0 +1,236 @@
+{
+  "schema": "mycelium-lane-evidence@1",
+  "pins": {
+    "repo": "dhaupin/mycelium",
+    "commit": "02fe1fe97a5ca4a66db5c35f3c77fb668121355b",
+    "code_version": "0.5.1",
+    "harness_version": "1",
+    "transform_seed": 123
+  },
+  "corpora": {
+    "digits": {
+      "d4.v1.d64.b4.q8": {
+        "bytes_per_code": 64,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.960889,
+          "mse": 0.17252304333333335
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.959167,
+            "mse": 0.15876491
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.959667,
+            "mse": 0.21007748
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.963833,
+            "mse": 0.14872674
+          }
+        ]
+      },
+      "d4.v1.d64.b4.q8.t1-hadamard-s123": {
+        "bytes_per_code": 64,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9822223333333334,
+          "mse": 0.03133667666666667
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.985167,
+            "mse": 0.02788545
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.979,
+            "mse": 0.03851694
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9825,
+            "mse": 0.02760764
+          }
+        ]
+      }
+    },
+    "text": {
+      "d4.v1.d64.b4.q8": {
+        "bytes_per_code": 64,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9933333333333333,
+          "mse": 9.999666666666666e-05
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.994667,
+            "mse": 0.00010336
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.994333,
+            "mse": 9.914e-05
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.991,
+            "mse": 9.749e-05
+          }
+        ]
+      },
+      "d4.v1.d64.b4.q8.t1-hadamard-s123": {
+        "bytes_per_code": 64,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9951113333333333,
+          "mse": 7.516e-05
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.996,
+            "mse": 8.06e-05
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.994667,
+            "mse": 7.181e-05
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.994667,
+            "mse": 7.307e-05
+          }
+        ]
+      }
+    },
+    "sift": {
+      "d4.v1.d64.b4.q8": {
+        "bytes_per_code": 64,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9829666666666667,
+          "mse": 12.713786783333333
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.9825,
+            "mse": 12.68332076
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9834,
+            "mse": 12.49310537
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.983,
+            "mse": 12.96493422
+          }
+        ]
+      },
+      "d4.v1.d64.b4.q8.t1-hadamard-s123": {
+        "bytes_per_code": 64,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9839333333333333,
+          "mse": 13.553479756666666
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.9851,
+            "mse": 13.52137697
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9837,
+            "mse": 14.01294196
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.983,
+            "mse": 13.12612034
+          }
+        ]
+      }
+    },
+    "mnist": {
+      "d4.v1.d64.b4.q8": {
+        "bytes_per_code": 64,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.987,
+          "mse": 376.00237554
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.9862,
+            "mse": 390.15375309
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9864,
+            "mse": 392.91680807
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9884,
+            "mse": 344.93656546
+          }
+        ]
+      },
+      "d4.v1.d64.b4.q8.t1-hadamard-s123": {
+        "bytes_per_code": 64,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9905333333333334,
+          "mse": 353.04619911333333
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.9922,
+            "mse": 358.57816627
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.989,
+            "mse": 365.99683825
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9904,
+            "mse": 334.56359282
+          }
+        ]
+      }
+    },
+    "fixed-64": {
+      "d4.v1.d64.b4.q8": {
+        "bytes_per_code": 64,
+        "mean": {
+          "mse": 0.003012,
+          "self_hit": 1.0
+        }
+      },
+      "d4.v1.d64.b4.q8.t1-hadamard-s123": {
+        "bytes_per_code": 64,
+        "mean": {
+          "mse": 0.00321776,
+          "self_hit": 1.0
+        }
+      }
+    }
+  }
+}

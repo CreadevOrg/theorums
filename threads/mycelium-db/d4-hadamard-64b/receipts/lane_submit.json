@@ -1,0 +1,30 @@
+{
+  "schema": "mycelium-lane-receipt@1",
+  "valid": true,
+  "status": "reproduced",
+  "lane_id": "d4.v1.d64.b4.q8.t1-hadamard-s123",
+  "spec_hash": "16e3267d113e989b001cc2c28365885d7bbce831912f7fe73740fe4d876f53f5",
+  "checks": {
+    "lane_id": "d4.v1.d64.b4.q8.t1-hadamard-s123",
+    "spec_hash": "16e3267d113e989b001cc2c28365885d7bbce831912f7fe73740fe4d876f53f5",
+    "search_policy": "flat",
+    "bench_backend": "compute",
+    "corpus_profile": "synthetic-64",
+    "measured_metrics": {
+      "bytes_per_code": 64,
+      "compression_ratio": 4.0,
+      "mse": 0.00321776,
+      "self_hit": 1.0,
+      "fit_ms": 0.12,
+      "encode_ms": 6.78,
+      "decode_ms": 1.47,
+      "search_ms": 1.57
+    },
+    "mismatched_metrics": [],
+    "reproduced_metrics": true
+  },
+  "errors": [],
+  "received_at": "2026-12-28T20:35:03.546447+00:00",
+  "corpus_hash": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+  "corpus_profile": "synthetic-64"
+}
