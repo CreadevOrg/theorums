@@ -935,6 +935,20 @@
       "e8_2r5_61b": 0.961697,
       "e8_2r4_53b": 0.922972,
       "d4_q7_56b": 0.976617
+    },
+    "probe_69b": {
+      "splits_ts123": {
+        "q2.r6": 0.9805,
+        "q3.r5": 0.981606,
+        "q4.r4": 0.982078,
+        "q5.r3": 0.980392,
+        "q6.r2": 0.973042
+      },
+      "best_split": "q4.r4",
+      "best_four_seed_mean": 0.982136,
+      "best_four_seed_span_points": 0.0675,
+      "d4_q8_64b_mean": 0.987753,
+      "note": "all five legal 69 B e8 splits are below d4 q8 at 64 B; d4 q8 dominates them on recall and bytes, so the 64-77 gap has no e8 point"
     }
   }
 }
