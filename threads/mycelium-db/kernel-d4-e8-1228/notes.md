@@ -62,6 +62,11 @@ The verdict is not "d4 is always better":
 e8 with a 2-bit base wins digits recall at 61 B while losing MSE by 26x and losing text recall.
 So the kernel winner depends on the corpus and the byte budget.
 
+Packing and parity are not sweepable axes on this pin: `LaneSpec` supports only
+`little-endian-contiguous` packing and `per-block-center-scale` fit, and parity is a property of
+the codec, not a data field. There is no data-only packing or parity candidate. The
+Python/Node conformance receipts (same bytes, exact decode) are the parity check instead.
+
 ## What this refutes, and what would have to be true
 
 Refuted: "e8 dominates d4 at matched bytes." At equal bits/coordinate d4 has lower MSE and
