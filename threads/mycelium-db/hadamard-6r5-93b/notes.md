@@ -76,6 +76,24 @@ extra rounding in the Hadamard coefficients costs a little. The real-corpus gain
 from equalising per-block variance, not from the isotropic score. A gate that ranks
 only synthetic MSE would reject this lane; the real holdouts are the evidence.
 
+## Transform-seed robustness
+
+The same 93 B lane was run at transform seeds 1, 7, 42 and 123, with data seeds
+7, 11 and 23 on all four corpora. Three-seed mean recall:
+
+| transform seed | digits | text | SIFT-PCA64 | MNIST-PCA64 | mean |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.996556 | 0.999444 | 0.997400 | 0.997933 | 0.997833 |
+| 7 | 0.996778 | 0.999000 | 0.997900 | 0.998667 | 0.998086 |
+| 42 | 0.996778 | 0.999111 | 0.997767 | 0.998667 | 0.998081 |
+| 123 | 0.996889 | 0.998778 | 0.997933 | 0.998667 | 0.998067 |
+| default | 0.990167 | 0.998222 | 0.996200 | 0.996933 | 0.995381 |
+
+Every seed beats the default on every corpus; the seed means span only 0.025
+points. Seed 123 is essentially the middle of the four, not a lucky draw. The
+same-bytes result is therefore a property of the Hadamard family at 6+5, not of
+one seed. `receipts/seed_evidence.json` has the per-seed runs.
+
 ## Relation to the 101 B lanes
 
 This lane is not dominated by the 101 B Hadamard lanes. It is the 93 B point:
@@ -108,10 +126,13 @@ MYCELIUM_REPO=/path/to/mycelium THEORUMS_RECEIPT=threads/mycelium-db/hadamard-6r
 
 ## Caveats and next
 
-* Seed 123 is the measured seed. The seed sweep in `hadamard-5r7-101b` shows Hadamard
-  seed choice moves mean recall by about 0.01 points; this lane must be re-measured
-  if the seed changes. The transform seed is part of the lane identity.
+* Seed 123 is the proposed seed; the direct sweep above covers seeds 1, 7, 42 and
+  123 and every one wins on every corpus. The transform seed is still part of the
+  lane identity and must be pinned when this is promoted.
 * The claim is about this corpus mix. Text is repository prose, not an external
   embedding benchmark.
-* Next: test 93 B with transforms other than Hadamard (orthogonal, DCT) and at 128D;
-  the 93 B point is cheap enough to be worth a seed sweep.
+* The 128D transfer is recorded in `hadamard-6r5-128d`: it is corpus-dependent and
+  does not become a general 128D win.
+* Next: test the 93 B point with any arena-reviewed transform that the submission
+  contract accepts; the portable `LaneSpec` surface currently exposes identity and
+  Hadamard only.
