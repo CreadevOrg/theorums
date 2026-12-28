@@ -41,9 +41,11 @@ Follow-up hypotheses, written before the seed sweep and the low-byte probe:
   decode.
 * Arena validator reproduces 64 B and MSE `3.217760e-03`.
 * Transform seeds 1, 7, 42, 123; each evaluated on the same four corpora and three
-  data seeds. The 56 B point is d4 q7; 77 B and 85 B are e8 4+5 and 5+5. 72 B has
-  no lane: `base_bits` is capped at 8 (`LaneSpec` raises for q9), so the nearest
-  higher point is 77 B.
+  data seeds. The 48 B point is d4 q6, the 56 B point d4 q7, 77 B and 85 B are
+  e8 4+5 and 5+5. 72 B has no lane: `base_bits` is capped at 8 (`LaneSpec` raises
+  for q9), so the nearest higher point is 77 B.
+* Low-end probe: e8 3+4 and 2+5 at 61 B, and e8 2+4 at 53 B, on the same corpora
+  and seeds. These test whether the d4 q7 point is the best low-byte choice.
 
 ## Numbers
 
@@ -93,6 +95,7 @@ Means over transform seeds 1, 7, 42, 123; 93 B is the four-seed e8 6+5 lane.
 
 | lane | B | mean recall@10 | span over transform seeds | saved vs 93 B |
 |---|---:|---:|---:|---:|
+| d4 q6 Hadamard | 48 | 0.954708 | 0.091 pts | 45 |
 | d4 q7 Hadamard | 56 | 0.976617 | 0.191 pts | 37 |
 | **d4 q8 Hadamard** | **64** | **0.987753** | **0.058 pts** | **29** |
 | e8 4+5 Hadamard | 77 | 0.991217 | 0.058 pts | 16 |
@@ -103,21 +106,29 @@ Marginal return:
 
 | step | delta points | bytes | points per byte |
 |---|---:|---:|---:|
+| 48 → 56 | +2.191 | 8 | **0.002739** |
 | 56 → 64 | +1.114 | 8 | **0.001392** |
 | 64 → 77 | +0.346 | 13 | 0.000266 |
 | 77 → 85 | +0.462 | 8 | 0.000578 |
 | 85 → 93 | +0.218 | 8 | 0.000272 |
 
-64 B remains the marginal knee. 85 B is a secondary sweet spot: it is only 0.218
-points below 93 B for 8 fewer bytes. 77 B is a real Pareto point but a weak step;
-the 72 B target is not representable.
+The steepest step is 48 → 56 B (+2.191 points for 8 B); 56 → 64 B is still
+strong (+1.114); 64 → 77 B collapses to +0.346 for 13 B. So 56 B is the low-end
+knee and 64 B is the last high-return point before the plateau. 85 B is a
+secondary sweet spot: it is only 0.218 points below 93 B for 8 fewer bytes. 77 B
+is a real Pareto point but a weak step; the 72 B target is not representable.
+
+The low-end e8 probe does not displace d4 q7. At 61 B, e8 3+4 means 0.9615 and
+e8 2+5 means 0.9617; at 53 B, e8 2+4 means 0.9230. All are below d4 q7's 0.9766
+at 56 B. The d4 q7 point wins at fewer bytes than either 61 B e8 lane. e8 2+5
+does win digits alone (0.9698 vs 0.9674), but loses text, SIFT and MNIST, and the
+four-corpus mean is the ranking axis.
 
 ## Where this sits on the frontier
 
 The 64 B point gives up **1.026 recall points** for **29 fewer bytes** (-31.2%)
-versus 93 B. The 64 B point is the knee because it has the best marginal return,
-and it is a genuine frontier point because d4 q8 identity is worse on every
-corpus. The curve is otherwise smooth; 85 B is the only other point worth a
+versus 93 B. It is the last high-return point before the curve flattens, and it
+is a genuine frontier point because d4 q8 identity is worse on every corpus. The curve is otherwise smooth; 85 B is the only other point worth a
 separate look if a caller wants near-93 B recall with 8 B less, and it is
 recorded as `threads/mycelium-db/e8-5r5-85b/`.
 
