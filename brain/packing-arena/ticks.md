@@ -77,3 +77,25 @@ Operational telemetry, one block per orchestration cycle.
   gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
 - 2026-12-27T10:00Z tick
   gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-28T00:06Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T01:01Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T02:02Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T03:03Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T04:03Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T05:03Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T06:01Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T07:02Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T08:02Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T09:06Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T10:02Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
