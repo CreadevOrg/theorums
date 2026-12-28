@@ -1,0 +1,35 @@
+{
+  "schema": "mycelium-lane-submission@1",
+  "submitter": "theorums-mycelium-db-agent",
+  "spec": {
+    "spec": 1,
+    "kernel": "e8",
+    "dim": 128,
+    "block": 8,
+    "base_bits": 4,
+    "residual_bits": 8,
+    "fit": "per-block-center-scale",
+    "packing": "little-endian-contiguous"
+  },
+  "spec_hash": "2f66d1ac81ef4835fa0810e995a709cff77bf01375aaf65977cef9374d6dcb7f",
+  "corpus_hash": "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6",
+  "corpus_profile": "fixed-128",
+  "code_version": "0.5.1",
+  "harness_version": "1",
+  "metrics": {
+    "bytes_per_code": 198,
+    "compression_ratio": 2.585858585858586,
+    "mse": 1.352e-05,
+    "self_hit": 1.0,
+    "fit_ms": 0.11,
+    "encode_ms": 12.16,
+    "decode_ms": 3.03,
+    "search_ms": 1.33,
+    "recall_at_10": 1.0,
+    "query_count": 24,
+    "candidates_scanned": 2304,
+    "bytes_read": 456192
+  },
+  "command": "python -m experiments.lane_worker --lane e8.v1.d128.b8.q4.r8",
+  "notes": "Negative 128D candidate: 4+8 beats the 182 B default but is dominated by 6+6 at the same 198 B."
+}

@@ -1,0 +1,420 @@
+{
+  "corpora": {
+    "mnist-pca128": {
+      "hashes": {
+        "11": "65492801e15116781447494cfdb370f3d3e63f9aa07732bcc2426f66aebf263e",
+        "23": "c3049a2e288fe213f2ae3958a9ff363648d005a0597e48be9faed8a97c4c6e48",
+        "7": "e040d3bc3b7cb7964e660ed3e9ca9e82025902406d827d1c7852f8e7bd51735f"
+      },
+      "lanes": {
+        "e8.v1.d128.b8.q4.r8": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 17.391358399999998,
+            "recall_at_10": 0.9984666666666667
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 18.05590375,
+              "recall_at_10": 0.9986,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 19.41190048,
+              "recall_at_10": 0.999,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 14.70627097,
+              "recall_at_10": 0.9978,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q5.r6": {
+          "bytes_per_code": 182,
+          "mean": {
+            "mse": 62.98982986666666,
+            "recall_at_10": 0.9977333333333332
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 182,
+              "mse": 65.12860606,
+              "recall_at_10": 0.9984,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 182,
+              "mse": 69.9238453,
+              "recall_at_10": 0.9964,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 182,
+              "mse": 53.91703824,
+              "recall_at_10": 0.9984,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q5.r7": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 15.25728272,
+            "recall_at_10": 0.9985333333333334
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 15.77420544,
+              "recall_at_10": 0.9988,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 16.92719094,
+              "recall_at_10": 0.9982,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 13.07045178,
+              "recall_at_10": 0.9986,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q6.r5": {
+          "bytes_per_code": 182,
+          "mean": {
+            "mse": 63.35117405333333,
+            "recall_at_10": 0.9967333333333332
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 182,
+              "mse": 65.77753895,
+              "recall_at_10": 0.9958,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 182,
+              "mse": 70.124209,
+              "recall_at_10": 0.9972,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 182,
+              "mse": 54.15177421,
+              "recall_at_10": 0.9972,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q6.r6": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 14.849562633333335,
+            "recall_at_10": 0.9986666666666667
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 15.41653585,
+              "recall_at_10": 0.999,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 16.45299646,
+              "recall_at_10": 0.998,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 12.67915559,
+              "recall_at_10": 0.999,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q7.r5": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 15.423518806666666,
+            "recall_at_10": 0.9986
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 15.90700023,
+              "recall_at_10": 0.9986,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 17.08685075,
+              "recall_at_10": 0.9984,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 13.27670544,
+              "recall_at_10": 0.9988,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q8.r4": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 17.27828943,
+            "recall_at_10": 0.9983999999999998
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 18.05310819,
+              "recall_at_10": 0.9984,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 19.01703618,
+              "recall_at_10": 0.9984,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 14.76472392,
+              "recall_at_10": 0.9984,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        }
+      }
+    },
+    "sift-128": {
+      "hashes": {
+        "11": "7f3754c900879ad4262d3dc51e13f157e0990d63bdace309142173f1dc4410ee",
+        "23": "50e5bde45b2715a604aca320095ae84e9dda483e8865e51c7255bf72f5483383",
+        "7": "856898383f36ee39ccb6052d8f160e12dbfbe50b5ed558b9785faf9982378cbe"
+      },
+      "lanes": {
+        "e8.v1.d128.b8.q4.r8": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 0.12995397666666667,
+            "recall_at_10": 0.9984999999999999
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 0.13151398,
+              "recall_at_10": 0.9988,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.13049495,
+              "recall_at_10": 0.9985,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.127853,
+              "recall_at_10": 0.9982,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q5.r6": {
+          "bytes_per_code": 182,
+          "mean": {
+            "mse": 0.4526776833333333,
+            "recall_at_10": 0.9976666666666668
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 182,
+              "mse": 0.46800701,
+              "recall_at_10": 0.9977,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 182,
+              "mse": 0.45310638,
+              "recall_at_10": 0.9975,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 182,
+              "mse": 0.43691966,
+              "recall_at_10": 0.9978,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q5.r7": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 0.10956631,
+            "recall_at_10": 0.9990333333333333
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 0.11322745,
+              "recall_at_10": 0.9987,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.10973056,
+              "recall_at_10": 0.9991,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.10574092,
+              "recall_at_10": 0.9993,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q6.r5": {
+          "bytes_per_code": 182,
+          "mean": {
+            "mse": 0.45690904,
+            "recall_at_10": 0.9979
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 182,
+              "mse": 0.47112203,
+              "recall_at_10": 0.9986,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 182,
+              "mse": 0.45362002,
+              "recall_at_10": 0.9976,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 182,
+              "mse": 0.44598507,
+              "recall_at_10": 0.9975,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q6.r6": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 0.10760078666666667,
+            "recall_at_10": 0.9990333333333333
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 0.11142797,
+              "recall_at_10": 0.9989,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.10683878,
+              "recall_at_10": 0.9988,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.10453561,
+              "recall_at_10": 0.9994,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q7.r5": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 0.11171808999999999,
+            "recall_at_10": 0.9987666666666666
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 0.11408909,
+              "recall_at_10": 0.9984,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.11459727,
+              "recall_at_10": 0.999,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.10646791,
+              "recall_at_10": 0.9989,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        },
+        "e8.v1.d128.b8.q8.r4": {
+          "bytes_per_code": 198,
+          "mean": {
+            "mse": 0.12383605666666668,
+            "recall_at_10": 0.9987666666666667
+          },
+          "per_seed": [
+            {
+              "bytes_per_code": 198,
+              "mse": 0.12665788,
+              "recall_at_10": 0.9988,
+              "seed": 7
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.12600237,
+              "recall_at_10": 0.9987,
+              "seed": 11
+            },
+            {
+              "bytes_per_code": 198,
+              "mse": 0.11884792,
+              "recall_at_10": 0.9988,
+              "seed": 23
+            }
+          ],
+          "runs": 3
+        }
+      }
+    }
+  },
+  "pins": {
+    "code_version": "0.5.1",
+    "commit": "02fe1fe97a5ca4a66db5c35f3c77fb668121355b",
+    "repo": "dhaupin/mycelium"
+  },
+  "schema": "mycelium-lane-evidence@1"
+}
