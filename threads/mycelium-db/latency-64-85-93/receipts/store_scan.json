@@ -1,0 +1,141 @@
+{
+  "schema": "mycelium-lane-store-scan@1",
+  "generated_at": "2026-12-28T23:06:52.406779+00:00",
+  "code_version": "0.5.1",
+  "harness_version": "1",
+  "search_policy": "flat/source=codes",
+  "reps": 5,
+  "corpora": {
+    "sift-pca64": {
+      "source": "sift-128.hdf5",
+      "hash": "f0348dd828ea80fbc34ac251b0c3347803d29d7dfa2f321f99ca7914fdb58bfe",
+      "dim": 64,
+      "train": 10000,
+      "queries": 1000,
+      "seed": 7,
+      "pca_explained": 0.936504
+    },
+    "mnist-pca64": {
+      "source": "mnist-784.hdf5",
+      "hash": "53af2843d8940c350c02ba3f1000d8f2d636a11a922e96462ee5939dd2cef18c",
+      "dim": 64,
+      "train": 5000,
+      "queries": 500,
+      "seed": 7,
+      "pca_explained": 0.863958
+    }
+  },
+  "lanes": [
+    "d4.v1.d64.b4.q8.t1-hadamard-s123",
+    "e8.v1.d64.b8.q5.r5.t1-hadamard-s123",
+    "e8.v1.d64.b8.q6.r5.t1-hadamard-s123"
+  ],
+  "results": {
+    "sift-pca64": {
+      "d4.v1.d64.b4.q8.t1-hadamard-s123": {
+        "bytes_per_code": 64,
+        "recall_at_10": 0.9851,
+        "mse": 13.52137697,
+        "candidates_scanned": 10000000,
+        "bytes_read": 640000000,
+        "reps": 5,
+        "search_ms_p50": 2223.63,
+        "search_ms_p95": 2241.64,
+        "raw_search_ms": [
+          2237.84,
+          2196.81,
+          2223.63,
+          2223.57,
+          2242.59
+        ]
+      },
+      "e8.v1.d64.b8.q5.r5.t1-hadamard-s123": {
+        "bytes_per_code": 85,
+        "recall_at_10": 0.9959,
+        "mse": 1.44167349,
+        "candidates_scanned": 10000000,
+        "bytes_read": 850000000,
+        "reps": 5,
+        "search_ms_p50": 2259.28,
+        "search_ms_p95": 2296.012,
+        "raw_search_ms": [
+          2304.09,
+          2238.27,
+          2250.99,
+          2263.7,
+          2259.28
+        ]
+      },
+      "e8.v1.d64.b8.q6.r5.t1-hadamard-s123": {
+        "bytes_per_code": 93,
+        "recall_at_10": 0.9979,
+        "mse": 0.33596482,
+        "candidates_scanned": 10000000,
+        "bytes_read": 930000000,
+        "reps": 5,
+        "search_ms_p50": 2219.67,
+        "search_ms_p95": 2245.254,
+        "raw_search_ms": [
+          2219.67,
+          2215.67,
+          2223.99,
+          2250.57,
+          2200.3
+        ]
+      }
+    },
+    "mnist-pca64": {
+      "d4.v1.d64.b4.q8.t1-hadamard-s123": {
+        "bytes_per_code": 64,
+        "recall_at_10": 0.9922,
+        "mse": 358.57816627,
+        "candidates_scanned": 2500000,
+        "bytes_read": 160000000,
+        "reps": 5,
+        "search_ms_p50": 558.31,
+        "search_ms_p95": 561.732,
+        "raw_search_ms": [
+          561.87,
+          557.43,
+          561.18,
+          554.95,
+          558.31
+        ]
+      },
+      "e8.v1.d64.b8.q5.r5.t1-hadamard-s123": {
+        "bytes_per_code": 85,
+        "recall_at_10": 0.9968,
+        "mse": 37.78607415,
+        "candidates_scanned": 2500000,
+        "bytes_read": 212500000,
+        "reps": 5,
+        "search_ms_p50": 561.29,
+        "search_ms_p95": 563.256,
+        "raw_search_ms": [
+          563.5,
+          559.21,
+          561.29,
+          562.28,
+          552.3
+        ]
+      },
+      "e8.v1.d64.b8.q6.r5.t1-hadamard-s123": {
+        "bytes_per_code": 93,
+        "recall_at_10": 0.9994,
+        "mse": 8.8918016,
+        "candidates_scanned": 2500000,
+        "bytes_read": 232500000,
+        "reps": 5,
+        "search_ms_p50": 561.29,
+        "search_ms_p95": 581.326,
+        "raw_search_ms": [
+          561.29,
+          581.54,
+          558.44,
+          580.47,
+          555.98
+        ]
+      }
+    }
+  }
+}

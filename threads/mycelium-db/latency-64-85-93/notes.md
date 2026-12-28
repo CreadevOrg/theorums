@@ -92,11 +92,43 @@ The price is recall: 64 B gives up 0.8 points on SIFT (0.9851 vs 0.9979) and 0.7
 points on MNIST (0.9922 vs 0.9994) against the 93 B lane. This is the expected
 throughput/accuracy trade, not a free speedup.
 
-Search is **not** a bytes win in this harness. Flat search scans decoded float
-vectors, so the encoded byte width never enters the distance computation; all
-three lanes land within 2% and the differences are noise. A real ANN index that
-reads stored codes would see the 29 B/code reduction as bandwidth and memory,
-but this benchmark does not model that.
+Search is **not** a bytes win in the in-process harness. Flat search scans
+decoded float vectors, so the encoded byte width never enters the distance
+computation; all three lanes land within 2% and the differences are noise. The
+compact store path is measured separately below.
+
+## Stored-code scan
+
+The compact store path (`mycelium.lane_store`, `flat` / `source="codes"`) is the
+place where byte width could enter search. It writes the transformed fit split
+into a temporary compact store, then runs the real reader scan over the same
+10M (SIFT) / 2.5M (MNIST) candidate pairs, 5 passes. `bytes_read` is the
+deterministic counter `candidates * bytes_per_code`.
+
+| corpus | lane | B | candidates | bytes read | search p50 | recall@10 |
+|---|---|---:|---:|---:|---:|---:|
+| SIFT | d4 q8 | 64 | 10,000,000 | **640.0 MB** | 2223.6 ms | 0.9851 |
+| SIFT | e8 5+5 | 85 | 10,000,000 | 850.0 MB | 2259.3 ms | 0.9959 |
+| SIFT | e8 6+5 | 93 | 10,000,000 | 930.0 MB | 2219.7 ms | 0.9979 |
+| MNIST | d4 q8 | 64 | 2,500,000 | **160.0 MB** | 558.3 ms | 0.9922 |
+| MNIST | e8 5+5 | 85 | 2,500,000 | 212.5 MB | 561.3 ms | 0.9968 |
+| MNIST | e8 6+5 | 93 | 2,500,000 | 232.5 MB | 561.3 ms | 0.9994 |
+
+The 64 B lane reads **31.2% fewer bytes** than 93 B for the same candidates.
+Wall search time does **not** follow: 64 B/93 B is `1.002x` on SIFT and `0.995x`
+on MNIST, and all lanes are within 2%. The store reader decodes each code to
+float64 before computing distances, so the scan is decode-bound and byte width
+never reaches the distance kernel. The byte saving is real in storage and in
+the deterministic work counter, but it is not yet a latency saving.
+
+This is the honest limit of "efficient": 64 B is 4x smaller than raw float64 and
+31% smaller than 93 B, and it is the throughput lane for encode/decode, but the
+current flat reader does not convert the smaller code into a faster scan. A
+code-domain distance (ADC over packed codes) would be the next implementation
+step; this thread does not claim it.
+
+`receipts/store_scan.json` is the unedited output;
+`receipts/store_scan.py` is the reproducer.
 
 ## 128D follow-up
 

@@ -76,10 +76,43 @@ corpus it is 0.045-0.067 points. The low-byte trade does not collapse under
 contamination; it narrows. The 93 B 5+6 split wins by 0.022 points, which is
 inside the seed span, so the 93 B pair is still effectively tied.
 
+## Real heavy-tailed corpus: AG News LSA64
+
+The synthetic fixture is a controlled stress test, not a real distribution. The
+real check uses AG News title+description, TF-IDF 1-2 grams, 64D truncated SVD,
+L2-normalised, 3,000 fit / 600 queries, split seeds 7/11/23. It has natural
+heavy tails rather than injected scale: per split, maximum dimension kurtosis is
+**11.15 / 15.34 / 19.56**, top-8 mean kurtosis is **2.71 / 3.54 / 4.43**, and
+the top-8 dimensions carry only **19.9 / 19.6 / 19.3%** of variance. So the
+outliers are tail events, not a few dominant axes.
+
+| lane | B | identity | Hadamard | Hadamard gain |
+|---|---:|---:|---:|---:|
+| d4 q8 | 64 | 0.989944 | 0.991445 | +0.150 |
+| e8 4+5 | 77 | 0.991945 | 0.994111 | +0.217 |
+| **e8 5+5** | **85** | 0.996222 | **0.997222** | +0.100 |
+| e8 6+5 | 93 | 0.998333 | **0.999111** | +0.078 |
+| e8 5+6 | 93 | 0.998500 | 0.998500 | 0.000 |
+
+Hadamard still improves every lane except 5+6 (flat), but the gains are much
+smaller than on the 8x synthetic fixture. The 85 B lane is **0.1889 points
+behind 6+5** and **0.1278 behind 5+6**, while **0.3111 ahead of 77 B** and
+**0.5777 ahead of 64 B**. That is close to the clean-corpus 0.218-point gap.
+
+So the real-corpus result is narrower than the synthetic one: the low-byte
+ordering survives, but the synthetic "gap closes to 0.05 points" effect does
+not generalize to real heavy tails. The honest reading is that 85 B is robustly
+above 64/77 B, not that it becomes equal to 93 B.
+
+`receipts/real_outlier.json` is the unedited output;
+`receipts/real_outlier.py` is the reproducer. No network: AG News is the local
+`ag_news_train.csv` file with per-split hashes in the receipt.
+
 ## What this changes
 
-* "Stronger" now has a receipt: the 85 B lane is robust to leading outlier
-  dimensions, and Hadamard is the reason the low-byte lanes survive.
+* "Stronger" now has two receipts: the 85 B lane is robust to leading outlier
+  dimensions on the synthetic stress test, and it stays above 64/77 B on real
+  heavy-tailed AG News. The synthetic gap-closing result does not generalize.
 * It does not change the frontier: 93 B is still the accuracy choice, 85 B the
   bytes choice. It makes the 85 B case less fragile.
 * No default lane, release constant, or collection is changed. The arena report
@@ -87,9 +120,10 @@ inside the seed span, so the 93 B pair is still effectively tied.
 
 ## Caveats
 
-* Synthetic stress test: 8 of 64 dimensions scaled 8x, 450/150, three splits.
-  It is not a claim about real high-dimensional outliers or a different
-  contamination model.
+* The synthetic fixture (8 of 64 dimensions scaled 8x, 450/150, three splits)
+  and the real text corpus (AG News LSA64, 3,000/600, three splits) are both
+  reported. The synthetic gap-closing result is not a general claim about real
+  outliers; the real corpus keeps the clean-corpus-sized gap.
 * The outlier corpus is small; the 93 B lanes are near the recall ceiling, so
   their headroom is limited and the 85 B gap can only shrink.
 * No latency claim here; the controlled 64D latency thread covers that.

@@ -1,7 +1,7 @@
 id = "outlier-64-85-93"
 project = "mycelium-db"
 kind = "codec-proposal"
-title = "At 64D, Hadamard keeps 85 B within 0.07 points of 93 B on an outlier corpus"
+title = "At 64D, Hadamard keeps 85 B near the 93 B frontier on synthetic and real outlier corpora"
 owner = "openhands"
 status = "verified"
 created = "2026-12-23"
@@ -18,13 +18,21 @@ hadamard = { d4_64 = 0.992000, e8_77 = 0.994667, e8_85 = 0.998222, e8_93 = 0.998
 identity = { d4_64 = 0.979778, e8_77 = 0.989334, e8_85 = 0.994444, e8_93 = 0.997333, e8_93_text = 0.998444 }
 hadamard_gain_points = { d4_64 = 1.2222, e8_77 = 0.5333, e8_85 = 0.3778, e8_93 = 0.1334, e8_93_text = 0.0445 }
 value = "Hadamard improves every lane on the outlier corpus, most at low bytes (+1.22 points for d4 64 B); the 85 B lane reaches 0.998222 and is only 0.0445 points behind 6+5 and 0.0667 behind 5+6, effectively tied, while beating 77 B by 0.3555 and 64 B by 0.6222 points. The outlier gap to 93 B is smaller than the clean-corpus gap, so the 85 B trade survives contamination."
-caveat = "synthetic stress test with 8/64 dimensions scaled 8x; not a claim about real high-dimensional outliers."
+real_corpus = "AG News LSA64, 3,000 fit / 600 queries, split seeds 7/11/23, TF-IDF 1-2 grams, 64D SVD, L2-normalised"
+real_hadamard = { d4_64 = 0.991445, e8_77 = 0.994111, e8_85 = 0.997222, e8_93 = 0.999111, e8_93_text = 0.998500 }
+real_identity = { d4_64 = 0.989944, e8_77 = 0.991945, e8_85 = 0.996222, e8_93 = 0.998333, e8_93_text = 0.998500 }
+real_hadamard_gain_points = { d4_64 = 0.1501, e8_77 = 0.2166, e8_85 = 0.1000, e8_93 = 0.0778, e8_93_text = 0.0 }
+real_max_kurtosis = [11.1476, 15.3404, 19.5602]
+real_top8_variance_share = [0.199484, 0.195922, 0.193384]
+caveat = "The synthetic outlier fixture narrows the 85-to-93 gap; the real text corpus does not. Both are reported; the synthetic result is not a general claim about real outliers."
 
 [verify]
 adapter = "arena"
 receipt = "receipts/check.json"
 outlier = "receipts/outlier.json"
 outlier_script = "receipts/outlier_eval.py"
+real_outlier = "receipts/real_outlier.json"
+real_outlier_script = "receipts/real_outlier.py"
 pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
 
 [submit]
