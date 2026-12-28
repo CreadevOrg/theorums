@@ -1,0 +1,37 @@
+id = "adc-d4-64"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "D4 q8 ADC reads 8x fewer bytes but is 5.4x slower in numpy"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-23"
+
+[claim]
+metric = "code-domain scan time and bytes at 64D"
+corpus = "SIFT-PCA64, 10k fit / 1k queries, seed 7"
+lane = "d4.v1.d64.b4.q8"
+bytes_per_code = 64
+codes = 10000
+adc_ms = 4439.24
+decoded_ms = 818.02
+adc_over_decoded = 5.427
+adc_recall_at_10 = 0.9851
+decoded_recall_at_10 = 0.9851
+max_distance_delta = 0.0
+bytes_read_adc = 640000
+bytes_read_decoded = 5120000
+refutation = "a numpy lookup-table ADC that reads only packed bytes is slower than decoding to float64 and scanning"
+value = "negative: the D4 ADC is exact (same recall, max distance delta 0) and reads 8x fewer bytes, but the numpy table lookup costs 4.44 s vs 0.82 s for the decoded scan. Bytes do not become latency without a native kernel; this thread does not claim an efficient code-domain scan."
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+adc = "receipts/adc_d4.json"
+adc_script = "receipts/adc_d4.py"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"
