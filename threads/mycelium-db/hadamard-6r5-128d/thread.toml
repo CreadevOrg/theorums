@@ -1,0 +1,33 @@
+id = "hadamard-6r5-128d"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "Hadamard 6+5 at 182 B does not transfer generally to 128D"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-28"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "fixed-128"
+baseline_lane = "e8.v1.d128.b8.q6.r5"
+candidate_lane = "e8.v1.d128.b8.q6.r5.t1-hadamard-s123"
+transform = "hadamard"
+transform_seed = 123
+bytes_per_code = { baseline = 182, candidate = 182, delta = 0 }
+hypothesis = "Hadamard 6+5 transfers to 128D: recall improves on both real 128D corpora and MSE does not worsen"
+sift_128 = { baseline_recall = 0.997900, candidate_recall = 0.998233, recall_delta_points = 0.033, baseline_mse = 0.456909, candidate_mse = 0.458937, per_seed_recall = [[0.9986, 0.9983], [0.9976, 0.9979], [0.9975, 0.9985]], positive_seeds = 2 }
+mnist_pca128 = { baseline_recall = 0.996733, candidate_recall = 0.998800, recall_delta_points = 0.2067, baseline_mse = 63.3512, candidate_mse = 11.9528, per_seed_recall = [[0.9958, 0.9982], [0.9972, 0.9992], [0.9972, 0.9990]], positive_seeds = 3 }
+synthetic_fixed_128 = { baseline_mse = 4.554e-05, candidate_mse = 5.492e-05, self_hit = 1.0 }
+refuted_by = "SIFT-128 mean recall gain is 0.033 points with one negative seed and mean MSE is 0.44% worse; only MNIST-PCA128 is a per-seed win"
+value = "the same-bytes Hadamard 6+5 effect at 64D does not transfer generally to 128D: MNIST-PCA128 gains +0.207 recall points and -81.1% MSE at 182 B on every seed, but SIFT-128 is a wash (+0.033 points, one seed negative, MSE 0.44% worse) and fixed-128 synthetic MSE rises 20.6%; status abandoned for a 128D default change, MNIST result recorded as corpus-specific"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6", sift_corpus_seed7 = "856898383f36ee39ccb6052d8f160e12dbfbe50b5ed558b9785faf9982378cbe", sift_corpus_seed11 = "7f3754c900879ad4262d3dc51e13f157e0990d63bdace309142173f1dc4410ee", sift_corpus_seed23 = "50e5bde45b2715a604aca320095ae84e9dda483e8865e51c7255bf72f5483383", mnist_corpus_seed7 = "e040d3bc3b7cb7964e660ed3e9ca9e82025902406d827d1c7852f8e7bd51735f", mnist_corpus_seed11 = "65492801e15116781447494cfdb370f3d3e63f9aa07732bcc2426f66aebf263e", mnist_corpus_seed23 = "c3049a2e288fe213f2ae3958a9ff363648d005a0597e48be9faed8a97c4c6e48", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", node = "24.22.3" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"
