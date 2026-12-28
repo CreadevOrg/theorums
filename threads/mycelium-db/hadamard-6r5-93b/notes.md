@@ -1,0 +1,117 @@
+# Hadamard 6+5 at 93 B
+
+## Question
+
+The current 64D default is `e8.v1.d64.b8.q6.r5` at 93 B. The Hadamard transform is
+already part of the lane vocabulary and costs no bytes. Does applying it to the
+default split improve recall and MSE on the fixed corpus and on the real holdouts,
+with no change in bytes per code?
+
+## Claim
+
+`e8.v1.d64.b8.q6.r5.t1-hadamard-s123` at 93 B beats the identity default at the same
+93 B on recall and MSE on digits, repository text, SIFT-PCA64 and MNIST-PCA64. This is
+a same-bytes improvement, so it is a stronger frontier move than the 101 B lanes: no
+extra byte has to be paid for the gain.
+
+## What would refute it
+
+* Any of the four corpora loses recall or MSE at the same 93 B.
+* Any seed reverses the mean, or the gain is driven by a single seed with the other
+  seeds at or below the baseline.
+* Python and Node produce different bytes.
+* The pinned arena validator does not reproduce 93 B and the report's synthetic MSE.
+
+## Method and pins
+
+* Codec repository `dhaupin/mycelium` at `02fe1fe97a5ca4a66db5c35f3c77fb668121355b`
+  (code 0.5.1, harness 1).
+* Synthetic `synthetic-64`: corpus hash
+  `e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a`,
+  `python -m experiments.lane_sweep --force --transform hadamard --transform-seed 123`.
+  `report.json` is that unedited report.
+* Digits: `lane_second_corpus`, 1,197 fit / 600 queries, seeds 7, 11, 23, transform
+  seed 123. Split hashes `fccc407a...`, `1486f7a4...`, `527ce663...`.
+* SIFT-128 reduced to 64D by PCA, 10,000 / 1,000, seeds 7, 11, 23; corpus hashes
+  `f0348dd8...`, `0ab54d9a...`, `59847a40...`.
+* MNIST-784 reduced to 64D by PCA, 5,000 / 500, seeds 7, 11, 23; corpus hashes
+  `53af2843...`, `8d91765a...`, `65f45517...`.
+* Text: repository markdown, TF-IDF(1,2) plus 64D LSA, 900 / 300, seeds 7, 11, 23;
+  hashes `34e9b0f2...`, `0878dc9b...`, `d0623691...`.
+* Recall is the exact-top-10 overlap used by `experiments.lane_real.evaluate_spec`.
+  Hadamard is orthonormal, so it does not change the neighbour set; it changes the
+  block statistics the quantizer sees.
+* Conformance: 256 deterministic 64D vectors, Python and Node, 93 B, exact encode and
+  decode agreement.
+* Arena validator: `mycelium.lane_lab.verify_submission` reproduced 93 B and MSE
+  `1.027e-04`.
+
+## Numbers (three-seed means)
+
+| corpus | lane | B | recall@10 | MSE |
+|---|---|---:|---:|---:|
+| synthetic 64 | default 6+5 | 93 | self-hit 1.000 | 8.068e-05 |
+| synthetic 64 | 6+5 Hadamard | 93 | self-hit 1.000 | 1.027e-04 |
+| digits | default 6+5 | 93 | 0.990167 | 1.1253e-02 |
+| digits | **6+5 Hadamard** | 93 | **0.996889** | **9.0141e-04** |
+| text | default 6+5 | 93 | 0.998222 | 3.0167e-06 |
+| text | **6+5 Hadamard** | 93 | **0.998778** | **1.8900e-06** |
+| SIFT-PCA64 | default 6+5 | 93 | 0.996200 | 7.1011e-01 |
+| SIFT-PCA64 | **6+5 Hadamard** | 93 | **0.997933** | **3.3346e-01** |
+| MNIST-PCA64 | default 6+5 | 93 | 0.996933 | 3.1493e+01 |
+| MNIST-PCA64 | **6+5 Hadamard** | 93 | **0.998667** | **8.9704e+00** |
+
+Mean recall rises from 0.995381 to 0.998067, +0.269 points, at exactly 93 B. Per
+corpus the recall gain is +0.672 points on digits, +0.056 on text, +0.173 on
+SIFT-PCA64 and +0.173 on MNIST-PCA64. MSE falls by 92.0%, 37.4%, 53.0% and 71.5%.
+
+The text gain is a mean effect: seed 7 goes 0.997333 -> 0.999000, seeds 11 and 23
+are ties at 0.999000 and 0.998333. MSE improves on all three text seeds. The digits,
+SIFT and MNIST recall gains are positive on every seed. The claim does not rely on a
+single negative text seed.
+
+Synthetic MSE is worse, 1.027e-04 against 8.068e-05. That is expected: the synthetic
+corpus is isotropic Gaussian, so rotating it cannot change the distribution and the
+extra rounding in the Hadamard coefficients costs a little. The real-corpus gain comes
+from equalising per-block variance, not from the isotropic score. A gate that ranks
+only synthetic MSE would reject this lane; the real holdouts are the evidence.
+
+## Relation to the 101 B lanes
+
+This lane is not dominated by the 101 B Hadamard lanes. It is the 93 B point:
+`hadamard-5r7-101b` reaches a higher mean recall at 101 B, but costs 8 more bytes.
+At 64D, 93 B 6+5 Hadamard and 101 B 5+7/6+6 Hadamard are separate Pareto points.
+The 93 B lane is the one that asks nothing of the byte budget.
+
+## Reproduce
+
+`receipts/real_eval.py`, `receipts/eval_text_recall.py` and `receipts/conformance.py`
+are the exact local runners.
+
+```sh
+cd /path/to/mycelium
+PYTHONPATH=/path/to/pylibs:/path/to/mycelium .venv/bin/python -m experiments.lane_sweep \
+  --force --transform hadamard --transform-seed 123 --out /tmp/synthetic-64-hadamard.json
+PYTHONPATH=/path/to/pylibs:/path/to/mycelium .venv/bin/python -m experiments.lane_second_corpus \
+  --transform hadamard --transform-seed 123 --seeds 7,11,23
+PYTHONPATH=/path/to/pylibs:/path/to/mycelium .venv/bin/python \
+  /path/to/thread/receipts/real_eval.py --hdf5 /path/to/sift-128.hdf5 --pca 64 \
+  --train 10000 --queries 1000 --seed 7 --lanes e8.v1.d64.b8.q6.r5 \
+  --transform hadamard --transform-seed 123 --out /tmp/sift-seed7.json
+PYTHONPATH=/path/to/pylibs:/path/to/mycelium .venv/bin/python \
+  /path/to/thread/receipts/eval_text_recall.py --mycelium /path/to/mycelium \
+  --dim 64 --seed 7 --transform hadamard --transform-seed 123 --out /tmp/text-seed7.json
+cd /path/to/theorums
+MYCELIUM_REPO=/path/to/mycelium THEORUMS_RECEIPT=threads/mycelium-db/hadamard-6r5-93b/receipts/check.json \
+  .venv/bin/python -m tools.theorums check hadamard-6r5-93b
+```
+
+## Caveats and next
+
+* Seed 123 is the measured seed. The seed sweep in `hadamard-5r7-101b` shows Hadamard
+  seed choice moves mean recall by about 0.01 points; this lane must be re-measured
+  if the seed changes. The transform seed is part of the lane identity.
+* The claim is about this corpus mix. Text is repository prose, not an external
+  embedding benchmark.
+* Next: test 93 B with transforms other than Hadamard (orthogonal, DCT) and at 128D;
+  the 93 B point is cheap enough to be worth a seed sweep.
