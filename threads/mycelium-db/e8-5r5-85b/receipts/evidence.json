@@ -1,0 +1,570 @@
+{
+  "schema": "mycelium-lane-evidence@1",
+  "pins": {
+    "repo": "dhaupin/mycelium",
+    "commit": "02fe1fe97a5ca4a66db5c35f3c77fb668121355b",
+    "code_version": "0.5.1",
+    "harness_version": "1",
+    "transform_seed": 123
+  },
+  "corpora": {},
+  "transform_seeds": {
+    "1": {
+      "digits": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9942776666666666,
+          "mse": 0.00350189
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.994333,
+            "mse": 0.00334628
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.994667,
+            "mse": 0.00382977
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.993833,
+            "mse": 0.00332962
+          }
+        ]
+      },
+      "text": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9976666666666666,
+          "mse": 8.116666666666666e-06
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.997667,
+            "mse": 7.94e-06
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.997333,
+            "mse": 8.55e-06
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.998,
+            "mse": 7.86e-06
+          }
+        ]
+      },
+      "sift": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9946,
+          "mse": 1.4031653899999998
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.995,
+            "mse": 1.42635089
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9954,
+            "mse": 1.39831536
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9934,
+            "mse": 1.38482992
+          }
+        ]
+      },
+      "mnist": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9964,
+          "mse": 38.31182410333333
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.996,
+            "mse": 40.61969709
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9964,
+            "mse": 36.66239527
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9968,
+            "mse": 37.65337995
+          }
+        ]
+      },
+      "mean_recall_at_10": 0.9957360833333333
+    },
+    "7": {
+      "digits": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.993389,
+          "mse": 0.003548616666666667
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.993167,
+            "mse": 0.0029199
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.993833,
+            "mse": 0.00479643
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.993167,
+            "mse": 0.00292952
+          }
+        ]
+      },
+      "text": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9981110000000001,
+          "mse": 8.073333333333335e-06
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.998333,
+            "mse": 7.89e-06
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.998,
+            "mse": 8.63e-06
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.998,
+            "mse": 7.7e-06
+          }
+        ]
+      },
+      "sift": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9949333333333333,
+          "mse": 1.4084047833333333
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.9948,
+            "mse": 1.35993911
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9952,
+            "mse": 1.39924149
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9948,
+            "mse": 1.46603375
+          }
+        ]
+      },
+      "mnist": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9963333333333333,
+          "mse": 37.41796034
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.9964,
+            "mse": 36.86286446
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9966,
+            "mse": 38.74155142
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.996,
+            "mse": 36.64946514
+          }
+        ]
+      },
+      "mean_recall_at_10": 0.9956916666666666
+    },
+    "42": {
+      "digits": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9935,
+          "mse": 0.004017983333333333
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.994167,
+            "mse": 0.00340034
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.991833,
+            "mse": 0.00522881
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9945,
+            "mse": 0.0034248
+          }
+        ]
+      },
+      "text": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9979999999999999,
+          "mse": 8.406666666666667e-06
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.998333,
+            "mse": 8.37e-06
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.998,
+            "mse": 8.28e-06
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.997667,
+            "mse": 8.57e-06
+          }
+        ]
+      },
+      "sift": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9952666666666667,
+          "mse": 1.3864562266666667
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.995,
+            "mse": 1.27105844
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9953,
+            "mse": 1.44674377
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9955,
+            "mse": 1.44156647
+          }
+        ]
+      },
+      "mnist": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.996,
+          "mse": 39.03974254333334
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.996,
+            "mse": 38.60061008
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9958,
+            "mse": 37.36533542
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9962,
+            "mse": 41.15328213
+          }
+        ]
+      },
+      "mean_recall_at_10": 0.9956916666666666
+    },
+    "123": {
+      "digits": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.994389,
+          "mse": 0.0036322066666666666
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.9945,
+            "mse": 0.00312008
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.994667,
+            "mse": 0.00463653
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.994,
+            "mse": 0.00314001
+          }
+        ]
+      },
+      "text": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9981110000000001,
+          "mse": 8.036666666666667e-06
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.997333,
+            "mse": 8.82e-06
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.998333,
+            "mse": 7.38e-06
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.998667,
+            "mse": 7.91e-06
+          }
+        ]
+      },
+      "sift": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.9954333333333333,
+          "mse": 1.4197699733333333
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.9959,
+            "mse": 1.44167349
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9947,
+            "mse": 1.51488971
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9957,
+            "mse": 1.30274672
+          }
+        ]
+      },
+      "mnist": {
+        "bytes_per_code": 85,
+        "runs": 3,
+        "mean": {
+          "recall_at_10": 0.997,
+          "mse": 38.36950139333333
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "recall_at_10": 0.9968,
+            "mse": 37.78607415
+          },
+          {
+            "seed": 11,
+            "recall_at_10": 0.9964,
+            "mse": 40.88357811
+          },
+          {
+            "seed": 23,
+            "recall_at_10": 0.9978,
+            "mse": 36.43885192
+          }
+        ]
+      },
+      "mean_recall_at_10": 0.9962333333333333
+    }
+  },
+  "summary": {
+    "bytes_per_code": 85,
+    "mean_recall_at_10": 0.9958381875,
+    "span_points": 0.05416666666666625,
+    "transform_seeds": [
+      1,
+      7,
+      42,
+      123
+    ],
+    "corpus_seeds": [
+      7,
+      11,
+      23
+    ]
+  },
+  "split_sweep_85b": {
+    "e8.v1.d64.b8.q5.r5": {
+      "bytes_per_code": 85,
+      "mean_recall_at_10": 0.9962333333333333,
+      "per_corpus": {
+        "digits": 0.994389,
+        "text": 0.9981110000000001,
+        "sift": 0.9954333333333333,
+        "mnist": 0.997
+      },
+      "mse": {
+        "digits": 0.0036322066666666666,
+        "text": 8.036666666666667e-06,
+        "sift": 1.4197699733333333,
+        "mnist": 38.36950139333333
+      }
+    },
+    "e8.v1.d64.b8.q4.r6": {
+      "bytes_per_code": 85,
+      "mean_recall_at_10": 0.9957334166666666,
+      "per_corpus": {
+        "digits": 0.9934446666666666,
+        "text": 0.9982223333333332,
+        "sift": 0.9945333333333334,
+        "mnist": 0.9967333333333332
+      },
+      "mse": {
+        "digits": 0.0037839666666666665,
+        "text": 8.726666666666667e-06,
+        "sift": 1.5244474366666667,
+        "mnist": 41.306832496666665
+      }
+    },
+    "e8.v1.d64.b8.q6.r4": {
+      "bytes_per_code": 85,
+      "mean_recall_at_10": 0.995725,
+      "per_corpus": {
+        "digits": 0.9943333333333334,
+        "text": 0.9983333333333334,
+        "sift": 0.9942333333333333,
+        "mnist": 0.996
+      },
+      "mse": {
+        "digits": 0.0041337,
+        "text": 8.69e-06,
+        "sift": 1.5291490866666668,
+        "mnist": 41.17266176333333
+      }
+    },
+    "e8.v1.d64.b8.q3.r7": {
+      "bytes_per_code": 85,
+      "mean_recall_at_10": 0.9955693333333333,
+      "per_corpus": {
+        "digits": 0.9944996666666667,
+        "text": 0.9977776666666666,
+        "sift": 0.9943333333333334,
+        "mnist": 0.9956666666666667
+      },
+      "mse": {
+        "digits": 0.004131116666666667,
+        "text": 1.1503333333333334e-05,
+        "sift": 2.0142820699999997,
+        "mnist": 54.55406187666667
+      }
+    },
+    "e8.v1.d64.b8.q7.r3": {
+      "bytes_per_code": 85,
+      "mean_recall_at_10": 0.9950944166666666,
+      "per_corpus": {
+        "digits": 0.9928333333333333,
+        "text": 0.9977776666666666,
+        "sift": 0.9939666666666667,
+        "mnist": 0.9958
+      },
+      "mse": {
+        "digits": 0.005441536666666667,
+        "text": 1.1433333333333333e-05,
+        "sift": 2.01837662,
+        "mnist": 54.621310073333326
+      }
+    },
+    "e8.v1.d64.b8.q2.r8": {
+      "bytes_per_code": 85,
+      "mean_recall_at_10": 0.9947779166666666,
+      "per_corpus": {
+        "digits": 0.9953336666666667,
+        "text": 0.9967779999999999,
+        "sift": 0.9922,
+        "mnist": 0.9948
+      },
+      "mse": {
+        "digits": 0.0017897066666666666,
+        "text": 2.3036666666666666e-05,
+        "sift": 3.64838719,
+        "mnist": 85.34480704666667
+      }
+    },
+    "e8.v1.d64.b8.q8.r2": {
+      "bytes_per_code": 85,
+      "mean_recall_at_10": 0.99304725,
+      "per_corpus": {
+        "digits": 0.9902223333333332,
+        "text": 0.9966666666666667,
+        "sift": 0.9910333333333333,
+        "mnist": 0.9942666666666667
+      },
+      "mse": {
+        "digits": 0.011338863333333333,
+        "text": 2.5269999999999997e-05,
+        "sift": 4.46059645,
+        "mnist": 119.45300880666666
+      }
+    }
+  },
+  "reference": {
+    "e8_6r5_93b": {
+      "mean_recall_at_10": 0.9980166458333334,
+      "baseline_default_93b": {
+        "digits": 0.990167,
+        "mnist": 0.996933,
+        "sift": 0.9962,
+        "text": 0.998222
+      }
+    },
+    "d4_q8_64b": {
+      "mean_recall_at_10": 0.987753,
+      "source": "threads/mycelium-db/d4-hadamard-64b"
+    }
+  }
+}

@@ -41,7 +41,7 @@ Follow-up hypotheses, written before the seed sweep and the low-byte probe:
   decode.
 * Arena validator reproduces 64 B and MSE `3.217760e-03`.
 * Transform seeds 1, 7, 42, 123; each evaluated on the same four corpora and three
-  data seeds. The 56 B point is d4 q7; 77 B and 85 B are e8 5+4 and 5+5. 72 B has
+  data seeds. The 56 B point is d4 q7; 77 B and 85 B are e8 4+5 and 5+5. 72 B has
   no lane: `base_bits` is capped at 8 (`LaneSpec` raises for q9), so the nearest
   higher point is 77 B.
 
@@ -95,7 +95,7 @@ Means over transform seeds 1, 7, 42, 123; 93 B is the four-seed e8 6+5 lane.
 |---|---:|---:|---:|---:|
 | d4 q7 Hadamard | 56 | 0.976617 | 0.191 pts | 37 |
 | **d4 q8 Hadamard** | **64** | **0.987753** | **0.058 pts** | **29** |
-| e8 5+4 Hadamard | 77 | 0.991300 | 0.089 pts | 16 |
+| e8 4+5 Hadamard | 77 | 0.991217 | 0.058 pts | 16 |
 | e8 5+5 Hadamard | 85 | 0.995838 | 0.054 pts | 8 |
 | e8 6+5 Hadamard | 93 | 0.998017 | 0.025 pts | 0 |
 
@@ -104,8 +104,8 @@ Marginal return:
 | step | delta points | bytes | points per byte |
 |---|---:|---:|---:|
 | 56 → 64 | +1.114 | 8 | **0.001392** |
-| 64 → 77 | +0.355 | 13 | 0.000273 |
-| 77 → 85 | +0.454 | 8 | 0.000567 |
+| 64 → 77 | +0.346 | 13 | 0.000266 |
+| 77 → 85 | +0.462 | 8 | 0.000578 |
 | 85 → 93 | +0.218 | 8 | 0.000272 |
 
 64 B remains the marginal knee. 85 B is a secondary sweet spot: it is only 0.218
@@ -118,7 +118,8 @@ The 64 B point gives up **1.026 recall points** for **29 fewer bytes** (-31.2%)
 versus 93 B. The 64 B point is the knee because it has the best marginal return,
 and it is a genuine frontier point because d4 q8 identity is worse on every
 corpus. The curve is otherwise smooth; 85 B is the only other point worth a
-separate look if a caller wants near-93 B recall with 8 B less.
+separate look if a caller wants near-93 B recall with 8 B less, and it is
+recorded as `threads/mycelium-db/e8-5r5-85b/`.
 
 This is a low-byte candidate, not a replacement for the 93 B lane. A caller that
 needs the last point of recall should stay on 93 B e8 6+5 Hadamard; a caller that
