@@ -99,6 +99,31 @@ isotropic Gaussian, where a rotation cannot change the distribution; the real-co
 gain comes from equalising per-block variance before the 5-bit base quantizer, not
 from the synthetic score. Synthetic MSE alone would have killed this lane.
 
+## Seed sweep (transform seed is an axis)
+
+After the seed-123 result, the same 5+7 and 6+6 lanes were run at transform seeds 1,
+7 and 42, with data seeds 7, 11 and 23 on all four corpora. Three-seed mean recall:
+
+| transform seed | 5+7 mean | 6+6 mean |
+|---:|---:|---:|
+| 1 | 0.999050 | 0.998969 |
+| 7 | 0.999114 | 0.998975 |
+| 42 | 0.998992 | 0.999139 |
+| 123 | 0.999092 | 0.999011 |
+
+The whole table spans 0.000147 (0.0147 points). The 5+7 versus 6+6 sign flips with
+the seed: 5+7 wins at seeds 1, 7 and 123, 6+6 wins at seed 42. Seed 123 is not the
+best seed under this criterion; seed 7 for 5+7 and seed 42 for 6+6 are each 0.002 to
+0.005 points higher. Those differences are below anything this sample resolves.
+
+The defensible conclusion is therefore about the Hadamard family, not about one seed:
+at 101 B a seeded Hadamard rotation puts both 5+7 and 6+6 above the 93 B default and
+above 4+8 identity, and seed selection within that family is noise at this scale. The
+proposal keeps seed 123 because it was the pre-registered seed for the first
+measurement; a maintainer should choose the seed with a held-out rule, not by taking
+the maximum of this table. `receipts/seed_evidence.json` carries the full per-corpus
+aggregate.
+
 ## What supported and what refuted it
 
 Supported: Hadamard plus 5+7 improves every real corpus at 101 B, and beats the 93 B
@@ -107,9 +132,10 @@ default on all four. The conformance check and the pinned validator both pass.
 Refuted or bounded:
 
 * The claim is not universal. Hadamard is seed-sensitive in earlier repository work
-  (T270: no single basis wins everywhere), and only seed 123 was measured here. A
-  different seed can lose a fraction of a point; the lane must be re-measured if the
-  seed changes.
+  (T270: no single basis wins everywhere). The seed sweep above shows the seed effect
+  is larger than the 5+7/6+6 split difference, so "5+7 seed 123 is the best 101 B
+  point" is refuted; "a seeded Hadamard 101 B lane is better than the 93 B default and
+  4+8" is supported.
 * 4+8 identity still has lower MSE on the synthetic profile, so 5+7 Hadamard is not a
   synthetic-MSE win.
 * 6+6 Hadamard is a serious alternative at the same bytes. This thread does not claim
@@ -151,8 +177,9 @@ MNIST-PCA64 runs; `receipts/lane_submit.json` is the arena verifier's own receip
 
 ## Next
 
-1. Sweep Hadamard seeds 1, 7, 42, 123 on 5+7 and 6+6 at 101 B. The seed is part of the
-   lane identity and must earn its place.
+1. Choose a transform seed by a held-out rule, not by the maximum of the seed table.
+   The seed is part of the lane identity and the sweep shows it moves the mean by more
+   than the 5+7/6+6 split does.
 2. Repeat the 5+7/6+6 comparison at 128 dimensions, where the 6+6 split is already the
    stronger identity lane.
 3. Keep 4+8 identity as the synthetic-MSE control; do not discard it.
