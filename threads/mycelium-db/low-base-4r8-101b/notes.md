@@ -61,7 +61,7 @@ At the same 101 B as T42b 7+5:
 | digits recall | 0.995611 | 0.995278 | **0.997333** | 4+8 |
 | digits MSE | 0.002644 | 0.002608 | **0.001423** | 4+8 |
 | text recall | **0.999333** | 0.998667 | **0.999333** | tie |
-| text MSE | **9.1e-07** | 8.6e-07 | 9.9e-07 | 6+6 by 8% |
+| text MSE | 9.1e-07 | **8.6e-07** | 9.9e-07 | 6+6 by 13% |
 | SIFT recall | **0.998433** | 0.998400 | 0.998200 | 7+5 |
 | SIFT MSE | 0.171712 | **0.166505** | 0.194750 | 6+6 |
 | MNIST recall | 0.998267 | 0.998133 | **0.998333** | 4+8 |
@@ -84,7 +84,7 @@ SIFT and MNIST.
 
 Refutes a stronger universal claim: 4+8 is **not** the best 101 B lane on SIFT (7+5 has
 +0.023 points recall and 12% lower MSE; 6+6 has +0.020 points and 15% lower MSE), and on
-text 6+6 has 8% lower MSE at the same recall. So the proposal is a default improvement with
+text 6+6 has 13% lower MSE at the same recall. So the proposal is a default improvement with
 a corpus-dependent 101 B tie-break, not a replacement for every 101 B lane.
 
 ## Status
