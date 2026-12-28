@@ -46,6 +46,9 @@ Follow-up hypotheses, written before the seed sweep and the low-byte probe:
   for q9), so the nearest higher point is 77 B.
 * Low-end probe: e8 3+4 and 2+5 at 61 B, and e8 2+4 at 53 B, on the same corpora
   and seeds. These test whether the d4 q7 point is the best low-byte choice.
+* 69 B probe: all five legal e8 splits at 69 B (`q2.r6` through `q6.r2`) at
+  transform seed 123; the best, `q4.r4`, was then rerun at seeds 1, 7 and 42.
+  This tests whether a 69 B e8 point can fill the 64-77 B gap.
 
 ## Numbers
 
@@ -124,11 +127,19 @@ at 56 B. The d4 q7 point wins at fewer bytes than either 61 B e8 lane. e8 2+5
 does win digits alone (0.9698 vs 0.9674), but loses text, SIFT and MNIST, and the
 four-corpus mean is the ranking axis.
 
+The 69 B e8 probe also fails to fill the 64-77 B gap. All five legal splits are
+below d4 q8 at 64 B at transform seed 123: q4.r4 0.982078, q3.r5 0.981606,
+q2.r6 0.980500, q5.r3 0.980392, q6.r2 0.973042. The best, q4.r4, has a four-seed
+mean of 0.982136 (span 0.0675), still 0.562 points below d4 q8's 0.987753. So
+d4 q8 at 64 B dominates every 69 B e8 lane on both recall and bytes; the gap to
+77 B is real, not an artefact of an untested byte width.
+
 ## Where this sits on the frontier
 
 The 64 B point gives up **1.026 recall points** for **29 fewer bytes** (-31.2%)
 versus 93 B. It is the last high-return point before the curve flattens, and it
-is a genuine frontier point because d4 q8 identity is worse on every corpus. The curve is otherwise smooth; 85 B is the only other point worth a
+is a genuine frontier point because d4 q8 identity is worse on every corpus and
+every 69 B e8 split is below it. The curve is otherwise smooth; 85 B is the only other point worth a
 separate look if a caller wants near-93 B recall with 8 B less, and it is
 recorded as `threads/mycelium-db/e8-5r5-85b/`.
 
