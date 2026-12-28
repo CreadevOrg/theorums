@@ -1,7 +1,7 @@
 id = "latency-64-85-93"
 project = "mycelium-db"
 kind = "codec-proposal"
-title = "At 64D, d4 q8 is the throughput lane; 85 B and 93 B are tied"
+title = "At 64D and 128D, d4 q8 is the throughput lane; e8 lanes are tied across byte widths"
 owner = "openhands"
 status = "verified"
 created = "2026-12-23"
@@ -17,7 +17,10 @@ warmup = 3
 sift = { encode_ms_p50 = { d4_64 = 464.38, e8_85 = 1281.31, e8_93 = 1275.39 }, decode_ms_p50 = { d4_64 = 105.96, e8_85 = 337.14, e8_93 = 360.63 }, search_ms_p50 = { d4_64 = 175.70, e8_85 = 172.07, e8_93 = 171.52 }, recall_at_10 = { d4_64 = 0.985100, e8_85 = 0.995900, e8_93 = 0.997900 } }
 mnist = { encode_ms_p50 = { d4_64 = 247.50, e8_85 = 644.90, e8_93 = 645.61 }, decode_ms_p50 = { d4_64 = 53.05, e8_85 = 171.00, e8_93 = 181.31 }, search_ms_p50 = { d4_64 = 43.15, e8_85 = 43.33, e8_93 = 43.37 }, recall_at_10 = { d4_64 = 0.992200, e8_85 = 0.996800, e8_93 = 0.999400 } }
 speedups = { encode_64_vs_e8 = "2.61-2.76x", decode_64_vs_e8 = "3.18-3.42x", encode_85_vs_93 = "1.00x", decode_85_vs_93 = "1.06-1.07x", search_all = "within 2%" }
-value = "d4 q8 at 64 B encodes 2.6-2.8x faster and decodes 3.2-3.4x faster than either e8 lane; 85 B and 93 B are tied on encode, 85 B decodes about 6-7% faster, and flat search is bytes-blind and identical. The speed is paid for with 0.8-1.1 recall points; this is a throughput point, not an accuracy point."
+sift_128 = { encode_ms_p50 = { d4_128 = 475.55, e8_134 = 1313.18, e8_182 = 1300.07 }, decode_ms_p50 = { d4_128 = 111.10, e8_134 = 324.18, e8_182 = 368.78 }, search_ms_p50 = { d4_128 = 191.60, e8_134 = 189.40, e8_182 = 192.40 }, recall_at_10 = { d4_128 = 0.987700, e8_134 = 0.981300, e8_182 = 0.997900 } }
+mnist_128 = { encode_ms_p50 = { d4_128 = 249.07, e8_134 = 659.29, e8_182 = 657.42 }, decode_ms_p50 = { d4_128 = 54.61, e8_134 = 161.13, e8_182 = 184.09 }, search_ms_p50 = { d4_128 = 47.13, e8_134 = 47.24, e8_182 = 46.88 }, recall_at_10 = { d4_128 = 0.992000, e8_134 = 0.986000, e8_182 = 0.998200 } }
+speedups_128 = { encode_128_vs_e8 = "2.64-2.65x", decode_128_vs_e8 = "2.92-3.37x", e8_134_vs_182_encode = "1.00-1.01x", search_all = "within 2%" }
+value = "d4 q8 at 64 B encodes 2.6-2.8x faster and decodes 3.2-3.4x faster than either e8 lane at 64D; at 128D the same lane is 2.64-2.65x faster to encode and 2.92-3.37x faster to decode. The e8 85/93 B pair is tied on encode and the 85 B lane decodes 6-7% faster; at 128D the 134 B and 182 B e8 lanes are tied on encode and the smaller decodes 12% faster. Flat search is bytes-blind and identical. The speed is paid for with recall; this is a throughput point, not an accuracy point."
 harness_note = "arena lane_sweep and real_eval timings are one-shot over 128 or one corpus pass; they do not support a speed claim. This thread uses 9 reps with 3 warmups and p50/p95."
 
 [verify]
@@ -25,6 +28,8 @@ adapter = "arena"
 receipt = "receipts/check.json"
 latency = "receipts/latency.json"
 latency_script = "receipts/latency_64.py"
+latency_128 = "receipts/latency_128.json"
+latency_128_script = "receipts/latency_128.py"
 pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
 
 [submit]

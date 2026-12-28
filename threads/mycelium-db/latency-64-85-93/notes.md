@@ -98,10 +98,39 @@ three lanes land within 2% and the differences are noise. A real ANN index that
 reads stored codes would see the 29 B/code reduction as bandwidth and memory,
 but this benchmark does not model that.
 
+## 128D follow-up
+
+The same controlled run at 128D uses d4 q8 (128 B), e8 4+4 (134 B) and e8 6+5
+(182 B), on SIFT-PCA128 and MNIST-PCA128, same reps and warmups.
+
+SIFT-PCA128, 10,000 vectors, 1,000 queries:
+
+| lane | B | encode p50 | decode p50 | search p50 | recall@10 |
+|---|---:|---:|---:|---:|---:|
+| **d4 q8** | **128** | **475.55 ms** | **111.10 ms** | 191.60 ms | 0.987700 |
+| e8 4+4 | 134 | 1313.18 ms | 324.18 ms | 189.40 ms | 0.981300 |
+| e8 6+5 | 182 | 1300.07 ms | 368.78 ms | 192.40 ms | 0.997900 |
+
+MNIST-PCA128, 5,000 vectors, 500 queries:
+
+| lane | B | encode p50 | decode p50 | search p50 | recall@10 |
+|---|---:|---:|---:|---:|---:|
+| **d4 q8** | **128** | **249.07 ms** | **54.61 ms** | 47.13 ms | 0.992000 |
+| e8 4+4 | 134 | 659.29 ms | 161.13 ms | 47.24 ms | 0.986000 |
+| e8 6+5 | 182 | 657.42 ms | 184.09 ms | 46.88 ms | 0.998200 |
+
+At 128D d4 q8 is **2.64-2.65x faster to encode** and **2.92-3.37x faster to
+decode** than e8. The e8 134 B and 182 B lanes are tied on encode; the 134 B lane
+decodes about 12% faster. Search is again within 2% and bytes-blind. d4 q8 also
+beats e8 4+4 on recall at fewer bytes on both 128D corpora, so the d4 throughput
+advantage is not a 64D artefact. `receipts/latency_128.json` is the unedited
+output; `receipts/latency_128.py` is the reproducer.
+
 ## What this changes
 
 * The 64 B d4 lane is the throughput choice when encode/decode time matters more
-  than the last recall point.
+  than the last recall point. The same d4 advantage holds at 128D, where d4 q8
+  also beats e8 4+4 on recall at fewer bytes.
 * The 85 B lane is not faster than 93 B on encode and only marginally faster on
   decode; its case remains bytes at near-frontier recall, not speed.
 * No default lane, release constant, or collection is changed. The arena report
