@@ -1,0 +1,138 @@
+{
+  "corpora": {
+    "fixed-128": {
+      "baseline_mse": 4.554e-05,
+      "e8.v1.d128.b8.q6.r5.t1-hadamard-s123": {
+        "bytes_per_code": 182,
+        "mean": {
+          "mse": 5.492e-05,
+          "self_hit": 1.0
+        },
+        "runs": 1
+      }
+    },
+    "mnist-pca128": {
+      "e8.v1.d128.b8.q6.r5": {
+        "bytes_per_code": 182,
+        "mean": {
+          "mse": 63.35117405333333,
+          "recall_at_10": 0.9967333333333332
+        },
+        "per_seed": [
+          {
+            "bytes_per_code": 182,
+            "mse": 65.77753895,
+            "recall_at_10": 0.9958,
+            "seed": 7
+          },
+          {
+            "bytes_per_code": 182,
+            "mse": 70.124209,
+            "recall_at_10": 0.9972,
+            "seed": 11
+          },
+          {
+            "bytes_per_code": 182,
+            "mse": 54.15177421,
+            "recall_at_10": 0.9972,
+            "seed": 23
+          }
+        ],
+        "runs": 3
+      },
+      "e8.v1.d128.b8.q6.r5.t1-hadamard-s123": {
+        "bytes_per_code": 182,
+        "mean": {
+          "mse": 11.952775773333334,
+          "recall_at_10": 0.9988
+        },
+        "per_seed": [
+          {
+            "bytes_per_code": 182,
+            "mse": 11.36725496,
+            "recall_at_10": 0.9982,
+            "seed": 7
+          },
+          {
+            "bytes_per_code": 182,
+            "mse": 12.96479584,
+            "recall_at_10": 0.9992,
+            "seed": 11
+          },
+          {
+            "bytes_per_code": 182,
+            "mse": 11.52627652,
+            "recall_at_10": 0.999,
+            "seed": 23
+          }
+        ],
+        "runs": 3
+      }
+    },
+    "sift-128": {
+      "e8.v1.d128.b8.q6.r5": {
+        "bytes_per_code": 182,
+        "mean": {
+          "mse": 0.45690904,
+          "recall_at_10": 0.9979
+        },
+        "per_seed": [
+          {
+            "bytes_per_code": 182,
+            "mse": 0.47112203,
+            "recall_at_10": 0.9986,
+            "seed": 7
+          },
+          {
+            "bytes_per_code": 182,
+            "mse": 0.45362002,
+            "recall_at_10": 0.9976,
+            "seed": 11
+          },
+          {
+            "bytes_per_code": 182,
+            "mse": 0.44598507,
+            "recall_at_10": 0.9975,
+            "seed": 23
+          }
+        ],
+        "runs": 3
+      },
+      "e8.v1.d128.b8.q6.r5.t1-hadamard-s123": {
+        "bytes_per_code": 182,
+        "mean": {
+          "mse": 0.45893663,
+          "recall_at_10": 0.9982333333333333
+        },
+        "per_seed": [
+          {
+            "bytes_per_code": 182,
+            "mse": 0.44523028,
+            "recall_at_10": 0.9983,
+            "seed": 7
+          },
+          {
+            "bytes_per_code": 182,
+            "mse": 0.46729211,
+            "recall_at_10": 0.9979,
+            "seed": 11
+          },
+          {
+            "bytes_per_code": 182,
+            "mse": 0.4642875,
+            "recall_at_10": 0.9985,
+            "seed": 23
+          }
+        ],
+        "runs": 3
+      }
+    }
+  },
+  "pins": {
+    "code_version": "0.5.1",
+    "commit": "02fe1fe97a5ca4a66db5c35f3c77fb668121355b",
+    "repo": "dhaupin/mycelium",
+    "transform_seed": 123
+  },
+  "schema": "mycelium-lane-evidence@1"
+}

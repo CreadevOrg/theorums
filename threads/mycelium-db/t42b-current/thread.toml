@@ -1,0 +1,29 @@
+id = "t42b-current"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "T42b on current staging: the warm baseline is 56/56 and 7+5 buys +0.54 points, not +0.60"
+owner = "openhands"
+status = "verified"
+created = "2026-12-27"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "synthetic-64"
+baseline_lane = "e8.v1.d64.b8.q6.r5"
+candidate_lane = "e8.v1.d64.b8.q7.r5"
+bytes_per_code = { baseline = 93, candidate = 101, delta = 8 }
+recall_at_10 = { baseline = 0.990167, candidate = 0.995611, delta_points = 0.544 }
+committed_t42b_delta_points = 0.60
+corpus = "sklearn-digits 64D, 1197 fit / 600 queries, seeds 7/11/23"
+value = "on the current staging checkout the default sweep still passes 56/56 with 15 Pareto lanes, and 7+5 reproduces +0.544 recall points for +8 B/code; +0.60 is a single-build point estimate"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "d6d29bda912506f51de150f76374989889c5dcaf", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", code_version = "0.5.0", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

@@ -1,0 +1,16 @@
+{
+  "kind": "official-pool-all-units",
+  "date": "2026-12-27",
+  "pool": "*",
+  "units": 8,
+  "checked": 8,
+  "valid": true,
+  "errors": [],
+  "forays": [
+    "mycelium-official-d4-64",
+    "mycelium-official-e8-64",
+    "mycelium-official-d4-128",
+    "mycelium-official-e8-128"
+  ],
+  "notes": "Local no-token run; all eight units across all four official forays verified. No chain or credential involved."
+}

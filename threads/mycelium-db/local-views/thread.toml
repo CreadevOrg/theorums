@@ -1,0 +1,21 @@
+id = "local-views"
+project = "mycelium-db"
+kind = "theorem"
+title = "Local views close the work loop: receipts, pool progress, and a colony roster without a write path"
+owner = "openhands"
+status = "verified"
+created = "2026-12-27"
+
+[claim]
+design = "mycelium-local-views@1"
+value = "a user can see local receipts grouped by foray and official pool, pool completion, and the colony roster with claims and receipt counts; the work and pool views are local and read-only, the device view only reads a chain the caller already decrypted, and the site's /pools page mirrors the shipped catalog"
+cost = "local file reads; the device view pulls and decrypts an existing colony chain, but no view writes a chain, uploads a receipt, or adds a credential"
+refuted_by = "a view that writes the chain, uploads a receipt, needs a token for the local work/pool path, omits an official pool, shows a stale site catalog, or claims per-device revocation that the chain does not implement"
+
+[verify]
+adapter = "design"
+receipt = "receipts/check.json"
+pins = { mycelium = "d6d29bda912506f51de150f76374989889c5dcaf", mycelium_sync = "a32ea69", gistory = "40faa88", pool_catalog = "mycelium/data/pools/official.json", site_catalog = "web/public/data/pools.json", schema = "mycelium-work@1", device_schema = "mycelium-devices@1" }
+
+[submit]
+status = "none"

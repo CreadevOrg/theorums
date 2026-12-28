@@ -1,0 +1,25 @@
+id = "relay-break-hunt"
+project = "mycelium-db"
+kind = "theorem"
+title = "dhaupin/mycelium-sync contradicts its own AGENTS.md in four places: two unrecorded vendored divergences, a check that fails on the declared minimum Node, and a stale pin"
+owner = "openhands"
+status = "verified"
+created = "2026-12-27"
+
+[claim]
+target_repo = "dhaupin/mycelium-sync"
+target_commit = "d4c96de"
+relay_pin = "dhaupin/Gistory v1.2.0 @ 27125938"
+checks = { npm_run_check = "pass on node 24.22.0", relay_migrate_check = "pass on node 24.22.0, fail on node 20.19.0" }
+breaks = 4
+issues = ["dhaupin/mycelium-sync#10", "dhaupin/mycelium-sync#11", "dhaupin/mycelium-sync#12", "dhaupin/mycelium-sync#13"]
+value = "The relay contradicts AGENTS.md in four verifiable places: (1) functions/_shared/sync.ts and guards.ts were edited to add a MYCELIUM_SYNC binding alias while THIRD_PARTY_NOTICES.md marks only health.ts modified; (2) schema.sql drops the payment_ledger append-only triggers and migrations/0014 is missing, both silently; (3) npm run relay:migrate:check exits 1 on Node 20.19.0, the minimum package.json engines and DEPLOY.md declare; (4) THIRD_PARTY_NOTICES.md and DEPLOY.md still pin coreforge 1.10.4 while the tree ships 1.11.0. Both required gates (npm run check, npm run relay:migrate:check) pass on the default Node 24 runner."
+refuted_by = "A build of the pinned Gistory 27125938 whose _shared/{sync,guards}.ts equal this tree, a migrations/0014 present here, relay:migrate:check succeeding on Node 20.19.0, or a coreforge pin of 1.11.0 in the notices/DEPLOY would refute the corresponding break."
+
+[verify]
+adapter = "design"
+receipt = "receipts/design.json"
+pins = { repo = "dhaupin/mycelium-sync", commit = "d4c96de", relay = "dhaupin/Gistory@27125938", node = "20.19.0 and 24.22.0" }
+
+[submit]
+status = "none"

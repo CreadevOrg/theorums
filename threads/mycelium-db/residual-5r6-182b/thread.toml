@@ -1,0 +1,29 @@
+id = "residual-5r6-182b"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "Refuted at 128D: e8 5+6 is not a stable same-byte winner over 6+5"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-28"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "fixed-128-lg"
+baseline_lane = "e8.v1.d128.b8.q6.r5"
+candidate_lane = "e8.v1.d128.b8.q5.r6"
+bytes_per_code = { baseline = 182, candidate = 182, delta = 0 }
+recall_at_10 = { fixed_128_lg_baseline = 0.995313, fixed_128_lg_candidate = 0.997656, fixed_128_baseline = 0.991667, fixed_128_candidate = 1.0, text_seed7_baseline = 0.998667, text_seed7_candidate = 0.998667, text_seed13_baseline = 1.0, text_seed13_candidate = 0.999 }
+mse = { fixed_128_lg_baseline = 5.12e-05, fixed_128_lg_candidate = 5.101e-05, fixed_128_baseline = 4.708e-05, fixed_128_candidate = 4.554e-05, text_seed7_baseline = 6.5e-06, text_seed7_candidate = 6.36e-06, text_seed13_baseline = 4.66e-06, text_seed13_candidate = 4.63e-06 }
+refuted_by = "the independent seed-13 128D text split: 6+5 recall 1.000000, 5+6 recall 0.999000"
+value = "the fixed 128D profiles prefer 5+6 at the same 182 B (+0.234 points on fixed-128-lg, lower MSE), but the recall gain does not survive a second 128D text split; the candidate is scoped to the synthetic generator, so the default should stay 6+5"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "74acfcd3d9f76f0fa9e250b99260686a2ebcec70b91777c536033ad125ffa462", fixed_128_corpus = "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6", repo_text_corpus = "6a41d85ad7de24958a2729aac1868aef3e10c232baab6526564709fc4eea84a8", repo_text_seed13_corpus = "ccd9d7e4656ab23bbc1c3fd3cec2d32f61356fe957264f317502f9da6fd69f88", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", node = "24.22.3" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

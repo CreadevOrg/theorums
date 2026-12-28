@@ -35,3 +35,67 @@ Operational telemetry, one block per orchestration cycle.
   gate: RED DOCTOR: PASS (0 refusals) .this | keystone: DRIFTED (9 file(s))
 - 2026-12-27T07:48Z tick
   gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (9 file(s))
+- 2026-12-27T09:01Z tick
+  theorums-packing-4 T016 IDLE (None) -> new shift
+  theorums-packing-1 T017 IDLE (None) -> new shift
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:10Z tick
+  theorums-packing-1 N1 IDLE (None) -> new shift
+  theorums-packing-2 N3 IDLE (None) -> new shift
+  theorums-packing-3 N5 IDLE (None) -> new shift
+  theorums-packing-4 N6 IDLE (None) -> new shift
+  theorums-packing-5 N7 IDLE (None) -> new shift
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:23Z tick
+  theorums-packing-1 N2 IDLE (None) -> new shift
+  theorums-packing-2 N4 IDLE (None) -> new shift
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:29Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:30Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:32Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:33Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:35Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:36Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:38Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:41Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:41Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T09:41Z tick
+  theorums-packing-2 N8 IDLE (None) -> new shift
+  theorums-packing-1 N9 IDLE (None) -> new shift
+  theorums-packing-5 N10 IDLE (None) -> new shift
+  theorums-packing-3 N11 IDLE (None) -> new shift
+  theorums-packing-4 N12 IDLE (None) -> new shift
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-27T10:00Z tick
+  gate: green DOCTOR: PASS (0 refusals) .this | keystone: CONTENT (10 file(s))
+- 2026-12-28T00:06Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T01:01Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T02:02Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T03:03Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T04:03Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T05:03Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T06:01Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T07:02Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T08:02Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T09:06Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2026-12-28T10:02Z tick
+  gate: RED 61 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found

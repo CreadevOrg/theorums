@@ -78,3 +78,16 @@
 * Nothing in the arena credits a proof of a `best.trivial` case, and its `merge_contribution` will
   publish one happily. The `best.trivial`/`best.fills` refusal is ours; keep it in one function
   (`record_refusals`) and let every reader call it, or two readers give two answers.
+* A plan's arrangement needs **every** vertex distance, not the extreme ones: the heptagon's
+  shared-side equality case has radii `1/2, 1.3688, 1.9743, r+R`, and the first draft of the plan
+  listed only the first two and the last. A containment argument is a check of all seven vertices,
+  so the note that a reader will turn into Lean has to carry all seven.
+* A classification is only a classification if it is total: print the per-family accounting and check
+  that the buckets add up to the number of cases you started with (35 904 here). `labs/classify.py`
+  also writes one row per case with `--csv`, which is what makes "for each case" checkable rather
+  than an aggregate claim. The numeric `ratio = 1` rule never fires on its own — `trivial` already
+  covers those 4 262 — so an unexplained bucket is a bug in the flag, not in the data.
+* The record's certificate and the plan's arrangement are two different objects: `hepincir/2`'s
+  certificate nests the two heptagons (centres `±r`, one turned by `−0.2282` rad), while the plan uses
+  a shared side. Both are valid at the same radius, so the certificate corroborates the value without
+  being the equality case you formalise.

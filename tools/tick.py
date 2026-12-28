@@ -54,10 +54,13 @@ def main(apply):
         by = {i["id"]: i for i in L.items(L.api("/api/v1/app-conversations?" + ids))}
     lines = ["- %s tick" % datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")]
     moved = 0
+    taken = set()
     for job in list(q["jobs"]):
         name = job["lane"]
         lane = d["lanes"].get(name)
         if not lane:
+            continue
+        if name in taken:
             continue
         st = by.get(lane.get("conversation"), {}).get("execution_status", "none")
         if st == "running":
@@ -67,6 +70,7 @@ def main(apply):
         lines.append("  %s %s IDLE (%s) -> new shift" % (name, job["id"], st))
         if apply:
             L.launch(name, job["title"], job["prompt"] + PUSH)
+            taken.add(name)
             d["lanes"][name]["task"] = job["id"]
             L.save(d)
             q["jobs"] = [j for j in q["jobs"] if j.get("id") != job["id"]]

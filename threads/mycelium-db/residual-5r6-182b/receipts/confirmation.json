@@ -1,0 +1,30 @@
+{
+  "schema": "theorums-lane-confirmation@1",
+  "hypothesis": "at 182 B e8 5+6 is at least neutral vs e8 6+5 on 128D text",
+  "splits": [
+    {
+      "split": "repo-markdown text seed 13",
+      "fit": 900,
+      "queries": 300,
+      "dim": 128,
+      "corpus_hash": "ccd9d7e4656ab23bbc1c3fd3cec2d32f61356fe957264f317502f9da6fd69f88",
+      "lanes": {
+        "e8.v1.d128.b8.q6.r5": {
+          "bytes": 182,
+          "recall_at_10": 1.0,
+          "mse": 4.66e-06
+        },
+        "e8.v1.d128.b8.q5.r6": {
+          "bytes": 182,
+          "recall_at_10": 0.999,
+          "mse": 4.63e-06
+        },
+        "e8.v1.d128.b8.q7.r4": {
+          "bytes": 182,
+          "recall_at_10": 0.999,
+          "mse": 5.15e-06
+        }
+      }
+    }
+  ]
+}

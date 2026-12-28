@@ -1,0 +1,8 @@
+{
+  "schema": "mycelium-lane-design-check@1",
+  "thread": "symbiont-mode",
+  "status": "reproduced",
+  "invariants": 7,
+  "refutations": 6,
+  "errors": []
+}

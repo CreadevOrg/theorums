@@ -1,0 +1,30 @@
+id = "low-base-4r8-128d"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "4+8 beats the 182 B 128D default but 6+6 at 198 B dominates it"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-28"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "fixed-128"
+baseline_lane = "e8.v1.d128.b8.q6.r5"
+candidate_lane = "e8.v1.d128.b8.q4.r8"
+bytes_per_code = { baseline = 182, candidate = 198, delta = 16 }
+recall_at_10 = { sift_baseline = 0.997900, sift_candidate = 0.998500, sift_delta_points = 0.060, mnist_baseline = 0.996733, mnist_candidate = 0.998467, mnist_delta_points = 0.173 }
+mse = { synthetic_baseline = 4.554e-05, synthetic_candidate = 1.352e-05, sift_baseline = 0.456909, sift_candidate = 0.129954, mnist_baseline = 63.3512, mnist_candidate = 17.3914 }
+matched_control = { lane = "e8.v1.d128.b8.q6.r6", bytes = 198, sift_recall = 0.999033, sift_mse = 0.107601, mnist_recall = 0.998667, mnist_mse = 14.8496, synthetic_mse = 1.106e-05 }
+refutation = "4+8 beats the 182 B default on both 128D corpora, but 6+6 at the same 198 B beats 4+8 on recall and MSE on both corpora and on the fixed-128 synthetic profile; the 64D low-base win does not transfer to the 128D frontier"
+value = "negative for promotion: at 128D, e8 4+8 at 198 B improves on the 182 B 6+5 default by +0.060 points on SIFT-128 and +0.173 on MNIST-PCA128 with 71.6%/72.5% lower MSE, but 6+6 at the same 198 B dominates it (+0.053/+0.020 points and 17.2%/14.6% lower MSE); low-base is a 64D effect and 6+6 remains the 128D point to beat"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "c8b8ff35ec0178218c555d1cdac79a4fbf5b6acf589ff092a4ba1692d0595cb6", sift_corpus_seed7 = "856898383f36ee39ccb6052d8f160e12dbfbe50b5ed558b9785faf9982378cbe", sift_corpus_seed11 = "7f3754c900879ad4262d3dc51e13f157e0990d63bdace309142173f1dc4410ee", sift_corpus_seed23 = "50e5bde45b2715a604aca320095ae84e9dda483e8865e51c7255bf72f5483383", mnist_corpus_seed7 = "e040d3bc3b7cb7964e660ed3e9ca9e82025902406d827d1c7852f8e7bd51735f", mnist_corpus_seed11 = "65492801e15116781447494cfdb370f3d3e63f9aa07732bcc2426f66aebf263e", mnist_corpus_seed23 = "c3049a2e288fe213f2ae3958a9ff363648d005a0597e48be9faed8a97c4c6e48", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", node = "24.22.3" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

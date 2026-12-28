@@ -270,3 +270,76 @@ this thread as a draft; the state below is the pushed one.
   clean `--depth 1` clone of `staging` at that commit carries this `Proof.lean` (md5
   `6531afc09643cb900a8de6e382c39454`), the theorem exactly once, `grep -c sorry` = 0.
 
+
+## T012: the pushed proof re-checked (2026-12-27)
+
+This session's task was the file's last `sorry`, `hep_width`. It was already closed: T008 (`bae26d9`)
+landed the whole case, and nothing here was re-proved. What was done instead is an independent check
+of the pushed file, in a container that had neither Lean nor the checker (elan with
+`--default-toolchain none`, `PackingArena-Verify` at `b7dd06b0`, `lake exe cache get`):
+
+    lake env lean Proof.lean                        -- no error, no warning
+    #print axioms SquarePacking.hep_width           -- [propext, Classical.choice, Quot.sound]
+    #print axioms SquarePacking.cirinhep_2_optimal  -- [propext, Classical.choice, Quot.sound]
+
+    tools/judge_lean.py cirinhep 2 optimal Proof.lean --value '<record value>' \
+      --no-sandbox --mathlib lean/
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron,
+     lean4lean, nanoda", "details": ""}
+
+`Proof.lean` sha256 `7dddeb0ad866cb90004c235132e58b8ba9656d8d3059f8be9cade7c4f30fb95c`, 1216 lines,
+no `sorry`. `T008-ARENA-H5Q2Z` is `done`.
+
+One number to keep for any lane that reuses the *raw* `Vvec = Nvec j + Nvec (j+1)` — of length
+`2 cos(pi/7)` — instead of the normalised `Vvec` this file defines (`NV : Nvec j + Nvec (j+1)
+= 2 cos(pi/7) • Vvec j`): the support bound then needs the constant `1 + cos(2 pi/7) = 2 cos^2(pi/7)`
+on the left, not `cos(pi/7)`. With `cos(pi/7)` the diameter step gives only
+`rho >= 1/(2 sin(3 pi/7)) = 0.5129`, short of the `0.9241` the record needs. The `hepincir/2` lower
+bound, which wants the heptagon's own width, is the place that would meet this.
+
+### Branch and commit (T012)
+
+`staging`; the proof itself at `bae26d9`, this re-check at `e592d57`
+(`e592d5766976b734025e38d92fa51ae626927627`), pushed without force (`6512295..e592d57`). A clean
+`git clone --depth 1 --branch staging` at `e592d57` carries `Proof.lean` (sha256 `7dddeb0a…`, 1216
+lines, `theorem hep_width` once, `grep -c sorry` = 0), `thread.toml` (`kind = lean-proof`,
+`status = verified`), `receipts/`, and this file. `python3 -m tools.theorums lint`: 61 threads, 0
+invalid; `creadev-tasks check tasks`: PASS (17 tasks, 5 open).
+
+## T016: re-verified from a clean clone (2026-12-27)
+
+The committed `Proof.lean` was recompiled and re-judged from a fresh clone of `origin/staging`, not
+from the warm tree and not from the earlier receipt. `lake env lean` on the committed bytes is clean
+(exit 0, no error, no warning), `grep -c sorry` = 0, `grep -c native_decide` = 0, and
+
+    #print axioms SquarePacking.cirinhep_2_optimal
+    -- 'SquarePacking.cirinhep_2_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py cirinhep 2 optimal Proof.lean --value '-2-4*cos(pi/7)+8*cos(pi/7)*cos(pi/7)+8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)' --no-sandbox --mathlib lean/` at the
+pinned judge `b7dd06b055525e47f21297b41372210d041c6c44`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; the results table and task row `T018-ARENA-VFY13` landed in `f0b5e5f`, and
+`Proof.lean` is byte-identical (md5 `6531afc09643cb900a8de6e382c39454`) in a clean `--depth 1` clone of `origin/staging` at that
+commit. No thread failed to reproduce. This note is the commit after `f0b5e5f`.
+
+## T016, second run (2026-12-27): re-verified from a clean clone
+
+The committed `Proof.lean` reproduces. Recompiled from a fresh `git clone` of `origin/staging`
+(sha256 `7dddeb0ad866cb90004c235132e58b8ba9656d8d3059f8be9cade7c4f30fb95c`):
+
+    #print axioms SquarePacking.cirinhep_2_optimal
+    -- 'SquarePacking.cirinhep_2_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py cirinhep 2 optimal Proof.lean --value='-2-4*cos(pi/7)+8*cos(pi/7)*cos(pi/7)+8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)' --no-sandbox --mathlib lean/`
+at the pinned judge `b7dd06b055525e47f21297b41372210d041c6c44`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; nothing changed in the proof and nothing was deposited.
+**Pushed and clean-clone verified.** Branch `staging`, commit `3b779d65a3a1591503a88a2b2f2d94c7ae2e54be` (`3b779d6`),
+pushed without force after one rebase over `aafa850` (no conflict). A fresh
+`git clone --depth 1 --branch staging` at that commit carries this thread's `Proof.lean`,
+sha256 byte-identical to the bytes compiled and judged here. This note is the commit after
+`3b779d6`.

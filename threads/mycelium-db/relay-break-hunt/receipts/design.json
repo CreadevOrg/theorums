@@ -1,0 +1,38 @@
+{
+  "schema": "mycelium-lane-design@1",
+  "claim": "At dhaupin/mycelium-sync main (d4c96de) the relay contradicts its own AGENTS.md in four verifiable places: two unrecorded vendored divergences (functions/_shared/sync.ts and guards.ts, and the dropped migrations/0014 plus payment_ledger triggers in schema.sql), a required check (relay:migrate:check) that exits 1 on the declared minimum Node 20.19, and a stale coreforge pin (notices/DEPLOY say 1.10.4, the tree ships 1.11.0).",
+  "invariants": [
+    "every vendored file listed in THIRD_PARTY_NOTICES.md is either byte-identical to dhaupin/Gistory 27125938 or named as modified there and in DEPLOY.md",
+    "schema.sql installs every table, index, and trigger the migration history builds, so a fresh install matches a migrated database including the payment_ledger append-only triggers",
+    "npm run relay:migrate:check exits 0 on every Node the package.json engines field and DEPLOY.md declare support for",
+    "the coreforge version in THIRD_PARTY_NOTICES.md and the DEPLOY.md Pins section equals the coreforge version resolved in package-lock.json and recorded in .coreforge/stamp.json",
+    "no tracked file carries a credential-shaped string"
+  ],
+  "refutations": [
+    "A checkout of dhaupin/Gistory 27125938 whose functions/_shared/sync.ts and guards.ts equal this tree would refute break 1.",
+    "A migrations/0014_payment_ledger_append_only.sql present here, or two CREATE TRIGGER statements in schema.sql, would refute break 2.",
+    "npm run relay:migrate:check exiting 0 on Node 20.19.0 would refute break 3.",
+    "A coreforge 1.11.0 pin in THIRD_PARTY_NOTICES.md and DEPLOY.md would refute break 4."
+  ],
+  "prototype": {
+    "format": "break-hunt-report@1",
+    "fields": [
+      "target_repo",
+      "target_commit",
+      "pin",
+      "check",
+      "command",
+      "output",
+      "issue"
+    ],
+    "example": {
+      "target_repo": "dhaupin/mycelium-sync",
+      "target_commit": "d4c96de",
+      "pin": "dhaupin/Gistory v1.2.0 27125938",
+      "check": "vendored diff",
+      "command": "diff -u <gistory@27125938>/functions/_shared/sync.ts functions/_shared/sync.ts",
+      "output": "adds databaseFromEnv / D1BindingEnv; THIRD_PARTY_NOTICES.md marks only health.ts modified",
+      "issue": "dhaupin/mycelium-sync#10"
+    }
+  }
+}

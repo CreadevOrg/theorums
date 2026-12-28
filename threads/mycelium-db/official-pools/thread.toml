@@ -1,0 +1,21 @@
+id = "official-pools"
+project = "mycelium-db"
+kind = "theorem"
+title = "Official pools: public catch-all work selection without a colony join"
+owner = "openhands"
+status = "verified"
+created = "2026-12-27"
+
+[claim]
+design = "mycelium-pools@1"
+value = "official pools are shipped, data-only foray selections; '*' combines every official pool, a symbiont runs them locally by default, and a receipt may later be published to the user's own colony or any colony whose token the user holds"
+cost = "idle compute; no shared chain, no pool credential, no membership, and no transfer of user collection data"
+refuted_by = "a local pool run that requires a pool token, an official catalog that carries code, a '*' selector that omits a pool, a receipt published to the wrong chain, or a pool that the relay schedules or decrypts"
+
+[verify]
+adapter = "design"
+receipt = "receipts/check.json"
+pins = { mycelium = "627c5415", mycelium_sync = "a32ea69", gistory = "aa240ba", code_pin = "7bed8d69", pool_catalog = "mycelium/data/pools/official.json", schema = "mycelium-pools@1" }
+
+[submit]
+status = "none"

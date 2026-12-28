@@ -1,0 +1,19 @@
+{
+  "schema": "mycelium-work@1",
+  "dir": "/tmp/view-device-haul",
+  "receipts": 1,
+  "signed": 0,
+  "unsigned": 1,
+  "forays": [
+    {
+      "foray": "mycelium-official-e8-64",
+      "pool": "e8-64",
+      "receipts": 1,
+      "signed": 0,
+      "units": 1,
+      "lanes": [
+        "e8.v1.d64.b8.q6.r5"
+      ]
+    }
+  ]
+}

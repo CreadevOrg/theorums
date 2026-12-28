@@ -1,0 +1,11 @@
+{
+  "schema": "mycelium-local-relay-view@1",
+  "relay": "local wrangler D1 (no network)",
+  "joined": true,
+  "published_receipts": 1,
+  "roster": 1,
+  "device_receipts": 1,
+  "device_claims": 0,
+  "this_device_marked": true,
+  "note": "one fresh chain; no chain id, token, passphrase, or signing seed retained"
+}

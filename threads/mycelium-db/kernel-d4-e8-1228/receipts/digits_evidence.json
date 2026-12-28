@@ -1,0 +1,113 @@
+{
+  "schema": "theorums-lane-digits-evidence@1",
+  "source": "python -m experiments.lane_second_corpus",
+  "dataset": "sklearn digits 64D, 1197 fit / 600 queries, seeds 7/11/23",
+  "corpus_hashes": [
+    "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68",
+    "1486f7a499d814225ee7f9b0fbbe721ae1b7b3d777eabf112ad2e7fd5907a2a3",
+    "527ce663dcf82d496348e2122501de8833e302ae7036b774baedc6f4a3ef4318"
+  ],
+  "code_version": "0.5.1",
+  "lanes": {
+    "d4.v1.d64.b4.q8": {
+      "bytes_per_code": 64,
+      "runs": 3,
+      "mean": {
+        "mse": 0.17252304333333335,
+        "recall_at_10": 0.960889
+      },
+      "per_seed": [
+        {
+          "seed": 7,
+          "mse": 0.15876491,
+          "recall_at_10": 0.959167
+        },
+        {
+          "seed": 11,
+          "mse": 0.21007748,
+          "recall_at_10": 0.959667
+        },
+        {
+          "seed": 23,
+          "mse": 0.14872674,
+          "recall_at_10": 0.963833
+        }
+      ]
+    },
+    "e8.v1.d64.b8.q4.r4": {
+      "bytes_per_code": 69,
+      "runs": 3,
+      "mean": {
+        "mse": 0.44554175,
+        "recall_at_10": 0.9459443333333333
+      },
+      "per_seed": [
+        {
+          "seed": 7,
+          "mse": 0.42638972,
+          "recall_at_10": 0.944833
+        },
+        {
+          "seed": 11,
+          "mse": 0.49956434,
+          "recall_at_10": 0.9475
+        },
+        {
+          "seed": 23,
+          "mse": 0.41067119,
+          "recall_at_10": 0.9455
+        }
+      ]
+    },
+    "e8.v1.d64.b8.q2.r5": {
+      "bytes_per_code": 61,
+      "runs": 3,
+      "mean": {
+        "mse": 0.2987448833333333,
+        "recall_at_10": 0.9693329999999999
+      },
+      "per_seed": [
+        {
+          "seed": 7,
+          "mse": 0.28263081,
+          "recall_at_10": 0.970833
+        },
+        {
+          "seed": 11,
+          "mse": 0.32454984,
+          "recall_at_10": 0.969833
+        },
+        {
+          "seed": 23,
+          "mse": 0.289054,
+          "recall_at_10": 0.967333
+        }
+      ]
+    },
+    "e8.v1.d64.b8.q6.r5": {
+      "bytes_per_code": 93,
+      "runs": 3,
+      "mean": {
+        "mse": 0.011252980000000001,
+        "recall_at_10": 0.9901666666666666
+      },
+      "per_seed": [
+        {
+          "seed": 7,
+          "mse": 0.01118079,
+          "recall_at_10": 0.991167
+        },
+        {
+          "seed": 11,
+          "mse": 0.01158206,
+          "recall_at_10": 0.990333
+        },
+        {
+          "seed": 23,
+          "mse": 0.01099609,
+          "recall_at_10": 0.989
+        }
+      ]
+    }
+  }
+}

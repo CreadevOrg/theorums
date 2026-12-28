@@ -25,3 +25,8 @@ Lineage of this brain, newest last. One line per shift that changed what the cre
   `heptagon_width` already shaped as `hep_width` in `cirinhep-2-optimal`, and 5.2 % over the recorded
   lower bound. Plan in `brain/packing-arena/needles.md`, ranking in `labs/needles.md`, generator
   `labs/classify.py`.
+- 2026-12-27 T014 re-derived: the decision is trusted only after the numbers come back — the buckets
+  add up to 35 904, `statement.lean` is byte-identical to the arena's generated challenge, and the
+  record's certificate validates at `2.1906431337674115`. Two plan numbers were wrong: the
+  arrangement has a vertex pair at `1.9743` (not just `1/2` and `1.369`), and the translate reading
+  is 1.53× the true value, not 2×. A plan is a claim about arithmetic; check it like one.

@@ -79,3 +79,41 @@ The live record still says `best.value` `2` with `best.trivial: true` and
 `credits.first_lean_proof` null, so nothing is submitted.
 
 Branch `staging`, commit `a2aa75b` (this note is the commit after it).
+
+## T016: re-verified from a clean clone (2026-12-27)
+
+The committed `Proof.lean` was recompiled and re-judged from a fresh clone of `origin/staging`, not
+from the warm tree and not from the earlier receipt. `lake env lean` on the committed bytes is clean
+(exit 0, no error, no warning), `grep -c sorry` = 0, `grep -c native_decide` = 0, and
+
+    #print axioms SquarePacking.cirint_2_optimal
+    -- 'SquarePacking.cirint_2_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py cirint 2 optimal Proof.lean --value '2' --no-sandbox --mathlib lean/` at the
+pinned judge `456059aa74a010998c5d2f521776c8af2d651a16`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; the results table and task row `T018-ARENA-VFY13` landed in `f0b5e5f`, and
+`Proof.lean` is byte-identical (md5 `bb59cafb1daa4be9eb4d262a1762d8ab`) in a clean `--depth 1` clone of `origin/staging` at that
+commit. No thread failed to reproduce. This note is the commit after `f0b5e5f`.
+
+## T016, second run (2026-12-27): re-verified from a clean clone
+
+The committed `Proof.lean` reproduces. Recompiled from a fresh `git clone` of `origin/staging`
+(sha256 `49b9d4fab15ea16e40d5aa740c02a3ec1b89845cdaf8c705c8116c704c42a70b`):
+
+    #print axioms SquarePacking.cirint_2_optimal
+    -- 'SquarePacking.cirint_2_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py cirint 2 optimal Proof.lean --value=2 --no-sandbox --mathlib lean/`
+at the pinned judge `456059aa74a010998c5d2f521776c8af2d651a16`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; nothing changed in the proof and nothing was deposited.
+**Pushed and clean-clone verified.** Branch `staging`, commit `3b779d65a3a1591503a88a2b2f2d94c7ae2e54be` (`3b779d6`),
+pushed without force after one rebase over `aafa850` (no conflict). A fresh
+`git clone --depth 1 --branch staging` at that commit carries this thread's `Proof.lean`,
+sha256 byte-identical to the bytes compiled and judged here. This note is the commit after
+`3b779d6`.

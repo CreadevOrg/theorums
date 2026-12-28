@@ -96,3 +96,41 @@ No proof changed; this is the deposit verdict for the thread, recorded where the
 * **Branch and commit.** `staging` `5560ae0`; the transcript is `labs/t013-deposit-dry-run.md`. A
   clean `--depth 1` clone of `staging` at that commit carries this `Proof.lean` (md5 `c75c572c6dd728897cac0e8d881b0b09`), the
   theorem exactly once, `grep -c sorry` = 0.
+
+## T016: re-verified from a clean clone (2026-12-27)
+
+The committed `Proof.lean` was recompiled and re-judged from a fresh clone of `origin/staging`, not
+from the warm tree and not from the earlier receipt. `lake env lean` on the committed bytes is clean
+(exit 0, no error, no warning), `grep -c sorry` = 0, `grep -c native_decide` = 0, and
+
+    #print axioms SquarePacking.cirinhep_1_optimal
+    -- 'SquarePacking.cirinhep_1_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py cirinhep 1 optimal Proof.lean --value '8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)' --no-sandbox --mathlib lean/` at the
+pinned judge `456059aa74a010998c5d2f521776c8af2d651a16`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; the results table and task row `T018-ARENA-VFY13` landed in `f0b5e5f`, and
+`Proof.lean` is byte-identical (md5 `c75c572c6dd728897cac0e8d881b0b09`) in a clean `--depth 1` clone of `origin/staging` at that
+commit. No thread failed to reproduce. This note is the commit after `f0b5e5f`.
+
+## T016, second run (2026-12-27): re-verified from a clean clone
+
+The committed `Proof.lean` reproduces. Recompiled from a fresh `git clone` of `origin/staging`
+(sha256 `fff8afddab2291aaf83662b85b5ad0aa29a4ce60b401ba658184955527a9e4c0`):
+
+    #print axioms SquarePacking.cirinhep_1_optimal
+    -- 'SquarePacking.cirinhep_1_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`tools/judge_lean.py cirinhep 1 optimal Proof.lean --value='8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)' --no-sandbox --mathlib lean/`
+at the pinned judge `456059aa74a010998c5d2f521776c8af2d651a16`:
+
+    {"accepted": true, "reason": "checked by Lean default, Lean paranoid, con-leche, con-ron, lean4lean, nanoda", "details": ""}
+
+Branch `staging`; nothing changed in the proof and nothing was deposited.
+**Pushed and clean-clone verified.** Branch `staging`, commit `3b779d65a3a1591503a88a2b2f2d94c7ae2e54be` (`3b779d6`),
+pushed without force after one rebase over `aafa850` (no conflict). A fresh
+`git clone --depth 1 --branch staging` at that commit carries this thread's `Proof.lean`,
+sha256 byte-identical to the bytes compiled and judged here. This note is the commit after
+`3b779d6`.

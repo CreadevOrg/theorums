@@ -1,0 +1,10 @@
+{
+  "schema": "mycelium-local-site@1",
+  "route": "/pools",
+  "catalog": "web/public/data/pools.json",
+  "catalog_sha256": "d5ef3d4a01fe9a69f882201f84b74dae8f053b3f9b3bf44098b8b8d4ed2c658a",
+  "catalog_equal_to_shipped": true,
+  "pools": 4,
+  "build": "npm run build: 29/29 pages rendered, SEO audit 0 failures",
+  "data_only": true
+}

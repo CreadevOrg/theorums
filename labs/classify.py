@@ -18,7 +18,13 @@ into exactly one of three buckets.
                       real multi-piece packing gap.  Ranked by `excess`
                       (ratio - the n = 1 shape factor).
 
+    Every unproved case is placed, so the buckets must add up to the whole: the
+    per-family table at the bottom is the accounting, and `--csv FILE` writes one
+    row per case (family, n, value, area bound, ratio, bucket, reason) for a
+    reader who wants the placement of a single case.
+
     python3 labs/classify.py --data /workspace/arena/PackingArena-Verify-main
+    python3 labs/classify.py --csv /tmp/unproved.csv
 """
 
 from __future__ import annotations
@@ -44,10 +50,37 @@ def strip_kind(row, W):
     return kind or None
 
 
+def bucket_of(row, W):
+    """(bucket, reason) for one unproved row."""
+    if row["fills"]:
+        return "area-tight", "fills"
+    if row["trivial"]:
+        return "area-tight", "trivial"
+    if abs(row["ratio"] - 1.0) < 1e-9:
+        return "area-tight", "ratio 1"
+    kind = strip_kind(row, W)
+    if kind:
+        return "strip-explained", "".join(kind)
+    return "needle", "excess %.4f" % (row["excess"] or 0.0)
+
+
+def write_csv(path, placed):
+    import csv
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["family", "n", "piece", "container", "value", "area_bound", "ratio",
+                    "bucket", "reason"])
+        for row, bucket, why in placed:
+            w.writerow([row["family"], row["n"], row["piece"], row["container"],
+                        row["value"], "%.9f" % row["area"], "%.6f" % row["ratio"], bucket, why])
+    print("   wrote %d rows to %s" % (len(placed), path))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="/workspace/arena/PackingArena-Verify-main")
     ap.add_argument("--top", type=int, default=25)
+    ap.add_argument("--csv", default=None, help="write one row per unproved case here")
     args = ap.parse_args(argv)
 
     rows = needles.load(args.data)
@@ -64,19 +97,24 @@ def main(argv=None):
 
     unproved = [r for r in rows if not r["proved"]]
     area, strip, needle = [], [], []
+    placed = []
     for r in unproved:
-        if r["fills"] or r["trivial"] or abs(r["ratio"] - 1.0) < 1e-9:
+        bucket, why = bucket_of(r, W)
+        placed.append((r, bucket, why))
+        if bucket == "area-tight":
             area.append(r)
-            continue
-        kind = strip_kind(r, W)
-        if kind:
-            r["strip"] = kind
+        elif bucket == "strip-explained":
+            r["strip"] = strip_kind(r, W)
             strip.append(r)
         else:
             needle.append(r)
 
     print("== unproved cases with a packing: %d" % len(unproved))
-    print("   area-tight       %6d  (fills/trivial/ratio 1)" % len(area))
+    print("   area-tight       %6d  (fills %d, trivial %d, ratio 1 %d)"
+          % (len(area),
+             sum(1 for r in area if r["fills"]),
+             sum(1 for r in area if r["trivial"] and not r["fills"]),
+             sum(1 for r in area if not r["fills"] and not r["trivial"])))
     print("   strip-explained  %6d  (S %d, P %d, F %d, W-only %d)"
           % (len(strip),
              sum(1 for r in strip if "S" in r["strip"]),
@@ -101,9 +139,11 @@ def main(argv=None):
     for r in sorted(two, key=lambda r: -(r["excess"] or 0)):
         bound = 2 * W[r["piece"]][0] / W[r["container"]][1]
         mark = " <- width bound is exact" if abs(bound - r["v"]) < 1e-9 else ""
-        print("   %-12s%9.5f%9.5f%7.4f%7.4f%7.4f  %s%s"
-              % (r["family"], r["v"], r["area"], r["ratio"], r["factor"] or 0.0,
-                 r["excess"] or 0.0, (r["lower"] or "-")[:13], mark))
+        print("   %-12s%9.5f%9.5f%7.4f%7s%7s  %s%s"
+              % (r["family"], r["v"], r["area"], r["ratio"],
+                 "-" if r["factor"] is None else "%.4f" % r["factor"],
+                 "-" if r["excess"] is None else "%.4f" % r["excess"],
+                 (r["lower"] or "-")[:13], mark))
 
     sharp = [(r, 2 * W[r["piece"]][0] / W[r["container"]][1]) for r in two]
     sharp = [(r, b) for r, b in sharp if abs(b - r["v"]) < 1e-9]
@@ -112,6 +152,21 @@ def main(argv=None):
         print("   %-12s/%-2d value %.12f = width bound   recorded lower %.6f (%.1f%% short)"
               % (r["family"], r["n"], r["v"], needles.value_of(r["lower"]) if r["lower"] else 0.0,
                  100 * (r["v"] - needles.value_of(r["lower"])) / r["v"]))
+
+    fams = sorted({r["family"] for r in unproved})
+    cols = {"area-tight": {}, "strip-explained": {}, "needle": {}}
+    for row, bucket, _why in placed:
+        cols[bucket][row["family"]] = cols[bucket].get(row["family"], 0) + 1
+    print("\n== the accounting, per family (every unproved case is in exactly one column)")
+    print("   %-13s%9s%9s%9s%9s" % ("family", "area", "strip", "needle", "total"))
+    for fam in fams:
+        a, s, n = (cols[c].get(fam, 0) for c in ("area-tight", "strip-explained", "needle"))
+        print("   %-13s%9d%9d%9d%9d" % (fam, a, s, n, a + s + n))
+    print("   %-13s%9d%9d%9d%9d"
+          % ("TOTAL", len(area), len(strip), len(needle), len(area) + len(strip) + len(needle)))
+
+    if args.csv:
+        write_csv(args.csv, placed)
     return 0
 
 

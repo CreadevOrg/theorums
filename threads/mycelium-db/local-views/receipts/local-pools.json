@@ -1,0 +1,49 @@
+{
+  "schema": "mycelium-pools@1",
+  "dir": "/tmp/view-device-haul",
+  "units": 8,
+  "done": 1,
+  "receipts": 1,
+  "pools": [
+    {
+      "id": "e8-64",
+      "title": "E8 64D frontier",
+      "foray": "mycelium-official-e8-64",
+      "corpus": "fixed-64",
+      "units": 2,
+      "done": 1,
+      "receipts": 1,
+      "signed": 0
+    },
+    {
+      "id": "d4-64",
+      "title": "D4 64D frontier",
+      "foray": "mycelium-official-d4-64",
+      "corpus": "fixed-64",
+      "units": 2,
+      "done": 0,
+      "receipts": 0,
+      "signed": 0
+    },
+    {
+      "id": "e8-128",
+      "title": "E8 128D frontier",
+      "foray": "mycelium-official-e8-128",
+      "corpus": "fixed-128",
+      "units": 2,
+      "done": 0,
+      "receipts": 0,
+      "signed": 0
+    },
+    {
+      "id": "d4-128",
+      "title": "D4 128D frontier",
+      "foray": "mycelium-official-d4-128",
+      "corpus": "fixed-128",
+      "units": 2,
+      "done": 0,
+      "receipts": 0,
+      "signed": 0
+    }
+  ]
+}

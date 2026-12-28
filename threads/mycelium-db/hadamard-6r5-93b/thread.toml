@@ -1,0 +1,33 @@
+id = "hadamard-6r5-93b"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "At 93 B, Hadamard on the default 6+5 split beats the identity default on four corpora"
+owner = "openhands"
+status = "verified"
+created = "2026-12-28"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "synthetic-64"
+baseline_lane = "e8.v1.d64.b8.q6.r5"
+candidate_lane = "e8.v1.d64.b8.q6.r5.t1-hadamard-s123"
+transform = "hadamard"
+transform_seed = 123
+bytes_per_code = { baseline = 93, candidate = 93, delta = 0 }
+recall_at_10 = { digits_baseline = 0.990167, digits_candidate = 0.996889, digits_delta_points = 0.672, text_baseline = 0.998222, text_candidate = 0.998778, text_delta_points = 0.056, sift_baseline = 0.996200, sift_candidate = 0.997933, sift_delta_points = 0.173, mnist_baseline = 0.996933, mnist_candidate = 0.998667, mnist_delta_points = 0.173, mean_baseline = 0.995381, mean_candidate = 0.998067, mean_delta_points = 0.269 }
+mse = { synthetic_baseline = 8.068e-05, synthetic_candidate = 1.027e-04, digits_baseline = 0.01125298, digits_candidate = 0.00090141, text_baseline = 3.0167e-06, text_candidate = 1.89e-06, sift_baseline = 0.710111, sift_candidate = 0.333457, mnist_baseline = 31.493068, mnist_candidate = 8.970420 }
+per_seed = { text = "seed 7 0.997333 -> 0.999000, seeds 11 and 23 tie at 0.999000 and 0.998333; MSE improves on all three; text is a mean/MSE gain plus two ties, not a per-seed recall win", digits_sift_mnist = "recall and MSE positive on every seed" }
+seed_sweep = { seeds = [1, 7, 42, 123], mean_recall = [0.997833, 0.998086, 0.998081, 0.998067], span_points = 0.025, note = "every transform seed beats the default on every corpus; seed 123 is mid-table, not a lucky draw" }
+split_sweep = { splits = ["6+5", "5+6", "4+7", "7+4", "3+8", "8+3"], mean_recall = [0.998067, 0.997969, 0.997856, 0.997778, 0.997506, 0.997403], note = "6+5 is the mean-recall winner by 0.0098 points over 5+6, inside seed noise; 5+6 is the digits/text and MSE side of the 93 B Pareto pair" }
+value = "at exactly 93 B, adding Hadamard seed 123 to the default 6+5 split raises mean recall@10 from 0.995381 to 0.998067 (+0.269 points) and lowers MSE on all four corpora (digits -92.0%, text -37.4%, SIFT-PCA64 -53.0%, MNIST-PCA64 -71.5%), with no extra byte; a four-seed sweep spans 0.025 points and every seed wins on every corpus; synthetic MSE rises from 8.068e-05 to 1.027e-04, so the win is on real-corpus block statistics and must not be gated on synthetic MSE alone"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", digits_corpus_seed11 = "1486f7a499d814225ee7f9b0fbbe721ae1b7b3d777eabf112ad2e7fd5907a2a3", digits_corpus_seed23 = "527ce663dcf82d496348e2122501de8833e302ae7036b774baedc6f4a3ef4318", repo_text_corpus_seed7 = "34e9b0f20b8b22382cfcdecb494967ce71877f8ca9d465e9aa85af5b13067404", repo_text_corpus_seed11 = "0878dc9b10cca85b71f33fcba1d7e0d84c20f9f05098105a2e48e8950ba3473b", repo_text_corpus_seed23 = "d0623691b57fbf1add52801f95ee976685f8a1eff99949c056531069858d54dd", sift_corpus_seed7 = "f0348dd828ea80fbc34ac251b0c3347803d29d7dfa2f321f99ca7914fdb58bfe", sift_corpus_seed11 = "0ab54d9ac82437dda5bd961408a15774f015462b36014c367c0d662ed90e5f18", sift_corpus_seed23 = "59847a401689e15770d90f306620eb9060d3105f358857701c90fe90835aa487", mnist_corpus_seed7 = "53af2843d8940c350c02ba3f1000d8f2d636a11a922e96462ee5939dd2cef18c", mnist_corpus_seed11 = "8d91765a30f09cac6c61a04de707d4ce662b0d09aecd4ecffb7eb3352a59074e", mnist_corpus_seed23 = "65f455172cca99466a4c5bf9f86c5fd05407636495e70d5a8841d8ac1182cb03", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", node = "24.22.3" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"
