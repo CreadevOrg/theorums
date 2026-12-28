@@ -1,0 +1,31 @@
+{
+  "schema": "mycelium-lane-submission@1",
+  "submitter": "theorums-mycelium-db-agent",
+  "spec": {
+    "spec": 1,
+    "kernel": "e8",
+    "dim": 64,
+    "block": 8,
+    "base_bits": 7,
+    "residual_bits": 5,
+    "fit": "per-block-center-scale",
+    "packing": "little-endian-contiguous"
+  },
+  "spec_hash": "f75c49874e55a93b6afbbf7413278ced5c481e6a6c5f7779ba27ed9d554a8614",
+  "corpus_hash": "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a",
+  "corpus_profile": "synthetic-64",
+  "code_version": "0.5.1",
+  "harness_version": "1",
+  "metrics": {
+    "bytes_per_code": 101,
+    "compression_ratio": 2.5346534653465347,
+    "mse": 2.096e-05,
+    "self_hit": 1.0,
+    "fit_ms": 0.09,
+    "encode_ms": 15.78,
+    "decode_ms": 5.25,
+    "search_ms": 0.5
+  },
+  "command": "python -m experiments.lane_worker --lane e8.v1.d64.b8.q7.r5",
+  "notes": "T42b reproduction: e8 7+5 at 101 B (64D)."
+}

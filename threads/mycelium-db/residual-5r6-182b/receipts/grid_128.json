@@ -1,0 +1,127 @@
+{
+  "schema": "theorums-lane-grid@1",
+  "dim": 128,
+  "requested_grid": "base_bits 5..8 x residual_bits 4..7",
+  "source": {
+    "synthetic": "python -m experiments.lane_sweep --force --dim 128 --out baseline-128.json",
+    "text": "repo-markdown text-LSA 900/300 seed 7, dim 128"
+  },
+  "corpus": {
+    "synthetic": "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788",
+    "text": "6a41d85ad7de24958a2729aac1868aef3e10c232baab6526564709fc4eea84a8"
+  },
+  "rows": [
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r4",
+      "bytes_per_code": 150,
+      "synthetic_mse": 0.00400834,
+      "text_recall_at_10": 0.995667,
+      "text_mse": 0.00012524
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r5",
+      "bytes_per_code": 166,
+      "synthetic_mse": 0.00086383,
+      "text_recall_at_10": 0.997667,
+      "text_mse": 2.729e-05
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r6",
+      "bytes_per_code": 182,
+      "synthetic_mse": 0.00020342,
+      "text_recall_at_10": 0.998667,
+      "text_mse": 6.36e-06
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q5.r7",
+      "bytes_per_code": 198,
+      "synthetic_mse": 4.897e-05,
+      "text_recall_at_10": 1.0,
+      "text_mse": 1.55e-06
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r4",
+      "bytes_per_code": 166,
+      "synthetic_mse": 0.00089628,
+      "text_recall_at_10": 0.998333,
+      "text_mse": 2.99e-05
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r5",
+      "bytes_per_code": 182,
+      "synthetic_mse": 0.00019547,
+      "text_recall_at_10": 0.998667,
+      "text_mse": 6.5e-06
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r6",
+      "bytes_per_code": 198,
+      "synthetic_mse": 4.546e-05,
+      "text_recall_at_10": 1.0,
+      "text_mse": 1.52e-06
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q6.r7",
+      "bytes_per_code": 214,
+      "synthetic_mse": 1.103e-05,
+      "text_recall_at_10": 1.0,
+      "text_mse": 3.7e-07
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r4",
+      "bytes_per_code": 182,
+      "synthetic_mse": 0.00021164,
+      "text_recall_at_10": 0.999,
+      "text_mse": 7.11e-06
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r5",
+      "bytes_per_code": 198,
+      "synthetic_mse": 4.659e-05,
+      "text_recall_at_10": 0.999333,
+      "text_mse": 1.55e-06
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r6",
+      "bytes_per_code": 214,
+      "synthetic_mse": 1.095e-05,
+      "text_recall_at_10": 0.999667,
+      "text_mse": 3.6e-07
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q7.r7",
+      "bytes_per_code": 230,
+      "synthetic_mse": 2.63e-06,
+      "text_recall_at_10": 1.0,
+      "text_mse": 9e-08
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r4",
+      "bytes_per_code": 198,
+      "synthetic_mse": 5.717e-05,
+      "text_recall_at_10": 0.999667,
+      "text_mse": 1.75e-06
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r5",
+      "bytes_per_code": 214,
+      "synthetic_mse": 1.249e-05,
+      "text_recall_at_10": 1.0,
+      "text_mse": 3.8e-07
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r6",
+      "bytes_per_code": 230,
+      "synthetic_mse": 2.91e-06,
+      "text_recall_at_10": 1.0,
+      "text_mse": 9e-08
+    },
+    {
+      "lane_id": "e8.v1.d128.b8.q8.r7",
+      "bytes_per_code": 246,
+      "synthetic_mse": 7e-07,
+      "text_recall_at_10": 1.0,
+      "text_mse": 2e-08
+    }
+  ]
+}

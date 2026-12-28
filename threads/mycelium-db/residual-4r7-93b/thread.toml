@@ -1,0 +1,29 @@
+id = "residual-4r7-93b"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "At 93 B e8 4+7 beats the 6+5 default on recall@10 at the same bytes"
+owner = "openhands"
+status = "verified"
+created = "2026-12-28"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "synthetic-64"
+baseline_lane = "e8.v1.d64.b8.q6.r5"
+candidate_lane = "e8.v1.d64.b8.q4.r7"
+bytes_per_code = { baseline = 93, candidate = 93, delta = 0 }
+recall_at_10 = { digits_baseline = 0.990167, digits_candidate = 0.994389, text_baseline = 0.997333, text_candidate = 0.998333, digits_seed31_baseline = 0.987333, digits_seed31_candidate = 0.993333, text_seed13_baseline = 0.998667, text_seed13_candidate = 0.999000 }
+mse = { synthetic_baseline = 8.068e-05, synthetic_candidate = 8.901e-05, digits_baseline = 0.01125298, digits_candidate = 0.00577505, text_baseline = 3.65e-06, text_candidate = 4.03e-06 }
+digits_seed_deltas = [0.3666, 0.4167, 0.4833]
+value = "at the default's 93 B, e8 4+7 gains +0.422 recall points on digits (all three discovery seeds and seed 31) and +0.100 on repo-markdown text (seed 7; +0.033 on seed 13), while synthetic and text MSE are about 10% higher; a recall-first same-byte candidate, not an MSE win"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", digits_seed31_corpus = "50458eaefb6fc2a11fed0618dab3a3ef67bb1383722aa7bf84ab5fe7a6b21ad9", repo_text_corpus = "34e9b0f20b8b22382cfcdecb494967ce71877f8ca9d465e9aa85af5b13067404", repo_text_seed13_corpus = "6b11fc44a2e56674a70179e0f5f6076ac09fc2130e85544cc3084468d6df4d97", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", node = "24.22.3" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

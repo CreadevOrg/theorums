@@ -1,0 +1,34 @@
+id = "kernel-d4-e8-1228"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "Refuted: e8 does not dominate d4 at matched bytes at 64D or 128D"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-28"
+
+[claim]
+metric = "MSE and recall@10"
+corpus_profile = "synthetic-64"
+hypothesis = "at matched bytes per code, e8 beats d4 on MSE and recall@10 at 64D and 128D"
+refuted_by = "d4 q8 has lower MSE and higher recall than e8 4+4 at equal 8 bits/coordinate on both corpora and on fewer bytes"
+d4_lane = "d4.v1.d64.b4.q8"
+e8_lane = "e8.v1.d64.b8.q4.r4"
+bytes_per_code = { d4_64 = 64, e8_4plus4_64 = 69, d4_128 = 128, e8_4plus4_128 = 134 }
+mse_64d = { d4 = 0.00301211, e8_4plus4 = 0.00718054 }
+mse_128d = { d4 = 0.00631983, e8_4plus4 = 0.01825841 }
+recall_at_10_digits = { d4 = 0.960889, e8_4plus4 = 0.945944 }
+recall_at_10_text_64 = { d4 = 0.994667, e8_4plus4 = 0.990333 }
+recall_at_10_text_128 = { d4 = 0.994667, e8_4plus4 = 0.991 }
+low_byte_control = { lane = "e8.v1.d64.b8.q2.r5", bytes = 61, digits_recall = 0.969333, digits_mse = 0.298745, text_recall = 0.974667 }
+value = "no universal kernel dominance: d4 q8 wins at matched low bytes, while e8 with a 2-bit base wins digits recall at 61 B with much worse MSE and loses text recall"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", corpus_128 = "a0231d6a52af1d4bbbe5c93bcb0fa7991081d88a88c58b15b279a939c95e4788", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", repo_text_corpus = "34e9b0f20b8b22382cfcdecb494967ce71877f8ca9d465e9aa85af5b13067404", repo_text_128_corpus = "6a41d85ad7de24958a2729aac1868aef3e10c232baab6526564709fc4eea84a8", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", node = "24.22.3" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"
