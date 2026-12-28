@@ -1,0 +1,29 @@
+id = "low-base-4r8-101b"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "At 101 B e8 4+8 beats the 93 B default on four corpora and on digits beats 7+5"
+owner = "openhands"
+status = "verified"
+created = "2026-12-28"
+
+[claim]
+metric = "recall@10"
+corpus_profile = "synthetic-64"
+baseline_lane = "e8.v1.d64.b8.q6.r5"
+candidate_lane = "e8.v1.d64.b8.q4.r8"
+bytes_per_code = { baseline = 93, candidate = 101, delta = 8 }
+recall_at_10 = { digits_baseline = 0.990167, digits_candidate = 0.997333, text_baseline = 0.997333, text_candidate = 0.999333, sift_baseline = 0.996200, sift_candidate = 0.998200, mnist_baseline = 0.996933, mnist_candidate = 0.998333 }
+mse = { synthetic_baseline = 8.068e-05, synthetic_candidate = 2.177e-05, digits_baseline = 0.01125298, digits_candidate = 0.00142264, text_baseline = 3.65e-06, text_candidate = 9.9e-07, sift_baseline = 0.710111, sift_candidate = 0.194750, mnist_baseline = 31.493068, mnist_candidate = 8.616103 }
+against_t42b = { lane = "e8.v1.d64.b8.q7.r5", bytes = 101, digits_recall = 0.995611, digits_recall_delta = 0.001722, digits_mse = 0.0026439, digits_mse_change = -0.462, sift_recall = 0.998433, sift_mse = 0.171712, mnist_recall = 0.998267, mnist_mse = 7.652080 }
+value = "at 101 B, e8 4+8 beats the 93 B 6+5 default on recall and MSE on digits, text, SIFT-PCA64 and MNIST-PCA64; at T42b's 101 B it beats 7+5 on digits (+0.172 points, 46% lower MSE), but 7+5 and 6+6 edge it on SIFT, so 4+8 is a default improvement, not a universal 101 B winner"
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", repo_text_corpus = "34e9b0f20b8b22382cfcdecb494967ce71877f8ca9d465e9aa85af5b13067404", sift_corpus_seed7 = "f0348dd828ea80fbc34ac251b0c3347803d29d7dfa2f321f99ca7914fdb58bfe", sift_corpus_seed11 = "0ab54d9ac82437dda5bd961408a15774f015462b36014c367c0d662ed90e5f18", sift_corpus_seed23 = "59847a401689e15770d90f306620eb9060d3105f358857701c90fe90835aa487", mnist_corpus_seed7 = "53af2843d8940c350c02ba3f1000d8f2d636a11a922e96462ee5939dd2cef18c", mnist_corpus_seed11 = "8d91765a30f09cac6c61a04de707d4ce662b0d09aecd4ecffb7eb3352a59074e", mnist_corpus_seed23 = "65f455172cca99466a4c5bf9f86c5fd05407636495e70d5a8841d8ac1182cb03", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", node = "24.22.3" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

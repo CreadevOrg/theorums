@@ -69,9 +69,17 @@ Digits per seed (candidate minus default): seed 7 **+0.367**, seed 11 **+0.417**
 **+0.483** points. The sign is positive on all three seeds. Digits MSE is lower on every seed;
 text and synthetic MSE are slightly higher.
 
-Latency was not used to rank these lanes: both are 93 B, flat search, and the proposal's
-fit/encode/decode/search timings are single-run advisory measurements on a shared host. A
-latency tie-break would need a dedicated run on an idle machine.
+A dedicated pinned latency run (`taskset -c 0`, one BLAS/OpenMP thread, 10,000 vectors, 200
+queries, 9 repetitions, both lane orders; `receipts/latency_93b*.json`) finds no penalty:
+encode and search are within 1%, and 4+7 decode is about 11% faster (321 ms versus 364 ms).
+Latency therefore does not break the tie either way.
+
+### Follow-up: it does not generalize to real 64D corpora
+
+A separate thread (`real-4r7-64`) runs SIFT-PCA64 and MNIST-PCA64, seeds 7/11/23. The 93 B
+4+7 win disappears: SIFT is **-0.010 points** and MNIST is **0.000 points** versus 6+5, with
+higher MSE on both and negative signs on two of three seeds. This thread's claim is scoped to
+digits and LSA text; it is not evidence for a general default change.
 
 ### Confirmation on independent splits
 

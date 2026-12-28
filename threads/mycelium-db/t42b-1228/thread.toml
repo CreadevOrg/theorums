@@ -14,14 +14,15 @@ candidate_lane = "e8.v1.d64.b8.q7.r5"
 bytes_per_code = { baseline = 93, candidate = 101, delta = 8 }
 recall_at_10 = { baseline = 0.990167, candidate = 0.995611, delta_points = 0.544 }
 committed_t42b_delta_points = 0.60
-mse = { baseline = 0.01125298, candidate = 0.00264390 }
-corpus = "sklearn-digits 64D, 1197 fit / 600 queries, seeds 7/11/23"
-value = "the baseline reproduces 56/56 with 15 Pareto lanes; 7+5 buys +0.544 recall points for +8 B/code, so the committed +0.60 is a single-build point estimate, not an exact constant"
+mse = { baseline = 0.01125298, candidate = 0.00264390, sift_baseline = 0.710111, sift_candidate = 0.171712, mnist_baseline = 31.493068, mnist_candidate = 7.652080 }
+real_corpora = { sift_baseline = 0.996200, sift_candidate = 0.998433, sift_delta_points = 0.223, mnist_baseline = 0.996933, mnist_candidate = 0.998267, mnist_delta_points = 0.133 }
+corpus = "sklearn-digits 64D, 1197 fit / 600 queries, seeds 7/11/23; SIFT-PCA64 10k/1k and MNIST-PCA64 5k/500, seeds 7/11/23"
+value = "the baseline reproduces 56/56 with 15 Pareto lanes; 7+5 buys +0.544 recall points for +8 B/code on digits and +0.223 / +0.133 on SIFT-PCA64 / MNIST-PCA64 with about 76% lower MSE, so the committed +0.60 is a single-build point estimate and the +8 B effect is not digit-specific"
 
 [verify]
 adapter = "arena"
 receipt = "receipts/check.json"
-pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", node = "24.22.3" }
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", digits_corpus = "fccc407a4a01b58ea9349f8321c51681fbc43582c729a545c57d4806fa105b68", sift_corpus_seed7 = "f0348dd828ea80fbc34ac251b0c3347803d29d7dfa2f321f99ca7914fdb58bfe", sift_corpus_seed11 = "0ab54d9ac82437dda5bd961408a15774f015462b36014c367c0d662ed90e5f18", sift_corpus_seed23 = "59847a401689e15770d90f306620eb9060d3105f358857701c90fe90835aa487", mnist_corpus_seed7 = "53af2843d8940c350c02ba3f1000d8f2d636a11a922e96462ee5939dd2cef18c", mnist_corpus_seed11 = "8d91765a30f09cac6c61a04de707d4ce662b0d09aecd4ecffb7eb3352a59074e", mnist_corpus_seed23 = "65f455172cca99466a4c5bf9f86c5fd05407636495e70d5a8841d8ac1182cb03", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", node = "24.22.3" }
 
 [submit]
 adapter = "arena"

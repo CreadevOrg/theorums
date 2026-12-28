@@ -1,0 +1,400 @@
+{
+  "schema": "theorums-lane-real-evidence@1",
+  "source": "python receipts/real_eval.py",
+  "corpora": {
+    "sift_pca64": {
+      "train": 10000,
+      "queries": 1000,
+      "dim": 64,
+      "pca": 64,
+      "seeds": [
+        7,
+        11,
+        23
+      ],
+      "corpus_hashes": [
+        "f0348dd828ea80fbc34ac251b0c3347803d29d7dfa2f321f99ca7914fdb58bfe",
+        "f0348dd828ea80fbc34ac251b0c3347803d29d7dfa2f321f99ca7914fdb58bfe",
+        "0ab54d9ac82437dda5bd961408a15774f015462b36014c367c0d662ed90e5f18",
+        "0ab54d9ac82437dda5bd961408a15774f015462b36014c367c0d662ed90e5f18",
+        "59847a401689e15770d90f306620eb9060d3105f358857701c90fe90835aa487",
+        "59847a401689e15770d90f306620eb9060d3105f358857701c90fe90835aa487"
+      ],
+      "lanes": {
+        "e8.v1.d64.b8.q6.r5": {
+          "bytes_per_code": 93,
+          "mean_recall_at_10": 0.9962,
+          "mean_mse": 0.7101112633333333,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9953,
+              "mse": 0.70941027
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9965,
+              "mse": 0.71173748
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9968,
+              "mse": 0.70918604
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q4.r7": {
+          "bytes_per_code": 93,
+          "mean_recall_at_10": 0.9960999999999999,
+          "mean_mse": 0.79077315,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9963,
+              "mse": 0.78379733
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9962,
+              "mse": 0.79444106
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9958,
+              "mse": 0.79408106
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q5.r6": {
+          "bytes_per_code": 93,
+          "mean_recall_at_10": 0.9958,
+          "mean_mse": 0.7101785266666667,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9951,
+              "mse": 0.70571652
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9963,
+              "mse": 0.71240405
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.996,
+              "mse": 0.71241501
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q3.r8": {
+          "bytes_per_code": 93,
+          "mean_recall_at_10": 0.9958333333333332,
+          "mean_mse": 1.0603409733333333,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9958,
+              "mse": 1.05569125
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9959,
+              "mse": 1.05878798
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9958,
+              "mse": 1.06654369
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q4.r8": {
+          "bytes_per_code": 101,
+          "mean_recall_at_10": 0.9982000000000001,
+          "mean_mse": 0.19475045666666668,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9982,
+              "mse": 0.19329922
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9981,
+              "mse": 0.19561588
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9983,
+              "mse": 0.19533627
+            }
+          ]
+        },
+        "d4.v1.d64.b4.q8": {
+          "bytes_per_code": 64,
+          "mean_recall_at_10": 0.9829666666666667,
+          "mean_mse": 12.713786783333333,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9825,
+              "mse": 12.68332076
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9834,
+              "mse": 12.49310537
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.983,
+              "mse": 12.96493422
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q7.r5": {
+          "bytes_per_code": 101,
+          "mean_recall_at_10": 0.9984333333333333,
+          "mean_mse": 0.17171174666666666,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9982,
+              "mse": 0.17058727
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9989,
+              "mse": 0.17258645
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9982,
+              "mse": 0.17196152
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q6.r6": {
+          "bytes_per_code": 101,
+          "mean_recall_at_10": 0.9984000000000001,
+          "mean_mse": 0.16650487,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9987,
+              "mse": 0.16655091
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9988,
+              "mse": 0.16655286
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9977,
+              "mse": 0.16641084
+            }
+          ]
+        }
+      }
+    },
+    "mnist_pca64": {
+      "train": 5000,
+      "queries": 500,
+      "dim": 64,
+      "pca": 64,
+      "seeds": [
+        7,
+        11,
+        23
+      ],
+      "corpus_hashes": [
+        "53af2843d8940c350c02ba3f1000d8f2d636a11a922e96462ee5939dd2cef18c",
+        "53af2843d8940c350c02ba3f1000d8f2d636a11a922e96462ee5939dd2cef18c",
+        "8d91765a30f09cac6c61a04de707d4ce662b0d09aecd4ecffb7eb3352a59074e",
+        "8d91765a30f09cac6c61a04de707d4ce662b0d09aecd4ecffb7eb3352a59074e",
+        "65f455172cca99466a4c5bf9f86c5fd05407636495e70d5a8841d8ac1182cb03",
+        "65f455172cca99466a4c5bf9f86c5fd05407636495e70d5a8841d8ac1182cb03"
+      ],
+      "lanes": {
+        "e8.v1.d64.b8.q6.r5": {
+          "bytes_per_code": 93,
+          "mean_recall_at_10": 0.9969333333333333,
+          "mean_mse": 31.4930676,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9972,
+              "mse": 32.69660671
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9968,
+              "mse": 34.89487387
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9968,
+              "mse": 26.88772222
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q4.r7": {
+          "bytes_per_code": 93,
+          "mean_recall_at_10": 0.9969333333333333,
+          "mean_mse": 35.029745819999995,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9982,
+              "mse": 36.36527281
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9964,
+              "mse": 38.97877267
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9962,
+              "mse": 29.74519198
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q5.r6": {
+          "bytes_per_code": 93,
+          "mean_recall_at_10": 0.9969999999999999,
+          "mean_mse": 31.236655409999997,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9972,
+              "mse": 32.36178265
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9964,
+              "mse": 34.62539431
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9974,
+              "mse": 26.72278927
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q3.r8": {
+          "bytes_per_code": 93,
+          "mean_recall_at_10": 0.9968,
+          "mean_mse": 46.69788530666667,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9972,
+              "mse": 48.71035311
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9968,
+              "mse": 51.36301061
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9964,
+              "mse": 40.0202922
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q4.r8": {
+          "bytes_per_code": 101,
+          "mean_recall_at_10": 0.9983333333333334,
+          "mean_mse": 8.616103493333334,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9984,
+              "mse": 8.93966406
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9984,
+              "mse": 9.60429774
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9982,
+              "mse": 7.30434868
+            }
+          ]
+        },
+        "d4.v1.d64.b4.q8": {
+          "bytes_per_code": 64,
+          "mean_recall_at_10": 0.987,
+          "mean_mse": 376.00237554,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9862,
+              "mse": 390.15375309
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9864,
+              "mse": 392.91680807
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9884,
+              "mse": 344.93656546
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q7.r5": {
+          "bytes_per_code": 101,
+          "mean_recall_at_10": 0.9982666666666667,
+          "mean_mse": 7.652080146666667,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9994,
+              "mse": 7.89227914
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9968,
+              "mse": 8.47464495
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9986,
+              "mse": 6.58931635
+            }
+          ]
+        },
+        "e8.v1.d64.b8.q6.r6": {
+          "bytes_per_code": 101,
+          "mean_recall_at_10": 0.9981333333333332,
+          "mean_mse": 7.361681606666667,
+          "per_seed": [
+            {
+              "seed": 7,
+              "recall_at_10": 0.9984,
+              "mse": 7.64476414
+            },
+            {
+              "seed": 11,
+              "recall_at_10": 0.9974,
+              "mse": 8.14581156
+            },
+            {
+              "seed": 23,
+              "recall_at_10": 0.9986,
+              "mse": 6.29446912
+            }
+          ]
+        }
+      }
+    }
+  }
+}
