@@ -1018,5 +1018,29 @@
       }
     ],
     "note": "three deterministic 3000/600 splits, seeds 7, 11, 23; 64D LSA"
+  },
+  "split_four_seed": {
+    "q5.r5": {
+      "1": 0.995736,
+      "7": 0.995692,
+      "42": 0.995692,
+      "123": 0.996233,
+      "mean": 0.995838
+    },
+    "q4.r6": {
+      "1": 0.996083,
+      "7": 0.995489,
+      "42": 0.995839,
+      "123": 0.995733,
+      "mean": 0.995786
+    },
+    "q6.r4": {
+      "1": 0.995667,
+      "7": 0.9958,
+      "42": 0.995664,
+      "123": 0.995725,
+      "mean": 0.995714
+    },
+    "note": "top three splits rerun at transform seeds 1,7,42 plus the seed-123 sweep; 5+5 leads by 0.0052 over 4+6 and 0.0124 over 6+4, inside the 0.054-point seed span"
   }
 }

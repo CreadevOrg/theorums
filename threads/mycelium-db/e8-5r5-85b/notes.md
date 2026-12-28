@@ -52,8 +52,25 @@ Transform seed 123, three data seeds per corpus.
 | q8.r2 | 0.990222 | 0.996667 | 0.991033 | 0.994267 | 0.993047 | 0.01134 | 4.4606 |
 
 5+5 is the mean winner and the MSE winner among the top splits. The nearest
-challengers, 4+6 and 6+4, are 0.050 points behind on mean and worse on SIFT and
-MNIST MSE. A high base with a thin residual (q8.r2) is clearly worse.
+challengers, 4+6 and 6+4, are 0.050 points behind on mean at this transform seed
+and worse on SIFT and MNIST MSE. A high base with a thin residual (q8.r2) is
+clearly worse.
+
+The 0.050-point edge is not robust to transform seed. Rerunning the top three
+splits at transform seeds 1, 7 and 42 gives:
+
+| split | seed 1 | seed 7 | seed 42 | seed 123 | four-seed mean |
+|---|---:|---:|---:|---:|---:|
+| **q5.r5** | 0.995736 | 0.995692 | 0.995692 | **0.996233** | **0.995838** |
+| q4.r6 | **0.996083** | 0.995489 | **0.995839** | 0.995733 | 0.995786 |
+| q6.r4 | 0.995667 | **0.995800** | 0.995664 | 0.995725 | 0.995714 |
+
+5+5 leads 4+6 by only **0.0052 points** and 6+4 by **0.0124 points** over four
+seeds; the top three are within 0.0124 points, well inside the 0.054-point
+transform-seed span. Treat the split as near-tied. 5+5 is the measured winner and
+the MSE winner at the pre-registered seed, so it is the candidate, but the
+honest claim is "any of 5+5, 4+6 or 6+4 is defensible", not "5+5 is a robust
+split win".
 
 ### Transform-seed stability
 
@@ -127,8 +144,10 @@ recall with bytes, and 93 B still buys the last 0.19 points.
 
 ## Result
 
-Supported for the split hypothesis: 5+5 is the best of the seven legal 85 B
-splits, and its advantage over 4+6 and 6+4 survives the mean and the MSE check.
+Partially supported: 5+5 is the best of the seven legal 85 B splits at the
+pre-registered seed and the MSE winner, but its edge over 4+6 and 6+4 is only
+0.005-0.012 points over four transform seeds. The split is near-tied; 5+5 is the
+measured winner, not a robust split effect.
 
 Supported for the frontier hypothesis: 85 B is Pareto. It gives up 0.218 points
 to 93 B for 8 fewer bytes, and the 77 → 85 marginal is the strongest step above
@@ -170,6 +189,7 @@ MYCELIUM_REPO=/path/to/mycelium THEORUMS_RECEIPT=threads/mycelium-db/e8-5r5-85b/
   gain as a per-corpus win. The independent three-seed AG News check also puts
   85 B below both 93 B lanes (-0.11 vs default, -0.19 vs Hadamard).
 * 77 B is e8 4+5, which wins the 77 B split sweep; 85 B is e8 5+5, which wins
-  the 85 B split sweep. The 77 B point has its own seed sweep in the d4 thread's
+  the 85 B split sweep by a margin small enough that 4+6 and 6+4 are tied in
+  practice. The 77 B point has its own seed sweep in the d4 thread's
   low-byte curve.
 * No default lane, collection, or release constant is changed.
