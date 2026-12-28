@@ -17,6 +17,14 @@ or below identity, or a lane that needs more than 64 B to show the gain.
 MSE was measured but was not part of the recall hypothesis. It is reported in full
 because the SIFT result goes the other way.
 
+Follow-up hypotheses, written before the seed sweep and the low-byte probe:
+
+* *The 64 B gain is not a seed-123 accident: transform seeds 1, 7, 42 and 123 all
+  beat identity on every corpus.* Refuted by any corpus/seed cell at or below
+  identity.
+* *64 B is the marginal knee of the low-byte curve, not just the best low-byte
+  absolute.* Refuted if 56 B or the next point up buys more recall per byte.
+
 ## Method and pins
 
 * `dhaupin/mycelium` at `02fe1fe97a5ca4a66db5c35f3c77fb668121355b`, code 0.5.1,
@@ -32,6 +40,10 @@ because the SIFT result goes the other way.
 * Conformance: 256 vectors, Python and Node, 64 B, identical encode and exact
   decode.
 * Arena validator reproduces 64 B and MSE `3.217760e-03`.
+* Transform seeds 1, 7, 42, 123; each evaluated on the same four corpora and three
+  data seeds. The 56 B point is d4 q7; 77 B and 85 B are e8 5+4 and 5+5. 72 B has
+  no lane: `base_bits` is capped at 8 (`LaneSpec` raises for q9), so the nearest
+  higher point is 77 B.
 
 ## Numbers
 
@@ -59,18 +71,54 @@ All SIFT MSE seeds are worse, not a mean artifact. The recall hypothesis is
 supported; a "no MSE regression" version would have been refuted by SIFT and the
 synthetic corpus. As with the e8 lanes, synthetic MSE would reject a real gain.
 
+### Transform-seed sweep at 64 B
+
+Each transform seed is a separate lane; the data seeds are still 7, 11, 23.
+
+| transform seed | digits | text | SIFT-PCA64 | MNIST-PCA64 | mean | vs identity |
+|---|---:|---:|---:|---:|---:|---:|
+| identity | 0.960889 | 0.993333 | 0.982967 | 0.987000 | 0.981047 | — |
+| 1 | 0.983111 | 0.993778 | 0.984433 | 0.988667 | 0.987497 | **+0.645** |
+| 7 | 0.982333 | 0.994667 | 0.983767 | 0.989200 | 0.987492 | **+0.645** |
+| 42 | 0.984000 | 0.995333 | 0.984100 | 0.988867 | 0.988075 | **+0.703** |
+| 123 | 0.982222 | 0.995111 | 0.983933 | 0.990533 | 0.987950 | **+0.690** |
+
+The candidate beats identity in **16 of 16** corpus/seed cells. The four-seed mean
+spans only **0.058 points**. The SIFT gain is real but small (+0.097 points at seed
+123); the digits gain is the large, stable one.
+
+### Low-byte curve
+
+Means over transform seeds 1, 7, 42, 123; 93 B is the four-seed e8 6+5 lane.
+
+| lane | B | mean recall@10 | span over transform seeds | saved vs 93 B |
+|---|---:|---:|---:|---:|
+| d4 q7 Hadamard | 56 | 0.976617 | 0.191 pts | 37 |
+| **d4 q8 Hadamard** | **64** | **0.987753** | **0.058 pts** | **29** |
+| e8 5+4 Hadamard | 77 | 0.991300 | 0.089 pts | 16 |
+| e8 5+5 Hadamard | 85 | 0.995838 | 0.054 pts | 8 |
+| e8 6+5 Hadamard | 93 | 0.998017 | 0.025 pts | 0 |
+
+Marginal return:
+
+| step | delta points | bytes | points per byte |
+|---|---:|---:|---:|
+| 56 → 64 | +1.114 | 8 | **0.001392** |
+| 64 → 77 | +0.355 | 13 | 0.000273 |
+| 77 → 85 | +0.454 | 8 | 0.000567 |
+| 85 → 93 | +0.218 | 8 | 0.000272 |
+
+64 B remains the marginal knee. 85 B is a secondary sweet spot: it is only 0.218
+points below 93 B for 8 fewer bytes. 77 B is a real Pareto point but a weak step;
+the 72 B target is not representable.
+
 ## Where this sits on the frontier
 
-| lane | B | mean recall@10 | mean bytes saved vs 93 B |
-|---|---:|---:|---:|
-| d4 q7 Hadamard | 56 | 0.976592 | 37 |
-| **d4 q8 Hadamard** | **64** | **0.987950** | **29** |
-| e8 6+5 Hadamard | 93 | 0.998067 | 0 |
-
-The 64 B point gives up 1.012 recall points for 29 fewer bytes (-31.2%). Moving
-from 56 B to 64 B buys +1.136 points for 8 B; moving from 64 B to 93 B buys
-+1.012 points for 29 B. The 64 B point is the knee of that curve, and it is a
-genuine frontier point because d4 q8 identity is worse on every corpus.
+The 64 B point gives up **1.026 recall points** for **29 fewer bytes** (-31.2%)
+versus 93 B. The 64 B point is the knee because it has the best marginal return,
+and it is a genuine frontier point because d4 q8 identity is worse on every
+corpus. The curve is otherwise smooth; 85 B is the only other point worth a
+separate look if a caller wants near-93 B recall with 8 B less.
 
 This is a low-byte candidate, not a replacement for the 93 B lane. A caller that
 needs the last point of recall should stay on 93 B e8 6+5 Hadamard; a caller that
@@ -87,7 +135,9 @@ Not supported: MSE is not universally better. SIFT MSE regresses 6.6% and
 synthetic MSE 6.8%. The lane is a recall/bytes candidate, not an MSE candidate.
 
 Status `verified`: the arena reproduces 64 B and MSE `3.217760e-03`; Python and
-Node produce identical bytes and exact decode.
+Node produce identical bytes and exact decode. The follow-up seed hypothesis is
+supported in 16/16 cells; the knee hypothesis is supported by the marginal table,
+with 85 B noted as the secondary point.
 
 ## Reproduce
 
@@ -111,7 +161,11 @@ MYCELIUM_REPO=/path/to/mycelium THEORUMS_RECEIPT=threads/mycelium-db/d4-hadamard
   no residual budget to rebalance.
 * SIFT and MNIST are PCA-64 views, not native 64D; digits are native pixels and text
   is LSA.
-* Transform seed 123 only. The 93 B e8 seed sweep showed a 0.025-point span across
-  seeds, so a 0.097-point SIFT gain should be treated as small; the digits and
-  MNIST gains are far outside that span.
+* Transform seeds 1, 7, 42 and 123. The SIFT gain is small (+0.097 points at seed
+  123), so treat it as a weak per-corpus effect even though it wins 16/16 cells on
+  the four-seed means. Digits and MNIST are well outside the seed span.
+* 72 B cannot be tested: d4 `base_bits` is capped at 8, so q9 is rejected by
+  `LaneSpec`. 77 B is the nearest representable point above 64 B.
+* The 77 B and 85 B points use real evals at all four transform seeds but only the
+  93 B lane has its own full split sweep; the curve is recall-only.
 * No default lane, collection, or release constant is changed.
