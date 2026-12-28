@@ -1,0 +1,128 @@
+{
+  "schema": "mycelium-lane-real-recall@1",
+  "generated_at": "2026-12-28T22:09:25.840832+00:00",
+  "code_version": "0.5.1",
+  "harness_version": "1",
+  "corpus": {
+    "source": "ag-news-lsa",
+    "documents": 3600,
+    "train": 3000,
+    "queries": 600,
+    "dim": 64,
+    "seed": 23,
+    "hash": "2871ba366a8cc720292a2d78f9f60c19286270e8ac828a5f63a10d183a9d9d39"
+  },
+  "lanes": [
+    {
+      "lane_id": "e8.v1.d64.b8.q6.r5",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 64,
+        "block": 8,
+        "base_bits": 6,
+        "residual_bits": 5,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous"
+      },
+      "bytes_per_code": 93,
+      "mse": 5.06e-06,
+      "recall_at_10": 0.997833
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q6.r5.t1-hadamard-s123",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 64,
+        "block": 8,
+        "base_bits": 6,
+        "residual_bits": 5,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous",
+        "transform": "hadamard",
+        "transform_seed": 123,
+        "transform_spec": 1
+      },
+      "bytes_per_code": 93,
+      "mse": 2.15e-06,
+      "recall_at_10": 0.999
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q5.r6.t1-hadamard-s123",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 64,
+        "block": 8,
+        "base_bits": 5,
+        "residual_bits": 6,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous",
+        "transform": "hadamard",
+        "transform_seed": 123,
+        "transform_spec": 1
+      },
+      "bytes_per_code": 93,
+      "mse": 2.16e-06,
+      "recall_at_10": 0.998333
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q5.r5.t1-hadamard-s123",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 64,
+        "block": 8,
+        "base_bits": 5,
+        "residual_bits": 5,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous",
+        "transform": "hadamard",
+        "transform_seed": 123,
+        "transform_spec": 1
+      },
+      "bytes_per_code": 85,
+      "mse": 9.21e-06,
+      "recall_at_10": 0.996833
+    },
+    {
+      "lane_id": "e8.v1.d64.b8.q4.r5.t1-hadamard-s123",
+      "spec": {
+        "spec": 1,
+        "kernel": "e8",
+        "dim": 64,
+        "block": 8,
+        "base_bits": 4,
+        "residual_bits": 5,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous",
+        "transform": "hadamard",
+        "transform_seed": 123,
+        "transform_spec": 1
+      },
+      "bytes_per_code": 77,
+      "mse": 4.225e-05,
+      "recall_at_10": 0.9945
+    },
+    {
+      "lane_id": "d4.v1.d64.b4.q8.t1-hadamard-s123",
+      "spec": {
+        "spec": 1,
+        "kernel": "d4",
+        "dim": 64,
+        "block": 4,
+        "base_bits": 8,
+        "residual_bits": 0,
+        "fit": "per-block-center-scale",
+        "packing": "little-endian-contiguous",
+        "transform": "hadamard",
+        "transform_seed": 123,
+        "transform_spec": 1
+      },
+      "bytes_per_code": 64,
+      "mse": 8.718e-05,
+      "recall_at_10": 0.991667
+    }
+  ]
+}
