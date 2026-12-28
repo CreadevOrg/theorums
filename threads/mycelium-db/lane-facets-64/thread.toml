@@ -1,0 +1,33 @@
+id = "lane-facets-64"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "At 64D: raw queries win, recall@k ordering holds, 100k scale keeps d4 fastest, and seed power is measurable"
+owner = "openhands"
+status = "verified"
+created = "2026-12-23"
+
+[claim]
+metric = "query-side encoding, recall@k, 100k scale, and seed power at 64D"
+corpus = "SIFT-PCA64 10k/1k, MNIST-PCA64 5k/500, deterministic 100k clustered 64D"
+query_encoding_delta_at_10 = { sift_d4_64 = -0.0044, sift_e8_85 = -0.0013, sift_e8_93 = -0.0007, mnist_d4_64 = -0.0050, mnist_e8_85 = -0.0002, mnist_e8_93 = -0.0008 }
+recall_at_1 = { sift_d4_64 = 0.9680, sift_e8_85 = 0.9900, sift_e8_93 = 0.9930, mnist_d4_64 = 0.9860, mnist_e8_85 = 0.9940, mnist_e8_93 = 1.0 }
+recall_at_100 = { sift_d4_64 = 0.99031, sift_e8_85 = 0.9966, sift_e8_93 = 0.99856, mnist_d4_64 = 0.99418, mnist_e8_85 = 0.9981, mnist_e8_93 = 0.99896 }
+scale_100k = { d4_64 = { index_bytes = 6400000, fit_ms = 86.03, encode_ms = 4385.78, decode_ms = 1089.69, search_ms = 2150.86, recall_at_10 = 0.9469 }, e8_85 = { index_bytes = 8500000, fit_ms = 45.46, encode_ms = 12572.64, decode_ms = 3436.68, search_ms = 2128.47, recall_at_10 = 0.9799 }, e8_93 = { index_bytes = 9300000, fit_ms = 44.91, encode_ms = 12492.83, decode_ms = 3617.08, search_ms = 1993.43, recall_at_10 = 0.9912 } }
+power = { synthetic_85_minus_93 = { mean = -0.000445, ci95 = [-0.006713, 0.005824], excludes_zero = false }, synthetic_6p5_minus_5p6 = { mean = -0.000222, ci95 = [-0.003668, 0.003224], excludes_zero = false }, real_85_minus_93 = { mean = -0.001889, ci95 = [-0.002522, -0.001257], excludes_zero = true }, real_6p5_minus_5p6 = { mean = 0.000611, ci95 = [0.000372, 0.000851], excludes_zero = true } }
+value = "Raw queries beat encoded queries on every lane; 64 B loses 0.44-0.50 points at k=10, while 85/93 B lose 0.02-0.13. Recall@1/@10/@100 keep the same lane ordering. At 100k codes d4 64 B is still the fastest encoder (4.4 s vs 12.5 s) and decoder (1.1 s vs 3.4-3.6 s), but its recall gap to 93 B widens to 4.4 points. With three seeds the synthetic 85-vs-93 and 6+5-vs-5+6 differences have 95% intervals that include zero; on real AG News the 85-vs-93 and 6+5-vs-5+6 differences exclude zero."
+pending = "portability beyond Python/Node, old-code version compatibility, and streaming updates are not measured here; see notes."
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+facets = "receipts/facets.json"
+facets_script = "receipts/facets.py"
+power = "receipts/power.json"
+power_script = "receipts/power.py"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"
