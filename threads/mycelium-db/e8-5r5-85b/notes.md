@@ -104,6 +104,27 @@ The 93 B default (e8 6+5 identity) has mean recall `0.995381`. The 85 B lane is
 So the claim is a mean/bytes Pareto claim, not a universal corpus win. Text and
 SIFT are effectively flat or slightly negative.
 
+### Cross-domain text check: AG News
+
+A fifth corpus, not in the four-corpus mean: AG News LSA at 64D, 3,000 fit /
+600 queries, one deterministic split (seed 7). It was fetched before this run and
+is independent of the repo-markdown text corpus.
+
+| lane | B | AG News recall@10 |
+|---|---:|---:|
+| d4 q8 Hadamard | 64 | 0.9927 |
+| e8 4+5 Hadamard | 77 | 0.9947 |
+| **e8 5+5 Hadamard** | **85** | **0.9975** |
+| e8 6+5 identity (default) | 93 | 0.9983 |
+| e8 5+6 Hadamard | 93 | 0.9987 |
+| e8 6+5 Hadamard | 93 | 0.9992 |
+
+On AG News the 85 B lane is 0.08 points below the 93 B default and 0.17 points
+below the 93 B Hadamard lane. That is a small gap at near-saturated recall, but
+it is a negative result for the idea that 85 B wins text universally. It does
+not touch the four-corpus mean or the Pareto ordering: 85 B still buys recall
+with bytes, and 93 B still buys the last 0.17 points.
+
 ## Result
 
 Supported for the split hypothesis: 5+5 is the best of the seven legal 85 B
@@ -146,7 +167,8 @@ MYCELIUM_REPO=/path/to/mycelium THEORUMS_RECEIPT=threads/mycelium-db/e8-5r5-85b/
 * SIFT and MNIST are PCA-64 views, not native 64D; digits are native pixels and
   text is LSA.
 * Text and SIFT are at or slightly below the 93 B default; do not read the mean
-  gain as a per-corpus win.
+  gain as a per-corpus win. The independent AG News check also puts 85 B below
+  both 93 B lanes (-0.08 vs default, -0.17 vs Hadamard).
 * 77 B is e8 4+5, which wins the 77 B split sweep; 85 B is e8 5+5, which wins
   the 85 B split sweep. The 77 B point has its own seed sweep in the d4 thread's
   low-byte curve.
