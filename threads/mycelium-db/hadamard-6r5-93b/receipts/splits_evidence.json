@@ -615,5 +615,22 @@
   },
   "schema": "mycelium-lane-split-evidence@1",
   "transform": "hadamard",
-  "transform_seed": 123
+  "transform_seed": 123,
+  "four_seed": {
+    "q5.r6": {
+      "1": 0.998028,
+      "7": 0.997806,
+      "42": 0.997972,
+      "123": 0.997969,
+      "mean": 0.997944
+    },
+    "q6.r5": {
+      "1": 0.997833,
+      "7": 0.998086,
+      "42": 0.998081,
+      "123": 0.998067,
+      "mean": 0.998017
+    },
+    "note": "5+6 rerun at transform seeds 1,7,42; 6+5 remains the four-corpus mean winner by 0.0073 points, inside the 0.025-point seed span"
+  }
 }
