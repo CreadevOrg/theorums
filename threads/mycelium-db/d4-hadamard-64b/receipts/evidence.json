@@ -232,5 +232,653 @@
         }
       }
     }
+  },
+  "seed_sweep": {
+    "identity": {
+      "per_corpus": {
+        "digits": {
+          "recall_at_10": 0.960889,
+          "mse": 0.17252304333333335
+        },
+        "text": {
+          "recall_at_10": 0.9933333333333333,
+          "mse": 9.999666666666666e-05
+        },
+        "sift": {
+          "recall_at_10": 0.9829666666666667,
+          "mse": 12.713786783333333
+        },
+        "mnist": {
+          "recall_at_10": 0.987,
+          "mse": 376.00237554
+        }
+      },
+      "mean_recall_at_10": 0.98104725
+    },
+    "candidate": {
+      "1": {
+        "per_corpus": {
+          "digits": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9831110000000001,
+              "mse": 0.029372106666666665
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.983167,
+                "mse": 0.02463995
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.982833,
+                "mse": 0.03896185
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.983333,
+                "mse": 0.02451452
+              }
+            ]
+          },
+          "text": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9937776666666668,
+              "mse": 7.563333333333333e-05
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.994,
+                "mse": 7.383e-05
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.994,
+                "mse": 7.857e-05
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.993333,
+                "mse": 7.45e-05
+              }
+            ]
+          },
+          "sift": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9844333333333334,
+              "mse": 13.544429540000001
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.9841,
+                "mse": 13.89188626
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.9848,
+                "mse": 13.49521541
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.9844,
+                "mse": 13.24618695
+              }
+            ]
+          },
+          "mnist": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9886666666666667,
+              "mse": 353.48737138
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.99,
+                "mse": 365.52711916
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.9882,
+                "mse": 352.33157985
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.9878,
+                "mse": 342.60341513
+              }
+            ]
+          },
+          "mean_recall_at_10": 0.9874971666666668
+        },
+        "mean_recall_at_10": 0.9874971666666668
+      },
+      "7": {
+        "per_corpus": {
+          "digits": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9823333333333334,
+              "mse": 0.03278862
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.9845,
+                "mse": 0.0261477
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.980833,
+                "mse": 0.04463846
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.981667,
+                "mse": 0.0275797
+              }
+            ]
+          },
+          "text": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9946666666666667,
+              "mse": 7.498333333333334e-05
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.995,
+                "mse": 7.383e-05
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.995333,
+                "mse": 7.6e-05
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.993667,
+                "mse": 7.512e-05
+              }
+            ]
+          },
+          "sift": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9837666666666666,
+              "mse": 13.754833046666667
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.9838,
+                "mse": 13.32073849
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.9844,
+                "mse": 13.8439959
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.9831,
+                "mse": 14.09976475
+              }
+            ]
+          },
+          "mnist": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9892,
+              "mse": 343.8502461
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.9918,
+                "mse": 337.58084205
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.9876,
+                "mse": 342.43171326
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.9882,
+                "mse": 351.53818299
+              }
+            ]
+          },
+          "mean_recall_at_10": 0.9874916666666667
+        },
+        "mean_recall_at_10": 0.9874916666666667
+      },
+      "42": {
+        "per_corpus": {
+          "digits": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.984,
+              "mse": 0.03164315
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.9855,
+                "mse": 0.02628211
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.982333,
+                "mse": 0.04203763
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.984167,
+                "mse": 0.02660971
+              }
+            ]
+          },
+          "text": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9953333333333333,
+              "mse": 7.781666666666667e-05
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.995667,
+                "mse": 7.784e-05
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.995,
+                "mse": 7.682e-05
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.995333,
+                "mse": 7.879e-05
+              }
+            ]
+          },
+          "sift": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9841000000000001,
+              "mse": 13.338320396666667
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.9842,
+                "mse": 12.78064122
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.9829,
+                "mse": 13.68602078
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.9852,
+                "mse": 13.54829919
+              }
+            ]
+          },
+          "mnist": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9888666666666667,
+              "mse": 356.35845297
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.99,
+                "mse": 358.72184773
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.9888,
+                "mse": 346.02906543
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.9878,
+                "mse": 364.32444575
+              }
+            ]
+          },
+          "mean_recall_at_10": 0.988075
+        },
+        "mean_recall_at_10": 0.988075
+      },
+      "123": {
+        "per_corpus": {
+          "digits": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9822223333333334,
+              "mse": 0.03133667666666667
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.985167,
+                "mse": 0.02788545
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.979,
+                "mse": 0.03851694
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.9825,
+                "mse": 0.02760764
+              }
+            ]
+          },
+          "text": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9951113333333333,
+              "mse": 7.516e-05
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.996,
+                "mse": 8.06e-05
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.994667,
+                "mse": 7.181e-05
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.994667,
+                "mse": 7.307e-05
+              }
+            ]
+          },
+          "sift": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9839333333333333,
+              "mse": 13.553479756666666
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.9851,
+                "mse": 13.52137697
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.9837,
+                "mse": 14.01294196
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.983,
+                "mse": 13.12612034
+              }
+            ]
+          },
+          "mnist": {
+            "runs": 3,
+            "mean": {
+              "recall_at_10": 0.9905333333333334,
+              "mse": 353.04619911333333
+            },
+            "per_seed": [
+              {
+                "seed": 7,
+                "recall_at_10": 0.9922,
+                "mse": 358.57816627
+              },
+              {
+                "seed": 11,
+                "recall_at_10": 0.989,
+                "mse": 365.99683825
+              },
+              {
+                "seed": 23,
+                "recall_at_10": 0.9904,
+                "mse": 334.56359282
+              }
+            ]
+          },
+          "mean_recall_at_10": 0.9879500833333333
+        },
+        "mean_recall_at_10": 0.9879500833333333
+      }
+    },
+    "corpus_seed_cells": 16,
+    "wins": 16,
+    "span_points": 0.0583
+  },
+  "lowbyte_curve": {
+    "axis": "recall_at_10",
+    "note": "72 B is not representable: d4 base_bits max is 8, so 72 B has no lane; nearest e8 5+4/4+5 is 77 B",
+    "points": {
+      "56": {
+        "lane_prefix": "d4.v1.d64.b4.q7",
+        "bytes_per_code": 56,
+        "mean_recall_at_10": 0.9766173125,
+        "span_points": 0.1905,
+        "per_transform_seed": {
+          "1": {
+            "mean_recall_at_10": 0.9775970833333333,
+            "per_corpus": {
+              "digits": 0.9708886666666666,
+              "text": 0.9889996666666666,
+              "sift": 0.9696333333333333,
+              "mnist": 0.9808666666666667
+            }
+          },
+          "7": {
+            "mean_recall_at_10": 0.9756916666666666,
+            "per_corpus": {
+              "digits": 0.966778,
+              "text": 0.9885553333333333,
+              "sift": 0.9685,
+              "mnist": 0.9789333333333333
+            }
+          },
+          "42": {
+            "mean_recall_at_10": 0.9765889166666666,
+            "per_corpus": {
+              "digits": 0.9685556666666667,
+              "text": 0.9893333333333333,
+              "sift": 0.9683999999999999,
+              "mnist": 0.9800666666666666
+            }
+          },
+          "123": {
+            "mean_recall_at_10": 0.9765915833333334,
+            "per_corpus": {
+              "digits": 0.9674443333333334,
+              "text": 0.9888886666666666,
+              "sift": 0.9717666666666668,
+              "mnist": 0.9782666666666667
+            }
+          }
+        }
+      },
+      "64": {
+        "lane_prefix": "d4.v1.d64.b4.q8",
+        "bytes_per_code": 64,
+        "mean_recall_at_10": 0.9877534791666667,
+        "span_points": 0.0583,
+        "per_transform_seed": {
+          "1": {
+            "mean_recall_at_10": 0.9874971666666668,
+            "per_corpus": {
+              "digits": 0.9831110000000001,
+              "text": 0.9937776666666668,
+              "sift": 0.9844333333333334,
+              "mnist": 0.9886666666666667
+            }
+          },
+          "7": {
+            "mean_recall_at_10": 0.9874916666666667,
+            "per_corpus": {
+              "digits": 0.9823333333333334,
+              "text": 0.9946666666666667,
+              "sift": 0.9837666666666666,
+              "mnist": 0.9892
+            }
+          },
+          "42": {
+            "mean_recall_at_10": 0.988075,
+            "per_corpus": {
+              "digits": 0.984,
+              "text": 0.9953333333333333,
+              "sift": 0.9841000000000001,
+              "mnist": 0.9888666666666667
+            }
+          },
+          "123": {
+            "mean_recall_at_10": 0.9879500833333333,
+            "per_corpus": {
+              "digits": 0.9822223333333334,
+              "text": 0.9951113333333333,
+              "sift": 0.9839333333333333,
+              "mnist": 0.9905333333333334
+            }
+          }
+        }
+      },
+      "77": {
+        "lane_prefix": "e8.v1.d64.b8.q5.r4",
+        "bytes_per_code": 77,
+        "mean_recall_at_10": 0.9913,
+        "span_points": 0.0889,
+        "per_transform_seed": {
+          "1": {
+            "mean_recall_at_10": 0.9914,
+            "per_corpus": {
+              "digits": 0.9874999999999999,
+              "text": 0.996,
+              "sift": 0.9893000000000001,
+              "mnist": 0.9927999999999999
+            }
+          },
+          "7": {
+            "mean_recall_at_10": 0.9917416666666666,
+            "per_corpus": {
+              "digits": 0.9884446666666666,
+              "text": 0.9972219999999999,
+              "sift": 0.9887,
+              "mnist": 0.9926
+            }
+          },
+          "42": {
+            "mean_recall_at_10": 0.9912055833333333,
+            "per_corpus": {
+              "digits": 0.9868333333333333,
+              "text": 0.9962223333333333,
+              "sift": 0.9893000000000001,
+              "mnist": 0.9924666666666666
+            }
+          },
+          "123": {
+            "mean_recall_at_10": 0.99085275,
+            "per_corpus": {
+              "digits": 0.9872776666666666,
+              "text": 0.9956666666666667,
+              "sift": 0.9887333333333334,
+              "mnist": 0.9917333333333334
+            }
+          }
+        }
+      },
+      "85": {
+        "lane_prefix": "e8.v1.d64.b8.q5.r5",
+        "bytes_per_code": 85,
+        "mean_recall_at_10": 0.9958381875,
+        "span_points": 0.0542,
+        "per_transform_seed": {
+          "1": {
+            "mean_recall_at_10": 0.9957360833333333,
+            "per_corpus": {
+              "digits": 0.9942776666666666,
+              "text": 0.9976666666666666,
+              "sift": 0.9946,
+              "mnist": 0.9964
+            }
+          },
+          "7": {
+            "mean_recall_at_10": 0.9956916666666666,
+            "per_corpus": {
+              "digits": 0.993389,
+              "text": 0.9981110000000001,
+              "sift": 0.9949333333333333,
+              "mnist": 0.9963333333333333
+            }
+          },
+          "42": {
+            "mean_recall_at_10": 0.9956916666666666,
+            "per_corpus": {
+              "digits": 0.9935,
+              "text": 0.9979999999999999,
+              "sift": 0.9952666666666667,
+              "mnist": 0.996
+            }
+          },
+          "123": {
+            "mean_recall_at_10": 0.9962333333333333,
+            "per_corpus": {
+              "digits": 0.994389,
+              "text": 0.9981110000000001,
+              "sift": 0.9954333333333333,
+              "mnist": 0.997
+            }
+          }
+        }
+      },
+      "93": {
+        "lane_prefix": "e8.v1.d64.b8.q6.r5",
+        "bytes_per_code": 93,
+        "mean_recall_at_10": 0.99801665,
+        "span_points": 0.0253,
+        "source": "threads/mycelium-db/hadamard-6r5-93b",
+        "note": "four transform-seed lanes, each over three corpus seeds"
+      }
+    },
+    "marginals": {
+      "56->64": {
+        "delta_points": 1.1136,
+        "bytes": 8,
+        "points_per_byte": 0.001392
+      },
+      "64->77": {
+        "delta_points": 0.3547,
+        "bytes": 13,
+        "points_per_byte": 0.000273
+      },
+      "77->85": {
+        "delta_points": 0.4538,
+        "bytes": 8,
+        "points_per_byte": 0.000567
+      },
+      "85->93": {
+        "delta_points": 0.2178,
+        "bytes": 8,
+        "points_per_byte": 0.000272
+      }
+    }
   }
 }

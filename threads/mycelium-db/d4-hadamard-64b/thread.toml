@@ -1,7 +1,7 @@
 id = "d4-hadamard-64b"
 project = "mycelium-db"
 kind = "codec-proposal"
-title = "Hadamard lifts d4 q8 on all four corpora at 64 B"
+title = "Hadamard lifts d4 q8 on all four corpora at 64 B and is seed-stable"
 owner = "openhands"
 status = "verified"
 created = "2026-12-28"
@@ -18,8 +18,9 @@ hypothesis = "Hadamard on d4 q8 at 64 B raises recall on all four real corpora w
 recall_at_10 = { digits_baseline = 0.960889, digits_candidate = 0.982222, digits_delta_points = 2.133, text_baseline = 0.993333, text_candidate = 0.995111, text_delta_points = 0.178, sift_baseline = 0.982967, sift_candidate = 0.983933, sift_delta_points = 0.097, mnist_baseline = 0.987000, mnist_candidate = 0.990533, mnist_delta_points = 0.353, mean_baseline = 0.981047, mean_candidate = 0.987950, mean_delta_points = 0.690 }
 mse = { digits_baseline = 0.172523, digits_candidate = 0.031337, text_baseline = 9.9997e-05, text_candidate = 7.516e-05, sift_baseline = 12.7138, sift_candidate = 13.5535, mnist_baseline = 376.002, mnist_candidate = 353.046, synthetic_baseline = 3.012e-03, synthetic_candidate = 3.2178e-03 }
 per_seed = { digits = "3/3 wins", text = "3/3 wins", sift = "2 wins, 1 tie", mnist = "3/3 wins", mse = "digits, text and MNIST improve on every seed; SIFT MSE regresses on every seed" }
-frontier = { d4_q7_56b_mean = 0.976592, candidate_64b_mean = 0.987950, e8_6r5_93b_mean = 0.998067, bytes_saved_vs_93b = 29, recall_given_up_vs_93b_points = 1.012, knee = "64 B is the knee: 56 -> 64 B buys +1.136 points for 8 B, 64 -> 93 B buys +1.012 points for 29 B" }
-value = "at 64 B, d4 q8 with Hadamard seed 123 raises mean recall@10 from 0.981047 to 0.987950 (+0.690 points) with no extra byte and wins on every corpus (digits +2.133, text +0.178, SIFT-PCA64 +0.097, MNIST-PCA64 +0.353); digits MSE falls 81.8%, text 24.8% and MNIST 6.1%, while SIFT MSE rises 6.6% and synthetic MSE 6.8%; this is the low-byte frontier knee, giving up 1.012 points versus the 93 B e8 lane for 29 fewer bytes"
+transform_seed_sweep = { seeds = [1, 7, 42, 123], corpus_seed_cells = 16, wins = 16, span_points = 0.0583, means = { "1" = 0.987497, "7" = 0.987492, "42" = 0.988075, "123" = 0.987950 }, identity_mean = 0.981047, value = "all four transform seeds beat identity on all four corpora; the candidate mean is stable within 0.058 points" }
+frontier = { d4_q7_56b_mean = 0.976617, candidate_64b_mean = 0.987753, e8_5r4_77b_mean = 0.991300, e8_5r5_85b_mean = 0.995838, e8_6r5_93b_mean = 0.998017, bytes_saved_vs_93b = 29, recall_given_up_vs_93b_points = 1.026, knee = "64 B is the marginal knee: 56 -> 64 B buys +1.114 points for 8 B (0.001392 points/B); 64 -> 77 B buys +0.355 for 13 B; 77 -> 85 B buys +0.454 for 8 B; 85 -> 93 B buys +0.218 for 8 B", curve = { "56" = 0.976617, "64" = 0.987753, "77" = 0.991300, "85" = 0.995838, "93" = 0.998017 }, marginal_points_per_byte = { "56->64" = 0.001392, "64->77" = 0.000273, "77->85" = 0.000567, "85->93" = 0.000272 }, note = "72 B is not representable: d4 base_bits is capped at 8, so the nearest point above 64 B is 77 B" }
+value = "at 64 B, d4 q8 with Hadamard seed 123 raises mean recall@10 from 0.981047 to 0.987950 (+0.690 points) with no extra byte and wins on every corpus (digits +2.133, text +0.178, SIFT-PCA64 +0.097, MNIST-PCA64 +0.353); the gain is seed-stable, winning 16/16 corpus/seed cells across transform seeds 1, 7, 42, 123 with a 0.058-point span; digits MSE falls 81.8%, text 24.8% and MNIST 6.1%, while SIFT MSE rises 6.6% and synthetic MSE 6.8%; 64 B is the low-byte marginal knee (0.001392 points/B from 56 -> 64 B), giving up 1.026 points versus the 93 B e8 lane for 29 fewer bytes, with 77 B and 85 B as smooth intermediate Pareto points"
 
 [verify]
 adapter = "arena"
