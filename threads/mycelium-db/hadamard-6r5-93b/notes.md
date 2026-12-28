@@ -65,10 +65,10 @@ Mean recall rises from 0.995381 to 0.998067, +0.269 points, at exactly 93 B. Per
 corpus the recall gain is +0.672 points on digits, +0.056 on text, +0.173 on
 SIFT-PCA64 and +0.173 on MNIST-PCA64. MSE falls by 92.0%, 37.4%, 53.0% and 71.5%.
 
-The text gain is a mean effect: seed 7 goes 0.997333 -> 0.999000, seeds 11 and 23
-are ties at 0.999000 and 0.998333. MSE improves on all three text seeds. The digits,
-SIFT and MNIST recall gains are positive on every seed. The claim does not rely on a
-single negative text seed.
+The text gain is the weakest of the four: seed 7 goes 0.997333 -> 0.999000 while
+seeds 11 and 23 are ties at 0.999000 and 0.998333; MSE improves on all three text
+seeds. Digits, SIFT and MNIST recall gains are positive on every seed. The text
+result is therefore a mean/MSE gain plus two ties, not a per-seed recall win.
 
 Synthetic MSE is worse, 1.027e-04 against 8.068e-05. That is expected: the synthetic
 corpus is isotropic Gaussian, so rotating it cannot change the distribution and the
