@@ -117,7 +117,14 @@ and MNIST recall. So the 93 B point is a Pareto pair, not a unique lane: 6+5 is
 the recall-side choice, 5+6 the MSE/text-side choice. The proposal stays 6+5
 because it is the mean-recall winner and the default split shape, but a
 maintainer preferring MSE at 93 B should look at 5+6 first.
-`receipts/splits_evidence.json` has every per-seed value.
+
+The near-tie survives a transform-seed check. Rerunning 5+6 at seeds 1, 7 and 42
+gives a four-seed mean of **0.997944** against **0.998017** for 6+5, so 6+5 stays
+ahead by 0.0073 points, still inside the 0.025-point seed span. 5+6 wins text on
+the mean (0.9991 vs 0.9988) but loses SIFT and MNIST; 6+5 is the mean-recall
+choice, 5+6 the text/MSE-side choice. The split is a Pareto pair, not a
+single-split win. `receipts/splits_evidence.json` has every per-seed value and
+the four-seed rerun.
 
 ## Relation to the 101 B lanes
 
