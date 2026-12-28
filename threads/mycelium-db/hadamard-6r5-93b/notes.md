@@ -94,6 +94,31 @@ points. Seed 123 is essentially the middle of the four, not a lucky draw. The
 same-bytes result is therefore a property of the Hadamard family at 6+5, not of
 one seed. `receipts/seed_evidence.json` has the per-seed runs.
 
+## The other 93 B splits
+
+At 93 B the e8 split can move without changing bytes: 3+8, 4+7, 5+6, 6+5, 7+4,
+8+3. All six were run with Hadamard seed 123, three data seeds, on all four
+corpora. Three-seed mean recall:
+
+| split | digits | text | SIFT-PCA64 | MNIST-PCA64 | mean |
+|---|---:|---:|---:|---:|---:|
+| **6+5** | 0.996889 | 0.998778 | **0.997933** | **0.998667** | **0.998067** |
+| 5+6 | **0.997056** | **0.999222** | 0.997333 | 0.998267 | 0.997969 |
+| 4+7 | 0.996556 | 0.999000 | 0.997533 | 0.998333 | 0.997856 |
+| 7+4 | 0.996722 | 0.998889 | 0.997167 | 0.998333 | 0.997778 |
+| 3+8 | 0.996889 | 0.998667 | 0.996733 | 0.997733 | 0.997506 |
+| 8+3 | 0.995722 | 0.998555 | 0.997133 | 0.998200 | 0.997403 |
+
+6+5 has the highest mean, but only by 0.0098 points over 5+6, which is inside the
+seed noise measured above. 5+6 is the better split on digits and text and has
+equal or lower MSE on all four corpora: digits `8.511e-04` vs `9.014e-04`, text
+`1.9e-06` both, SIFT `0.33185` vs `0.33346`, MNIST `8.9704` both. 6+5 wins SIFT
+and MNIST recall. So the 93 B point is a Pareto pair, not a unique lane: 6+5 is
+the recall-side choice, 5+6 the MSE/text-side choice. The proposal stays 6+5
+because it is the mean-recall winner and the default split shape, but a
+maintainer preferring MSE at 93 B should look at 5+6 first.
+`receipts/splits_evidence.json` has every per-seed value.
+
 ## Relation to the 101 B lanes
 
 This lane is not dominated by the 101 B Hadamard lanes. It is the 93 B point:
