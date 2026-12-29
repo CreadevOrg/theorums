@@ -120,3 +120,25 @@ under `on` and `shadow` gives the same table: all-ones and `decode_batch` raise
 on the two e8 lanes, random non-finite is zero, and the d4 lane stays finite.
 The targeted codec/portability suite is `72 passed` in shadow mode, so native
 and Python agree on the checked paths.
+
+## Full native suite
+
+After installing the wheel into the venv as well as `/workspace/pylibs`, the
+whole suite was run three ways:
+
+| Mode | Result |
+| --- | --- |
+| `on` | **4871 passed, 21 skipped** |
+| `shadow`, WAL test file ignored | **4850 passed, 21 skipped** |
+| `shadow`, whole suite | 4862 passed, **17 failed**, 13 skipped |
+
+All 17 shadow failures are in `tests/test_wal_native.py`, and all are the same
+non-vacuity assertion: `wal._native_frame` deliberately returns `None` in
+shadow mode so the Python frame is kept. There were no byte or float mismatches.
+The WAL test file asserts the native frame is present, so it is an `on`-mode
+test, not a shadow test.
+
+The installed wheel also gives the expected codec speedup on the 1000 x 64
+benchmark: e8 6+5 encode **125.0 → 6.7 µs** (18.7x), decode **40.7 → 5.4 µs**
+(7.5x), snapshot decode **0.555 → 0.311 ms** (1.8x), and e8pq ANN **216.8 →
+131.7 µs** (1.6x). Raw output: `receipts/native_bench.json`.

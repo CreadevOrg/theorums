@@ -1,0 +1,149 @@
+{
+  "implementation": "python-native",
+  "iterations": 3,
+  "python": {
+    "mode": "off",
+    "lanes": {
+      "d4_6": {
+        "encode_ns": 44142.263,
+        "decode_ns": 11368.426333333335,
+        "encode_batch_ns": 3001.2533333333336,
+        "decode_batch_ns": 961.2333333333333,
+        "code_nbytes": 48,
+        "count": 1000
+      },
+      "e8_6_5": {
+        "encode_ns": 125018.86866666668,
+        "decode_ns": 40666.869666666666,
+        "encode_batch_ns": 6574.233333333333,
+        "decode_batch_ns": 1921.97,
+        "code_nbytes": 93,
+        "count": 1000
+      },
+      "e8_base_6": {
+        "encode_ns": 110038.29533333333,
+        "decode_ns": 24471.143,
+        "encode_batch_ns": 5116.153333333333,
+        "decode_batch_ns": 1699.7866666666666,
+        "code_nbytes": 49,
+        "count": 1000
+      }
+    },
+    "snapshot_load_ns": 554916.0,
+    "db": {
+      "put_save_ns": 28998.039,
+      "nearest_ns": 128132.73333333334,
+      "load_ns": 5326673.333333333,
+      "count": 1000
+    },
+    "ann": {
+      "e8pq": {
+        "nearest_ns": 216801.13333333333,
+        "scanned": 1000,
+        "candidates": 100
+      },
+      "e8ivf": {
+        "nearest_ns": 177042.26,
+        "scanned": 287,
+        "candidates": 100
+      },
+      "ivf": {
+        "nearest_ns": 185011.3333333333,
+        "scanned": 287,
+        "candidates": 100
+      }
+    }
+  },
+  "native": {
+    "mode": "on",
+    "lanes": {
+      "d4_6": {
+        "encode_ns": 3981.0866666666666,
+        "decode_ns": 2650.05,
+        "encode_batch_ns": 2186.45,
+        "decode_batch_ns": 494.3566666666667,
+        "code_nbytes": 48,
+        "count": 1000
+      },
+      "e8_6_5": {
+        "encode_ns": 6691.069666666667,
+        "decode_ns": 5437.393333333333,
+        "encode_batch_ns": 4762.176666666667,
+        "decode_batch_ns": 555.6066666666667,
+        "code_nbytes": 93,
+        "count": 1000
+      },
+      "e8_base_6": {
+        "encode_ns": 4686.326666666667,
+        "decode_ns": 1882.77,
+        "encode_batch_ns": 3279.89,
+        "decode_batch_ns": 338.74333333333334,
+        "code_nbytes": 49,
+        "count": 1000
+      }
+    },
+    "snapshot_load_ns": 310820.0,
+    "db": {
+      "put_save_ns": 17720.75,
+      "nearest_ns": 75231.73333333334,
+      "load_ns": 2736710.0,
+      "count": 1000
+    },
+    "ann": {
+      "e8pq": {
+        "nearest_ns": 131704.66,
+        "scanned": 1000,
+        "candidates": 100
+      },
+      "e8ivf": {
+        "nearest_ns": 191451.2666666667,
+        "scanned": 287,
+        "candidates": 100
+      },
+      "ivf": {
+        "nearest_ns": 164986.4,
+        "scanned": 287,
+        "candidates": 100
+      }
+    }
+  },
+  "speedup": {
+    "lanes": {
+      "d4_6": {
+        "encode_ns": 11.087993479167329,
+        "decode_ns": 4.289891259913335,
+        "encode_batch_ns": 1.372660400801909,
+        "decode_batch_ns": 1.9444126035858051
+      },
+      "e8_6_5": {
+        "encode_ns": 18.684436853120992,
+        "decode_ns": 7.479111253063661,
+        "encode_batch_ns": 1.380510172869129,
+        "decode_batch_ns": 3.4592277510469036
+      },
+      "e8_base_6": {
+        "encode_ns": 23.48071382134408,
+        "decode_ns": 12.997414978993717,
+        "encode_batch_ns": 1.5598551577441113,
+        "decode_batch_ns": 5.01791917184102
+      }
+    },
+    "snapshot_load": 1.7853291293996525,
+    "db": {
+      "put_save_ns": 1.6363889225907482,
+      "nearest_ns": 1.7031740152205275,
+      "load_ns": 1.9463784373694446
+    },
+    "ann": {
+      "e8pq": {
+        "nearest_ns": 1.646115887876202
+      },
+      "e8ivf": {
+        "nearest_ns": 0.9247379925056646
+      },
+      "ivf": {
+        "nearest_ns": 1.1213732364202948
+      }
+    }
+  }
+}

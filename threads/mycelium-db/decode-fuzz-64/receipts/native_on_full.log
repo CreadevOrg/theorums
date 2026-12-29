@@ -1,0 +1,132 @@
+nohup: ignoring input
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+ss...................................................................... [ 14%]
+........................................................................ [ 16%]
+...................s.................................................... [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+.....................s.s.s.............................................. [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+................................................s....................... [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+.........................s..s........................................... [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+.......................................................s................ [ 85%]
+........................................................................ [ 86%]
+...............................................s..s..................... [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+.....ssssss............................................................. [ 94%]
+........................................................................ [ 95%]
+..............................................s......................... [ 97%]
+............................................s........................... [ 98%]
+...................................................................      [100%]
+=============================== warnings summary ===============================
+tests/test_db_contract.py::test_shared_readers_coexist_and_block_writer
+  /workspace/mycelium/mycelium/db.py:716: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 8 of 8 coordinates (worst scale ratio 32258061.847); fit_policy=warn
+    self.store.put(key, vector, payload)
+
+tests/test_http_replicas.py: 16 warnings
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=14635) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_incremental_compact.py::test_wal_threshold_compacts
+  /workspace/mycelium/tests/test_incremental_compact.py:91: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 1 of 16 coordinates (worst scale ratio 1.057); fit_policy=warn
+    store.put(f"k{index}", data[index])
+
+tests/test_lane_receipt.py::test_saturation_reports_a_stale_fit
+  /workspace/mycelium/mycelium/db.py:739: FitSaturationWarning: packed-d4 fit generation 0 clips 128 of 128 coordinates (worst scale ratio 1125.744); fit_policy=warn
+    self.store.put_many(keys, vectors, payloads)
+
+tests/test_lane_select_bridge.py::test_compact_select_lane_existing_collection_is_never_rewritten
+  /workspace/mycelium/mycelium/db.py:716: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 7 of 8 coordinates (worst scale ratio 3.221); fit_policy=warn
+    self.store.put(key, vector, payload)
+
+tests/test_rd_p2_bridges.py::test_sidecar_rejects_non_standard_json_and_nonfinite_output
+  /workspace/mycelium/mycelium_ext/srv/efi.py:22: RuntimeWarning: overflow encountered in subtract
+    distances = np.sum((rows - query) ** 2, axis=1)
+
+tests/test_reliability.py::test_bounded_reliability_slice_passes
+  /workspace/mycelium/mycelium/db.py:716: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 16 of 16 coordinates (worst scale ratio 59385583.179); fit_policy=warn
+    self.store.put(key, vector, payload)
+
+tests/test_reliability.py::test_soak_records_rss_samples_and_windows
+tests/test_reliability.py::test_soak_resume_continues_the_cumulative_clock
+tests/test_reliability.py::test_soak_segment_stop_can_resume
+tests/test_reliability.py::test_soak_retention_bounds_the_key_space
+tests/test_reliability.py::test_soak_only_receipt_writes_state
+  /workspace/mycelium/mycelium/db.py:716: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 1 of 16 coordinates (worst scale ratio 1.034); fit_policy=warn
+    self.store.put(key, vector, payload)
+
+tests/test_reliability.py::test_soak_resume_continues_the_cumulative_clock
+  /workspace/mycelium/mycelium/db.py:716: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 1 of 16 coordinates (worst scale ratio 1.054); fit_policy=warn
+    self.store.put(key, vector, payload)
+
+tests/test_reliability.py::test_soak_marks_an_unclean_segment
+  /workspace/mycelium/mycelium/db.py:716: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 1 of 16 coordinates (worst scale ratio 1.027); fit_policy=warn
+    self.store.put(key, vector, payload)
+
+tests/test_reliability.py::test_soak_segment_stop_can_resume
+  /workspace/mycelium/mycelium/db.py:716: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 1 of 16 coordinates (worst scale ratio 1.012); fit_policy=warn
+    self.store.put(key, vector, payload)
+
+tests/test_sqlite_attach_portable.py::test_the_main_schema_stays_writable
+  /workspace/mycelium/mycelium/db.py:716: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 1 of 8 coordinates (worst scale ratio 5.0); fit_policy=warn
+    self.store.put(key, vector, payload)
+
+tests/test_wal.py::test_small_vector_path_rejects_coordinates_past_float32
+  /workspace/mycelium/mycelium/store/wal.py:316: RuntimeWarning: overflow encountered in cast
+    return np.ascontiguousarray(np.asarray(vector, dtype=np.float32).reshape(-1))
+
+tests/test_write_batch.py::test_write_batch_uses_compact_codes_after_fit
+  /workspace/mycelium/mycelium/store/kv.py:1831: FitSaturationWarning: packed-residual-e8 fit generation 0 clips 1 of 8 coordinates (worst scale ratio 2.0); fit_policy=warn
+    return self._apply_prepared(prepared)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4871 passed, 21 skipped, 33 warnings in 257.37s (0:04:17)
