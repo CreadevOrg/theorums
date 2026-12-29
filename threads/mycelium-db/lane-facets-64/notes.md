@@ -96,20 +96,20 @@ points needs more seeds.
 | facet | status | evidence |
 |---|---|---|
 | compressed-domain search | **negative** | `adc-d4-64`: exact, 8x fewer bytes, 5.4x slower in numpy |
-| scale | **pilot** | 100k codes here; 1M not run |
+| scale | **measured** | 100k here; 1M in `scale-1m-64` |
 | query-side encoding | **measured** | this thread: raw wins everywhere |
 | memory / cold start | **measured** | this thread: index bytes and fit ms at 100k |
-| malformed decode | **negative** | `decode-fuzz-64`: e8 residual can return NaN |
+| malformed decode | **fixed locally** | `decode-fuzz-64`: e8 residual NaN; local validation patch, not upstream |
 | portability | **partial** | 224 lanes Python/Node; browser/WASM and ARM untested |
 | statistical power | **measured** | this thread: three-seed 95% intervals |
 | recall@k | **measured** | this thread: @1, @10, @100 |
-| version compatibility | **not measured** | no older codec snapshot pinned |
-| streaming / updates | **not measured** | store API is batch flush |
+| version compatibility | **measured** | `version-compat-64`: v0.5.0 bytes identical under 0.5.1 |
+| streaming / updates | **negative** | `streaming-64`: fixed fit drops 45 points on a shifted add |
 
-The two negative facets are separate threads because their claims are false,
-not because the measurements are weak. Portability, version compatibility and
-streaming need artefacts that are not in this environment; they are recorded
-here as open, not as passing.
+The negative facets are separate threads because their claims are false, not
+because the measurements are weak. Portability is the only facet still
+partial: 224 lanes are byte-identical in Python and Node, but browser/WASM and
+ARM/x86 float determinism are not available in this environment.
 
 ## Result
 

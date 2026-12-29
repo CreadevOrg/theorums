@@ -1,0 +1,29 @@
+id = "streaming-64"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "A fixed codec collapses on a shifted streaming add; refit recovers most but not all"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-23"
+
+[claim]
+metric = "recall@10 after streaming add/delete at 64D"
+corpus = "tight N(0,0.05) 500x64 + far N(1,0.005) 500x64, seed 3301, 200 queries"
+codec = "packed-residual-e8 6+5, 93 B"
+fixed_ignore = { initial_recall = 0.999, mixed_recall = 0.5465, after_delete_recall = 0.999, add_ms = 17.18 }
+refit = { initial_recall = 0.999, mixed_recall = 0.967, after_delete_recall = 0.988, add_ms = 28.3, fit_generation = 1 }
+refutation = "a fixed codec loses 45 points of recall after a distribution-shifted add, so streaming is not safe without refit"
+value = "negative: the fixed codec keeps 0.999 recall on the initial distribution but falls to 0.5465 after adding 500 far vectors; refit recovers to 0.967 mixed recall but leaves the original tight queries at 0.988 after the far vectors are deleted. Streaming needs an explicit refit policy and a post-refit regression check."
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+streaming = "receipts/streaming.json"
+streaming_script = "receipts/streaming.py"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

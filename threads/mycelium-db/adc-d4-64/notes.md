@@ -62,8 +62,29 @@ This is the same conclusion as the stored-code scan, now with an exact
 code-domain distance rather than a decode-then-scan. It does not claim an
 efficient ADC; it establishes the boundary of the current implementation.
 
+## Native C follow-up
+
+A scalar C kernel (`receipts/adc_kernel.c`, `gcc -O3 -shared -fPIC`) removes the
+numpy indexing overhead. On the same 10k codes and 1k queries:
+
+| scan | bytes read | time |
+|---|---:|---:|
+| C ADC | **640,000** | 508.82 ms |
+| decoded BLAS | 5,120,000 | **34.15 ms** |
+| numpy ADC | 640,000 | 4,439.24 ms |
+
+The C kernel is exact on recall (0.9851 both) and its first-query distance
+delta is 0.0156 from float32 output. It is **14.9x slower** than the decoded
+BLAS scan. The earlier 818 ms decoded number was a per-query Python loop; the
+BLAS matrix product is the right baseline and is much faster.
+
+This is the important correction: at 10k codes the scan is compute-bound, not
+byte-bound. The 8x smaller reads do not matter because BLAS already streams the
+decoded matrix efficiently. An AVX2/FMA kernel might close the gap, but the
+scalar C result does not support an efficient-ADC claim.
+
 ## Result
 
-Negative. Status is `abandoned`: the hypothesis "numpy ADC is faster" is false.
-The receipt still reproduces the 64 B arena report; the ADC result is the
-finding.
+Negative. Status is `abandoned`: neither the numpy table lookup nor the scalar
+C kernel beats the decoded BLAS scan. The receipt still reproduces the 64 B
+arena report; the ADC result is the finding.

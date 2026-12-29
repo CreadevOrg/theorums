@@ -15,7 +15,7 @@ recall_at_100 = { sift_d4_64 = 0.99031, sift_e8_85 = 0.9966, sift_e8_93 = 0.9985
 scale_100k = { d4_64 = { index_bytes = 6400000, fit_ms = 86.03, encode_ms = 4385.78, decode_ms = 1089.69, search_ms = 2150.86, recall_at_10 = 0.9469 }, e8_85 = { index_bytes = 8500000, fit_ms = 45.46, encode_ms = 12572.64, decode_ms = 3436.68, search_ms = 2128.47, recall_at_10 = 0.9799 }, e8_93 = { index_bytes = 9300000, fit_ms = 44.91, encode_ms = 12492.83, decode_ms = 3617.08, search_ms = 1993.43, recall_at_10 = 0.9912 } }
 power = { synthetic_85_minus_93 = { mean = -0.000445, ci95 = [-0.006713, 0.005824], excludes_zero = false }, synthetic_6p5_minus_5p6 = { mean = -0.000222, ci95 = [-0.003668, 0.003224], excludes_zero = false }, real_85_minus_93 = { mean = -0.001889, ci95 = [-0.002522, -0.001257], excludes_zero = true }, real_6p5_minus_5p6 = { mean = 0.000611, ci95 = [0.000372, 0.000851], excludes_zero = true } }
 value = "Raw queries beat encoded queries on every lane; 64 B loses 0.44-0.50 points at k=10, while 85/93 B lose 0.02-0.13. Recall@1/@10/@100 keep the same lane ordering. At 100k codes d4 64 B is still the fastest encoder (4.4 s vs 12.5 s) and decoder (1.1 s vs 3.4-3.6 s), but its recall gap to 93 B widens to 4.4 points. With three seeds the synthetic 85-vs-93 and 6+5-vs-5+6 differences have 95% intervals that include zero; on real AG News the 85-vs-93 and 6+5-vs-5+6 differences exclude zero."
-pending = "portability beyond Python/Node, old-code version compatibility, and streaming updates are not measured here; see notes."
+pending = "portability beyond Python/Node is still partial; scale now has a 1M follow-up, version compatibility is measured, and streaming has a negative follow-up."
 
 [verify]
 adapter = "arena"

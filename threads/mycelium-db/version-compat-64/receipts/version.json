@@ -1,0 +1,40 @@
+{
+  "schema": "mycelium-version-compat@1",
+  "old": {
+    "tag": "v0.5.0",
+    "commit": "9fbcb597"
+  },
+  "current": {
+    "code_version": "0.5.1"
+  },
+  "corpus_sha256": "f4c5b232bf89346cf21d63f8a7d205eab9f1d83510d4f417675c59b39d92faef",
+  "rows": [
+    {
+      "lane": "d4.v1.d64.b4.q8.t1-hadamard-s123",
+      "bytes_per_code": 64,
+      "codes": 256,
+      "byte_identical": 256,
+      "byte_mismatch": 0,
+      "old_decode_finite": true,
+      "max_decode_delta": 0.0
+    },
+    {
+      "lane": "e8.v1.d64.b8.q5.r5.t1-hadamard-s123",
+      "bytes_per_code": 85,
+      "codes": 256,
+      "byte_identical": 256,
+      "byte_mismatch": 0,
+      "old_decode_finite": true,
+      "max_decode_delta": 0.0
+    },
+    {
+      "lane": "e8.v1.d64.b8.q6.r5.t1-hadamard-s123",
+      "bytes_per_code": 93,
+      "codes": 256,
+      "byte_identical": 256,
+      "byte_mismatch": 0,
+      "old_decode_finite": true,
+      "max_decode_delta": 0.0
+    }
+  ]
+}

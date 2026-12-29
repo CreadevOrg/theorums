@@ -1,0 +1,34 @@
+{
+  "schema": "mycelium-streaming@1",
+  "corpus": {
+    "tight": "N(0,0.05), 500x64",
+    "far": "N(1,0.005), 500x64",
+    "seed": 3301,
+    "queries": 200
+  },
+  "codec": "packed-residual-e8 6+5",
+  "rows": [
+    {
+      "policy": "ignore",
+      "initial_ms": 14.37,
+      "add_ms": 17.18,
+      "delete_ms": 9.1,
+      "initial_recall_at_10": 0.999,
+      "mixed_recall_at_10": 0.5465,
+      "after_delete_recall_at_10": 0.999,
+      "fit_generation": 0,
+      "fit_receipt": null
+    },
+    {
+      "policy": "refit",
+      "initial_ms": 9.72,
+      "add_ms": 28.3,
+      "delete_ms": 8.35,
+      "initial_recall_at_10": 0.999,
+      "mixed_recall_at_10": 0.967,
+      "after_delete_recall_at_10": 0.988,
+      "fit_generation": 1,
+      "fit_receipt": null
+    }
+  ]
+}

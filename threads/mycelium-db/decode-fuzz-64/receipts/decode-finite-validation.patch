@@ -1,0 +1,78 @@
+diff --git a/mycelium/store/codec_hp.py b/mycelium/store/codec_hp.py
+index f6e67c66..b1f946a3 100644
+--- a/mycelium/store/codec_hp.py
++++ b/mycelium/store/codec_hp.py
+@@ -201,7 +201,10 @@ class _ResidualE8Base:
+         return np.asarray(scale, dtype=np.float32).tobytes()
+ 
+     def _decode_scale(self, data: np.ndarray) -> np.ndarray:
+-        return np.frombuffer(data.tobytes(), dtype=np.float32).astype(float)
++        scale = np.frombuffer(data.tobytes(), dtype=np.float32).astype(float)
++        if not np.all(np.isfinite(scale)):
++            raise ValueError("residual scale must be finite")
++        return scale
+ 
+     def encode(self, vector) -> bytes:
+         array = np.asarray(vector, dtype=float)
+@@ -325,7 +328,10 @@ class PackedResidualE8HPCodec(_ResidualE8Base):
+             )
+             - self.offset
+         )
+-        return base + residual * scale[:, None]
++        result = base + residual * scale[:, None]
++        if not np.all(np.isfinite(result)):
++            raise ValueError("decoded residual code must be finite")
++        return result
+ 
+ 
+ class PackedResidualE8LatticeCodec(_ResidualE8Base):
+@@ -395,4 +401,7 @@ class PackedResidualE8LatticeCodec(_ResidualE8Base):
+         units = _values_from_bits(coordinate_bits, self.residual_bits) - self.offset
+         half = blocks[:, :, 8 * self.residual_bits :].astype(float)
+         points = units.astype(float) + half * 0.5
+-        return base + points.reshape(len(data), self.dim) * scale[:, None]
++        result = base + points.reshape(len(data), self.dim) * scale[:, None]
++        if not np.all(np.isfinite(result)):
++            raise ValueError("decoded residual code must be finite")
++        return result
+diff --git a/mycelium/store/packed.py b/mycelium/store/packed.py
+index 07025c2d..0af49b09 100644
+--- a/mycelium/store/packed.py
++++ b/mycelium/store/packed.py
+@@ -896,8 +896,12 @@ class PackedResidualE8Codec:
+         residual -= self.residual_offset
+         scale_raw = np.ascontiguousarray(data[:, offset + self.residual_nbytes :])
+         scale = scale_raw.view(np.float32).reshape(count).astype(float)
++        if not np.all(np.isfinite(scale)):
++            raise ValueError("residual scale must be finite")
+         residual *= scale[:, None]
+         residual += base
++        if not np.all(np.isfinite(residual)):
++            raise ValueError("decoded residual code must be finite")
+         return residual
+ 
+     def encode(self, vector) -> bytes:
+@@ -921,7 +925,10 @@ class PackedResidualE8Codec:
+             raise ValueError(f"packed codes must be {self.nbytes} bytes")
+         native = self._native()
+         if native is not None and not _native.is_shadow():
+-            return np.asarray(native.decode(code), dtype=float)
++            result = np.asarray(native.decode(code), dtype=float)
++            if not np.all(np.isfinite(result)):
++                raise ValueError("decoded residual code must be finite")
++            return result
+         result = self._decode_packed(data.reshape(1, self.nbytes))[0]
+         if native is not None:
+             _native.check("decode", result, native.decode(code), self.codec_id)
+@@ -954,7 +961,10 @@ class PackedResidualE8Codec:
+             return np.empty((0, self.dim), dtype=float)
+         native = self._native()
+         if native is not None and not _native.is_shadow():
+-            return np.asarray(native.decode_batch(codes), dtype=float)
++            result = np.asarray(native.decode_batch(codes), dtype=float)
++            if not np.all(np.isfinite(result)):
++                raise ValueError("decoded residual code must be finite")
++            return result
+         if native is not None:
+             return np.asarray([self.decode(code) for code in codes])
+         data = _codes_matrix(codes, self.nbytes)
