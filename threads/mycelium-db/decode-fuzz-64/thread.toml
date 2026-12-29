@@ -28,7 +28,7 @@ fixed = "receipts/fixed.json"
 fixed_script = "receipts/fixed_fuzz.py"
 fix_patch = "receipts/decode-finite-validation.patch"
 fix_status = "local-only; not pushed and no mycelium PR opened"
-native = { wheel = "mycelium-db-native 0.5.1", path = "/workspace/pylibs", bridge_tests = "41 passed", shadow_tests = "72 passed" }
+native = { wheel = "mycelium-db-native 0.5.1", path = "/workspace/pylibs", bridge_tests = "41 passed", bridge_receipt = "receipts/native_bridge.txt", shadow_tests = "72 passed", shadow_receipt = "receipts/shadow_tests.txt" }
 pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
 
 [submit]
