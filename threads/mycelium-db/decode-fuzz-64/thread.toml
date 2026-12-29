@@ -16,12 +16,16 @@ length_checks = "empty, short and long raise ValueError on all three lanes; all-
 random_codes = { trials = 200, d4_nonfinite = 0, e8_85_nonfinite = 0, e8_93_nonfinite = 1 }
 all_ones = { d4_finite = true, e8_85_finite = false, e8_93_finite = false }
 refutation = "a valid-length arbitrary byte string decodes to non-finite values on e8 residual lanes, so decode is not total/fail-closed"
-value = "negative: wrong lengths fail closed, but valid-length random bytes can produce NaN/Inf for e8 5+5 and 6+5 because the residual scale is read as float32 without validation. Conformance tests cover valid codes only. What would have to be true: decode rejects non-finite scales or non-finite output, or the caller validates before use."
+value = "negative before the local fix: wrong lengths fail closed, but valid-length random bytes can produce NaN/Inf for e8 5+5 and 6+5 because the residual scale is read as float32 without validation. A local finite-scale validation now raises ValueError for all-ones and random non-finite payloads and leaves conformance tests passing; it is not pushed and no mycelium PR is open."
 
 [verify]
 adapter = "arena"
 receipt = "receipts/check.json"
 fuzz = "receipts/fuzz.json"
+fixed = "receipts/fixed.json"
+fixed_script = "receipts/fixed_fuzz.py"
+fix_patch = "receipts/decode-finite-validation.patch"
+fix_status = "local-only; not pushed and no mycelium PR opened"
 pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
 
 [submit]

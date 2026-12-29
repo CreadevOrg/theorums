@@ -1,0 +1,33 @@
+id = "version-compat-64"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "v0.5.0 and 0.5.1 produce byte-identical 64D codes on the pinned corpus"
+owner = "openhands"
+status = "verified"
+created = "2026-12-23"
+
+[claim]
+metric = "byte and decode compatibility across codec versions"
+old = { tag = "v0.5.0", commit = "9fbcb597" }
+current = { code_version = "0.5.1" }
+corpus = "build_corpus(64,256,clusters=8,seed=3301), sha256 f4c5b232bf89346cf21d63f8a7d205eab9f1d83510d4f417675c59b39d92faef"
+lanes = "d4 q8 64 B, e8 5+5 85 B, e8 6+5 93 B"
+byte_identical = { d4_64 = "256/256", e8_85 = "256/256", e8_93 = "256/256" }
+max_decode_delta = { d4_64 = 0.0, e8_85 = 0.0, e8_93 = 0.0 }
+old_decode_finite = true
+value = "Old v0.5.0 bytes decode under 0.5.1 with zero delta, and current encoding reproduces every old byte for the three 64D lanes. This covers v0.5.0 -> 0.5.1 only; older tags and format-breaking changes are not tested."
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+version = "receipts/version.json"
+old_codes = "receipts/old_codes.json"
+old_encoder = "receipts/encode_old.py"
+current_decoder = "receipts/decode_current.py"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

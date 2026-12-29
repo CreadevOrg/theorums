@@ -65,8 +65,25 @@ bytes (`np.isfinite`) and raises `ValueError` for non-finite scale or output,
 or the store validates codes before decoding. No code change is made here; this
 thread records the gap and the reproducer.
 
+## Local fix candidate (not submitted)
+
+The local working tree now validates the residual scale and the decoded result
+in `PackedResidualE8Codec` and the shared residual base in `codec_hp.py`. The
+post-fix fuzz receipt is `receipts/fixed.json`:
+
+* all-ones payloads raise `ValueError` on 85 B and 93 B;
+* 200 random payloads produce **0 non-finite** values on all three lanes;
+* the 31 codec tests in `test_error_bound_certification.py`,
+  `test_0_5_codec_hp_node.py`, `test_fit_lifecycle.py`, and
+  `test_portable4.py` pass.
+
+The change is **local only**: it is not committed, not pushed, and no
+`dhaupin/mycelium` PR is open. The exact diff is
+`receipts/decode-finite-validation.patch`. A maintainer should review the
+validation cost and decide whether to make it upstream.
+
 ## Result
 
-Negative. Status is `abandoned` because the claim "decode is total" is false.
-The receipt still reproduces the 93 B arena report; the fuzz result is the
-finding.
+Negative before the fix. Status remains `abandoned` because the original claim
+"decode is total" was false and the fix is not upstream. The receipt still
+reproduces the 93 B arena report; the fuzz result is the finding.
