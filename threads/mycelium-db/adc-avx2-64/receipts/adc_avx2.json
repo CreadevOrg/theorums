@@ -1,0 +1,26 @@
+{
+  "schema": "mycelium-lane-adc-avx2@1",
+  "corpus": {
+    "source": "sift-128.hdf5",
+    "train": 10000,
+    "queries": 1000,
+    "dim": 64,
+    "seed": 7
+  },
+  "lane": "d4.v1.d64.b4.q8.t1-hadamard-s123",
+  "bytes_per_code": 64,
+  "codes": 10000,
+  "avx2_ms": 93.71,
+  "avx2_omp_ms": 46.09,
+  "decoded_ms": 37.57,
+  "avx2_over_decoded": 2.494,
+  "avx2_omp_over_decoded": 1.227,
+  "avx2_recall_at_10": 0.9851,
+  "decoded_recall_at_10": 0.9851,
+  "max_distance_delta": 0.06919390917755663,
+  "bytes_read_avx2": 640000,
+  "bytes_read_decoded": 5120000,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "flags": "-O3 -mavx2 -mfma -fopenmp",
+  "threads": 4
+}

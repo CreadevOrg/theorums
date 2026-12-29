@@ -87,3 +87,31 @@ validation cost and decide whether to make it upstream.
 Negative before the fix. Status remains `abandoned` because the original claim
 "decode is total" was false and the fix is not upstream. The receipt still
 reproduces the 93 B arena report; the fuzz result is the finding.
+
+## Follow-up: confirmation after 0.5.1 (issue #31, item 1)
+
+The published 0.5.1 wheel still has the gap; upstream issue
+`dhaupin/mycelium#330` is open. The local patch was extended to `db.verify()`
+so a corrupted compact code is rejected instead of returning `ok`.
+
+`receipts/native_fuzz.py` re-runs the same corpus and seed
+(`build_corpus(64, 64, clusters=8, seed=3301)`), 200 random payloads per lane,
+plus `b"\xff" * nbytes`, `decode_batch`, a corrupted portable snapshot, and a
+corrupted in-memory row.
+
+| lane | B | all-ones | batch all-ones | random non-finite |
+|---|---:|---|---|---:|
+| d4 q8 | 64 | finite (no scale) | finite | 0/200 |
+| e8 5+5 | 85 | **ValueError** | **ValueError** | 0/200 |
+| e8 6+5 | 93 | **ValueError** | **ValueError** | 0/200 (1 raised) |
+
+A corrupted 109 B row in a portable snapshot raises at
+`MyceliumDB.open_portable` with `ValueError: residual scale must be finite`;
+after a clean open, replacing row 0 with `b"\xff" * 109` makes
+`verify()` raise `compact code for 'k0' is invalid: residual scale must be
+finite`. Both are fail-closed.
+
+Native coverage is still missing: `mycelium_core` is not installed in this
+workspace, so `MYCELIUM_NATIVE=on` is unavailable and `shadow` runs the pure
+path. The native branch is checked by reading the patch, not by execution.
+`45 passed` across the codec, fit, portable4 and format-hardening tests.

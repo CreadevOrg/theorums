@@ -1,0 +1,39 @@
+id = "adc-avx2-64"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "AVX2/FMA ADC is 5x faster than scalar C but still loses to decoded BLAS"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-29"
+
+[claim]
+metric = "D4 q8 ADC latency versus decoded BLAS at 10k codes"
+corpus = "sift-128.hdf5, PCA-64, 10k train / 1k queries, seed 7"
+lane = "d4.v1.d64.b4.q8.t1-hadamard-s123"
+codes = 10000
+bytes_per_code = 64
+avx2_single_ms = 93.71
+avx2_4thread_ms = 46.09
+decoded_blas_ms = 37.57
+scalar_c_ms = 508.82
+avx2_over_decoded = 2.494
+avx2_4thread_over_decoded = 1.227
+scalar_over_avx2_single = 5.43
+recall_at_10 = { avx2 = 0.9851, decoded = 0.9851 }
+bytes_read = { avx2 = 640000, decoded = 5120000 }
+refutation = "AVX2/FMA remains slower than decoded BLAS at 10k codes, even with four threads"
+value = "The vectorized kernel is a real 5.4x improvement over the scalar C kernel (508.8 ms -> 93.7 ms single-thread), but it still loses to the decoded BLAS scan: 93.7 ms single-thread (2.49x slower) and 46.1 ms on four threads (1.23x slower) versus 37.6 ms. Recall is unchanged (0.9851) and the distance delta is 0.069 on the float32 path. At 10k codes the byte win is real (640 KB vs 5.12 MB) but does not translate to a latency win; the answer to issue #31 item 3 is negative."
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+adc = "receipts/adc_avx2.json"
+kernel = "receipts/adc_kernel_avx2.c"
+script = "receipts/adc_avx2.py"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

@@ -1,0 +1,179 @@
+{
+  "schema": "mycelium-e8ivf-bytes@1",
+  "corpus": {
+    "source": "sift-128.hdf5",
+    "train": 10000,
+    "queries": 1000,
+    "dim": 64,
+    "pca": 64,
+    "seeds": [
+      7,
+      8,
+      9
+    ]
+  },
+  "flat_lane": {
+    "lane": "packed-residual-e8 6+5",
+    "bytes_per_code": 93,
+    "bytes_per_query": 930000,
+    "recall_at_10": 0.9953,
+    "ms_per_query": 0.878
+  },
+  "e8ivf": {
+    "nlist": 256,
+    "candidates": 300,
+    "code_nbytes": 8,
+    "q8_nbytes": 64,
+    "by_seed": {
+      "7": [
+        {
+          "nprobe": 1,
+          "recall_at_10": 0.366,
+          "mean_scanned": 48.84,
+          "mean_candidates": 48.84,
+          "ms_per_query": 0.107,
+          "logical_code_bytes_per_query": 390.7,
+          "q8_bytes_per_query": 3125.9
+        },
+        {
+          "nprobe": 2,
+          "recall_at_10": 0.534,
+          "mean_scanned": 95.3,
+          "mean_candidates": 95.3,
+          "ms_per_query": 0.107,
+          "logical_code_bytes_per_query": 762.4,
+          "q8_bytes_per_query": 6099.2
+        },
+        {
+          "nprobe": 4,
+          "recall_at_10": 0.7117,
+          "mean_scanned": 187.67,
+          "mean_candidates": 186.25,
+          "ms_per_query": 0.139,
+          "logical_code_bytes_per_query": 1501.4,
+          "q8_bytes_per_query": 12011.1
+        },
+        {
+          "nprobe": 8,
+          "recall_at_10": 0.8611,
+          "mean_scanned": 368.63,
+          "mean_candidates": 291.58,
+          "ms_per_query": 0.2,
+          "logical_code_bytes_per_query": 2949.0,
+          "q8_bytes_per_query": 23592.3
+        }
+      ],
+      "8": [
+        {
+          "nprobe": 1,
+          "recall_at_10": 0.3636,
+          "mean_scanned": 47.87,
+          "mean_candidates": 47.87,
+          "ms_per_query": 0.108,
+          "logical_code_bytes_per_query": 383.0,
+          "q8_bytes_per_query": 3063.9
+        },
+        {
+          "nprobe": 2,
+          "recall_at_10": 0.5275,
+          "mean_scanned": 93.88,
+          "mean_candidates": 93.88,
+          "ms_per_query": 0.107,
+          "logical_code_bytes_per_query": 751.0,
+          "q8_bytes_per_query": 6008.1
+        },
+        {
+          "nprobe": 4,
+          "recall_at_10": 0.7022,
+          "mean_scanned": 184.91,
+          "mean_candidates": 184.59,
+          "ms_per_query": 0.14,
+          "logical_code_bytes_per_query": 1479.3,
+          "q8_bytes_per_query": 11834.4
+        },
+        {
+          "nprobe": 8,
+          "recall_at_10": 0.8536,
+          "mean_scanned": 362.75,
+          "mean_candidates": 288.52,
+          "ms_per_query": 0.203,
+          "logical_code_bytes_per_query": 2902.0,
+          "q8_bytes_per_query": 23216.2
+        }
+      ],
+      "9": [
+        {
+          "nprobe": 1,
+          "recall_at_10": 0.3642,
+          "mean_scanned": 48.64,
+          "mean_candidates": 48.64,
+          "ms_per_query": 0.11,
+          "logical_code_bytes_per_query": 389.1,
+          "q8_bytes_per_query": 3112.8
+        },
+        {
+          "nprobe": 2,
+          "recall_at_10": 0.5353,
+          "mean_scanned": 95.2,
+          "mean_candidates": 95.2,
+          "ms_per_query": 0.11,
+          "logical_code_bytes_per_query": 761.6,
+          "q8_bytes_per_query": 6092.9
+        },
+        {
+          "nprobe": 4,
+          "recall_at_10": 0.7168,
+          "mean_scanned": 187.53,
+          "mean_candidates": 186.48,
+          "ms_per_query": 0.14,
+          "logical_code_bytes_per_query": 1500.3,
+          "q8_bytes_per_query": 12002.2
+        },
+        {
+          "nprobe": 8,
+          "recall_at_10": 0.8634,
+          "mean_scanned": 365.26,
+          "mean_candidates": 287.43,
+          "ms_per_query": 0.206,
+          "logical_code_bytes_per_query": 2922.1,
+          "q8_bytes_per_query": 23376.4
+        }
+      ]
+    },
+    "summary": [
+      {
+        "nprobe": 1,
+        "recall_at_10_mean": 0.3646,
+        "recall_at_10_min": 0.3636,
+        "recall_at_10_max": 0.366,
+        "mean_scanned": 48.45,
+        "q8_bytes_per_query": 3100.9
+      },
+      {
+        "nprobe": 2,
+        "recall_at_10_mean": 0.532267,
+        "recall_at_10_min": 0.5275,
+        "recall_at_10_max": 0.5353,
+        "mean_scanned": 94.79,
+        "q8_bytes_per_query": 6066.7
+      },
+      {
+        "nprobe": 4,
+        "recall_at_10_mean": 0.710233,
+        "recall_at_10_min": 0.7022,
+        "recall_at_10_max": 0.7168,
+        "mean_scanned": 186.7,
+        "q8_bytes_per_query": 11949.2
+      },
+      {
+        "nprobe": 8,
+        "recall_at_10_mean": 0.859367,
+        "recall_at_10_min": 0.8536,
+        "recall_at_10_max": 0.8634,
+        "mean_scanned": 365.55,
+        "q8_bytes_per_query": 23395.0
+      }
+    ]
+  },
+  "matched_recall": null
+}

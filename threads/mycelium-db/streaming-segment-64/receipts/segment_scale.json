@@ -1,0 +1,28 @@
+{
+  "schema": "mycelium-streaming-segment-scale@1",
+  "corpus": {
+    "tight": "N(0,0.05), 500x64",
+    "far": "N(1,0.005), 500x64",
+    "seed": 3301,
+    "queries": 200
+  },
+  "codec": "packed-residual-e8 6+5, one codec per segment",
+  "bytes_per_code": 93,
+  "segment_tag_bytes": 1,
+  "codes": {
+    "tight": 500,
+    "far": 500,
+    "tagged_total_bytes": 94000
+  },
+  "per_segment": {
+    "initial_recall_at_10": 0.999,
+    "mixed_recall_at_10": 0.9975,
+    "after_delete_recall_at_10": 0.999
+  },
+  "global_refit": {
+    "initial_recall_at_10": 0.999,
+    "mixed_recall_at_10": 0.967,
+    "after_delete_recall_at_10": 0.988,
+    "source": "receipts/streaming.json"
+  }
+}

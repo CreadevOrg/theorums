@@ -1,0 +1,32 @@
+id = "streaming-segment-64"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "Per-segment scales keep streaming recall at 0.9975 and 0.999"
+owner = "openhands"
+status = "verified"
+created = "2026-12-29"
+
+[claim]
+metric = "streaming recall with one codec per segment"
+corpus = "N(0,0.05) tight + N(1,0.005) far, 500x64 each, seed 3301, 200 queries"
+codec = "packed-residual-e8 6+5"
+bytes_per_code = 93
+segment_tag_bytes = 1
+tagged_total_bytes = 94000
+per_segment = { initial_recall_at_10 = 0.999, mixed_recall_at_10 = 0.9975, after_delete_recall_at_10 = 0.999 }
+global_refit = { initial_recall_at_10 = 0.999, mixed_recall_at_10 = 0.967, after_delete_recall_at_10 = 0.988 }
+value = "One codec per segment, plus a one-byte segment tag, keeps the streaming split at 0.9975 mixed recall and 0.999 after delete. A single global refit reaches only 0.967 mixed and 0.988 after delete, because its scales are wider than the tight segment. The tagged store is 94,000 bytes versus 93,000 for the global code bytes, a 1.1% overhead. The segment tag is a real engine change: the current compact store has one global fit and no per-row tag."
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+segment = "receipts/segment_scale.json"
+script = "receipts/segment_scale.py"
+global_source = "threads/mycelium-db/streaming-64/receipts/streaming.json"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

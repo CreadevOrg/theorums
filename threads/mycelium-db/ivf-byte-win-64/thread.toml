@@ -1,0 +1,32 @@
+id = "ivf-byte-win-64"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "E8 IVF reads fewer bytes but misses flat recall by 13.6 points"
+owner = "openhands"
+status = "abandoned"
+created = "2026-12-29"
+
+[claim]
+metric = "E8 IVF recall and bytes versus the flat 93 B lane at matched recall"
+corpus = "sift-128.hdf5, PCA-64, 10k train / 1k queries, seeds 7/8/9"
+flat_lane = "packed-residual-e8 6+5, 93 B/code"
+flat_recall_at_10 = 0.9953
+flat_bytes_per_query = 930000
+e8ivf = { nlist = 256, candidates = 300, code_nbytes = 8, q8_nbytes = 64 }
+nprobe = { 1 = { recall = 0.3646, scanned = 48.45, q8_bytes = 3100.9 }, 2 = { recall = 0.532267, scanned = 94.79, q8_bytes = 6066.7 }, 4 = { recall = 0.710233, scanned = 186.7, q8_bytes = 11949.2 }, 8 = { recall = 0.859367, scanned = 365.55, q8_bytes = 23395.0 } }
+matched_recall = false
+refutation = "At nprobe 8 the IVF path reaches 0.859 recall, not the flat lane's 0.995, so the byte comparison is not at matched recall"
+value = "E8 IVF at nprobe 8 reads about 23.4 KB of q8 scan bytes per query versus 930 KB for the flat 93 B lane, a 40x byte reduction, but its recall is 0.859 versus 0.995. No nprobe in 1, 2, 4, 8 reaches flat recall; the 300-candidate rerank cap is the binding constraint. The byte win at matched recall is therefore not demonstrated. The 8 B code is real (int8 E8 points), but the implementation scans a 64 B q8 decoded row, not the 8 B code; counting only code bytes would overstate the win."
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+ivf = "receipts/ivf_bytes.json"
+script = "receipts/ivf_bytes.py"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

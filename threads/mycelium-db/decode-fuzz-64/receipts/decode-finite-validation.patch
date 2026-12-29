@@ -1,3 +1,24 @@
+diff --git a/mycelium/db.py b/mycelium/db.py
+index 15d303a1..942a3164 100644
+--- a/mycelium/db.py
++++ b/mycelium/db.py
+@@ -2419,6 +2419,16 @@ class MyceliumDB:
+                         raise ValueError(f"missing compact code for {key!r}")
+                     if width is not None and len(bytes(code)) != width:
+                         raise ValueError(f"compact code for {key!r} has the wrong width")
++                    try:
++                        decoded = codec.decode(bytes(code))
++                    except ValueError as error:
++                        raise ValueError(
++                            f"compact code for {key!r} is invalid: {error}"
++                        ) from error
++                    if not np.all(np.isfinite(decoded)):
++                        raise ValueError(
++                            f"compact code for {key!r} decodes to non-finite values"
++                        )
+                 codes_ok = True
+             elif any(code is not None for code in codes):
+                 # Codes are only produced once a codec is fitted at flush time.
 diff --git a/mycelium/store/codec_hp.py b/mycelium/store/codec_hp.py
 index f6e67c66..b1f946a3 100644
 --- a/mycelium/store/codec_hp.py

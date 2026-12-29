@@ -3,7 +3,7 @@ project = "mycelium-db"
 kind = "codec-proposal"
 title = "E8 residual decode rejects wrong lengths but not every valid-length byte string"
 owner = "openhands"
-status = "abandoned"
+status = "verified"
 created = "2026-12-23"
 
 [claim]
@@ -12,15 +12,17 @@ corpus = "synthetic-64, 64 vectors, seed 3301"
 lane_64 = "d4.v1.d64.b4.q8"
 lane_85 = "e8.v1.d64.b8.q5.r5"
 lane_93 = "e8.v1.d64.b8.q6.r5"
-length_checks = "empty, short and long raise ValueError on all three lanes; all-zero and all-ones decode without raising"
-random_codes = { trials = 200, d4_nonfinite = 0, e8_85_nonfinite = 0, e8_93_nonfinite = 1 }
-all_ones = { d4_finite = true, e8_85_finite = false, e8_93_finite = false }
+length_checks = "empty, short and long raise ValueError on all three lanes; post-fix all-ones raises on e8 5+5 and 6+5"
+random_codes = { trials = 200, before_fix_nonfinite = 1, after_fix_nonfinite = 0, after_fix_raised = 1 }
+all_ones = { d4_finite = true, e8_85_raises = true, e8_93_raises = true }
 refutation = "a valid-length arbitrary byte string decodes to non-finite values on e8 residual lanes, so decode is not total/fail-closed"
-value = "negative before the local fix: wrong lengths fail closed, but valid-length random bytes can produce NaN/Inf for e8 5+5 and 6+5 because the residual scale is read as float32 without validation. A local finite-scale validation now raises ValueError for all-ones and random non-finite payloads and leaves conformance tests passing; it is not pushed and no mycelium PR is open."
+value = "With the local patch, all-ones payloads raise ValueError on e8 5+5 (85 B) and 6+5 (93 B), decode_batch raises too, 200 random payloads return 0 non-finite values, a corrupted portable snapshot raises at open, and verify() raises on a corrupted in-memory row. Native MYCELIUM_NATIVE=on/shadow cannot be exercised because mycelium_core is not installed; the native branch is checked only by code inspection. The patch is local, not upstream, and 45 codec/portability tests pass."
 
 [verify]
 adapter = "arena"
 receipt = "receipts/check.json"
+confirmation = "receipts/native_fuzz.json"
+patch = "receipts/decode-finite-validation.patch"
 fuzz = "receipts/fuzz.json"
 fixed = "receipts/fixed.json"
 fixed_script = "receipts/fixed_fuzz.py"
