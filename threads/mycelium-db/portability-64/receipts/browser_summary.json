@@ -1,0 +1,21 @@
+{
+  "schema": "mycelium-browser-grid-conformance@1",
+  "runtime": "browser-lane-codec",
+  "fixture": "/tmp/mycelium-browser-2eqds4rk/fixture.json",
+  "dims": [
+    64,
+    128,
+    384,
+    768
+  ],
+  "cases": 224,
+  "probes": 448,
+  "checks": 1568,
+  "passed": 1568,
+  "failed": 0,
+  "by_kernel": {
+    "d4": 28,
+    "e8": 196
+  },
+  "errors": []
+}

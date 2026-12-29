@@ -1,0 +1,47 @@
+{
+  "schema": "mycelium-ivf-1m@1",
+  "corpus": {
+    "source": "build_corpus(64,1000500,clusters=256,seed=3301)",
+    "train": 1000000,
+    "queries": 500,
+    "dim": 64,
+    "corpus_ms": 918.73
+  },
+  "index": {
+    "kind": "d4-ivf-pq",
+    "nlist": 1024,
+    "candidates": 300,
+    "train_sample": 10000,
+    "seed": 1,
+    "add_chunk": 50000
+  },
+  "code_bytes": 64000000,
+  "rerank_vector_bytes": 512000000,
+  "estimated_index_bytes": 576000000,
+  "fit_ms": 1650.68,
+  "add_ms": 9693.77,
+  "truth_ms": 11784.6,
+  "rows": [
+    {
+      "nprobe": 2,
+      "recall_at_10": 0.8874,
+      "mean_scanned": 3249.08,
+      "search_ms": 584.76,
+      "per_query_ms": 1.17
+    },
+    {
+      "nprobe": 4,
+      "recall_at_10": 0.9948,
+      "mean_scanned": 4693.85,
+      "search_ms": 575.94,
+      "per_query_ms": 1.152
+    },
+    {
+      "nprobe": 8,
+      "recall_at_10": 1.0,
+      "mean_scanned": 8721.84,
+      "search_ms": 577.67,
+      "per_query_ms": 1.155
+    }
+  ]
+}

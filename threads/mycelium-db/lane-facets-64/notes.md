@@ -96,11 +96,11 @@ points needs more seeds.
 | facet | status | evidence |
 |---|---|---|
 | compressed-domain search | **negative** | `adc-d4-64`: exact, 8x fewer bytes, 5.4x slower in numpy |
-| scale | **measured** | 100k here; 1M in `scale-1m-64` |
+| scale | **measured** | 100k here; 1M flat in `scale-1m-64`; 1M IVF in `ivf-1m-64` |
 | query-side encoding | **measured** | this thread: raw wins everywhere |
 | memory / cold start | **measured** | this thread: index bytes and fit ms at 100k |
 | malformed decode | **fixed locally** | `decode-fuzz-64`: e8 residual NaN; local validation patch, not upstream |
-| portability | **partial** | 224 lanes Python/Node; browser/WASM and ARM untested |
+| portability | **partial** | 224 lanes Python/Node and browser JS; WASM/ARM untested |
 | statistical power | **measured** | this thread: three-seed 95% intervals |
 | recall@k | **measured** | this thread: @1, @10, @100 |
 | version compatibility | **measured** | `version-compat-64`: v0.5.0 bytes identical under 0.5.1 |
@@ -108,8 +108,8 @@ points needs more seeds.
 
 The negative facets are separate threads because their claims are false, not
 because the measurements are weak. Portability is the only facet still
-partial: 224 lanes are byte-identical in Python and Node, but browser/WASM and
-ARM/x86 float determinism are not available in this environment.
+partial: 224 lanes are byte-identical in Python, Node and the browser JS module,
+but WASM and ARM/x86 float determinism are not available in this environment.
 
 ## Result
 
