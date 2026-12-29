@@ -16,7 +16,7 @@ length_checks = "empty, short and long raise ValueError on all three lanes; post
 random_codes = { trials = 200, before_fix_nonfinite = 1, after_fix_nonfinite = 0, after_fix_raised = 1 }
 all_ones = { d4_finite = true, e8_85_raises = true, e8_93_raises = true }
 refutation = "a valid-length arbitrary byte string decodes to non-finite values on e8 residual lanes, so decode is not total/fail-closed"
-value = "With the local patch, all-ones payloads raise ValueError on e8 5+5 (85 B) and 6+5 (93 B), decode_batch raises too, 200 random payloads return 0 non-finite values, a corrupted portable snapshot raises at open, and verify() raises on a corrupted in-memory row. Native MYCELIUM_NATIVE=on/shadow cannot be exercised because mycelium_core is not installed; the native branch is checked only by code inspection. The patch is local, not upstream, and 45 codec/portability tests pass."
+value = "With the local patch, all-ones payloads raise ValueError on e8 5+5 (85 B) and 6+5 (93 B), decode_batch raises too, 200 random payloads return 0 non-finite values, a corrupted portable snapshot raises at open, and verify() raises on a corrupted in-memory row. The published mycelium-db-native 0.5.1 wheel is installed under /workspace/pylibs; MYCELIUM_NATIVE=on and shadow reproduce the same results, 41 native-bridge tests pass, and 72 codec/portability tests pass in shadow mode. The patch is local, not upstream."
 
 [verify]
 adapter = "arena"
@@ -28,6 +28,7 @@ fixed = "receipts/fixed.json"
 fixed_script = "receipts/fixed_fuzz.py"
 fix_patch = "receipts/decode-finite-validation.patch"
 fix_status = "local-only; not pushed and no mycelium PR opened"
+native = { wheel = "mycelium-db-native 0.5.1", path = "/workspace/pylibs", bridge_tests = "41 passed", shadow_tests = "72 passed" }
 pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
 
 [submit]

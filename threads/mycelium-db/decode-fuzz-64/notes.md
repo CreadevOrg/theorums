@@ -113,7 +113,10 @@ after a clean open, replacing row 0 with `b"\xff" * 109` makes
 `verify()` raise `compact code for 'k0' is invalid: residual scale must be
 finite`. Both are fail-closed.
 
-Native coverage is still missing: `mycelium_core` is not installed in this
-workspace, so `MYCELIUM_NATIVE=on` is unavailable and `shadow` runs the pure
-path. The native branch is checked by reading the patch, not by execution.
-`45 passed` across the codec, fit, portable4 and format-hardening tests.
+Native coverage is now executed. The published `mycelium-db-native` 0.5.1
+wheel is installed under `/workspace/pylibs` (not `/tmp` or `$HOME`). With
+`MYCELIUM_NATIVE=on`, all 41 native-bridge tests pass. Re-running this receipt
+under `on` and `shadow` gives the same table: all-ones and `decode_batch` raise
+on the two e8 lanes, random non-finite is zero, and the d4 lane stays finite.
+The targeted codec/portability suite is `72 passed` in shadow mode, so native
+and Python agree on the checked paths.
