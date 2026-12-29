@@ -5,7 +5,7 @@
     "train": 1000000,
     "queries": 500,
     "dim": 64,
-    "corpus_ms": 922.02
+    "corpus_ms": 918.47
   },
   "index": {
     "kind": "d4-ivf-pq",
@@ -15,61 +15,66 @@
     "seed": 0,
     "add_chunk": 50000
   },
-  "code_bytes": 64000000,
-  "rerank_vector_bytes": 512000000,
-  "estimated_index_bytes": 576000000,
-  "fit_ms": 1392.74,
-  "add_ms": 9457.42,
-  "truth_ms": 11721.55,
+  "memory": {
+    "code_bytes": 128000000,
+    "vector_bytes": 512000000,
+    "decoded_bytes": 256000000,
+    "q8_bytes": 0,
+    "scale_bytes": 0,
+    "total_bytes": 896000000
+  },
+  "fit_ms": 1332.9,
+  "add_ms": 9286.55,
+  "truth_ms": 11471.66,
   "rows": [
     {
       "nprobe": 1,
       "recall_at_10": 0.6384,
       "mean_scanned": 2123.73,
-      "search_ms": 538.67,
-      "per_query_ms": 1.077
+      "search_ms": 534.02,
+      "per_query_ms": 1.068
     },
     {
       "nprobe": 2,
       "recall_at_10": 0.8846,
       "mean_scanned": 3240.15,
-      "search_ms": 404.02,
-      "per_query_ms": 0.808
+      "search_ms": 399.4,
+      "per_query_ms": 0.799
     },
     {
       "nprobe": 4,
       "recall_at_10": 0.9902,
       "mean_scanned": 4809.46,
-      "search_ms": 548.97,
-      "per_query_ms": 1.098
+      "search_ms": 590.02,
+      "per_query_ms": 1.18
     },
     {
       "nprobe": 8,
       "recall_at_10": 1.0,
       "mean_scanned": 8858.49,
-      "search_ms": 664.41,
-      "per_query_ms": 1.329
+      "search_ms": 649.75,
+      "per_query_ms": 1.299
     },
     {
       "nprobe": 16,
       "recall_at_10": 1.0,
       "mean_scanned": 17641.65,
-      "search_ms": 529.78,
-      "per_query_ms": 1.06
+      "search_ms": 491.67,
+      "per_query_ms": 0.983
     },
     {
       "nprobe": 32,
       "recall_at_10": 1.0,
       "mean_scanned": 35398.92,
-      "search_ms": 640.95,
-      "per_query_ms": 1.282
+      "search_ms": 638.99,
+      "per_query_ms": 1.278
     },
     {
       "nprobe": 64,
       "recall_at_10": 1.0,
       "mean_scanned": 70680.7,
-      "search_ms": 1065.94,
-      "per_query_ms": 2.132
+      "search_ms": 1033.2,
+      "per_query_ms": 2.066
     }
   ]
 }
