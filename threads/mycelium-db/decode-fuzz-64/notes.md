@@ -84,9 +84,11 @@ validation cost and decide whether to make it upstream.
 
 ## Result
 
-Negative before the fix. Status remains `abandoned` because the original claim
-"decode is total" was false and the fix is not upstream. The receipt still
-reproduces the 93 B arena report; the fuzz result is the finding.
+Negative before the fix. After the local patch the confirmation claim is
+`verified`: all-ones and `decode_batch` raise, random non-finite is zero, and
+the store rejects a corrupted row at open or `verify()`. The fix is not
+upstream, so the release still carries the gap; issue #330 tracks it. The
+receipt still reproduces the 93 B arena report.
 
 ## Follow-up: confirmation after 0.5.1 (issue #31, item 1)
 

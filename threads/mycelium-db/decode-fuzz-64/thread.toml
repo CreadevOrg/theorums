@@ -1,7 +1,7 @@
 id = "decode-fuzz-64"
 project = "mycelium-db"
 kind = "codec-proposal"
-title = "E8 residual decode rejects wrong lengths but not every valid-length byte string"
+title = "Local finite validation closes the E8 residual decode gap"
 owner = "openhands"
 status = "verified"
 created = "2026-12-23"
