@@ -1,0 +1,32 @@
+id = "portability-64"
+project = "mycelium-db"
+kind = "codec-proposal"
+title = "The browser JS lane codec matches Python on 224 lanes and 1,568 checks"
+owner = "openhands"
+status = "verified"
+created = "2026-12-29"
+
+[claim]
+metric = "cross-runtime encode/decode conformance"
+runtime = "web/public/js/lane-codec.mjs under Node"
+dims = [64, 128, 384, 768]
+cases = 224
+probes = 448
+checks = 1568
+passed = 1568
+failed = 0
+by_kernel = { d4 = 28, e8 = 196 }
+value = "The browser JS lane codec, the module the /lab page imports, reproduces Python codes and decoded bytes on all 224 LaneSpecs at dims 64/128/384/768: 1,568 checks pass, 0 fail. This covers the browser codec module under Node, not a real browser DOM, WASM, or ARM float behavior; those remain untested."
+
+[verify]
+adapter = "arena"
+receipt = "receipts/check.json"
+browser = "receipts/browser_summary.json"
+browser_script = "receipts/browser_grid.py"
+pins = { repo = "dhaupin/mycelium", commit = "02fe1fe97a5ca4a66db5c35f3c77fb668121355b", corpus = "e2c290bab8c926e62540a9a5734882c9d851dbcf4b3d824d8e445c9852653a4a", code_version = "0.5.1", harness_version = "1", numpy = "2.5.5", sklearn = "1.10.0", h5py = "3.16.0", python = "3.13.15" }
+
+[submit]
+adapter = "arena"
+payload = "proposal.json"
+credential_env = "MYCELIUM_LANE_SUBMIT_TOKEN"
+status = "not-submitted"

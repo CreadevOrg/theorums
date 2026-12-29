@@ -1,0 +1,71 @@
+{
+  "schema": "mycelium-ivf-1m@1",
+  "corpus": {
+    "source": "build_corpus(64,100200,clusters=256,seed=3301)",
+    "train": 100000,
+    "queries": 200,
+    "dim": 64,
+    "corpus_ms": 142.53
+  },
+  "index": {
+    "kind": "d4-ivf-pq",
+    "nlist": 1024,
+    "candidates": 300,
+    "train_sample": 10000,
+    "seed": 0
+  },
+  "fit_ms": 1406.83,
+  "add_ms": 981.21,
+  "truth_ms": 482.05,
+  "rows": [
+    {
+      "nprobe": 1,
+      "recall_at_10": 0.606,
+      "mean_scanned": 203.82,
+      "search_ms": 67.27,
+      "per_query_ms": 0.336
+    },
+    {
+      "nprobe": 2,
+      "recall_at_10": 0.873,
+      "mean_scanned": 321.23,
+      "search_ms": 54.76,
+      "per_query_ms": 0.274
+    },
+    {
+      "nprobe": 4,
+      "recall_at_10": 0.992,
+      "mean_scanned": 446.15,
+      "search_ms": 61.28,
+      "per_query_ms": 0.306
+    },
+    {
+      "nprobe": 8,
+      "recall_at_10": 1.0,
+      "mean_scanned": 872.76,
+      "search_ms": 80.68,
+      "per_query_ms": 0.403
+    },
+    {
+      "nprobe": 16,
+      "recall_at_10": 1.0,
+      "mean_scanned": 1760.32,
+      "search_ms": 91.31,
+      "per_query_ms": 0.457
+    },
+    {
+      "nprobe": 32,
+      "recall_at_10": 1.0,
+      "mean_scanned": 3509.09,
+      "search_ms": 113.54,
+      "per_query_ms": 0.568
+    },
+    {
+      "nprobe": 64,
+      "recall_at_10": 1.0,
+      "mean_scanned": 6951.15,
+      "search_ms": 204.84,
+      "per_query_ms": 1.024
+    }
+  ]
+}
