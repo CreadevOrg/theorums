@@ -41,7 +41,7 @@ Seed 0:
 |---:|---:|---:|---:|
 | 1 | 0.6384 | 2,124 | 1.077 |
 | 2 | 0.8846 | 3,240 | **0.808** |
-| 4 | **0.9902** | 4,809 | 1.098 |
+| 4 | **0.9902** | 4,809 | 1.18 |
 | 8 | 1.0000 | 8,858 | 1.329 |
 | 16 | 1.0000 | 17,642 | 1.060 |
 | 32 | 1.0000 | 35,399 | 1.282 |
@@ -59,17 +59,25 @@ Flat 1M baselines from `scale-1m-64`:
 
 ## Result
 
-Supported. The knee is nprobe=4: **0.990-0.995 recall@10 at 1.1 ms/query**,
+Supported. The knee is nprobe=4: **0.990-0.995 recall@10 at about 1.1-1.2 ms/query**,
 about **19x** faster than flat search and slightly more accurate than flat
 93 B. nprobe=2 is the cheaper point (0.885-0.896 at 0.8 ms); nprobe=8 buys 1.0
 for 1.3 ms.
 
-The memory caveat is not small. Exact rerank keeps the original 64D vectors:
-64 MB of codes plus 512 MB of rerank vectors = **576 MB** for 1M points. Flat
-64 B keeps 64 MB of codes (plus transient decoded buffers). So this is a
-latency/recall move at a fixed memory cost, not a 64 MB index. The IVF index
-also stores decoded chunks for scanning, so a code-domain scan is still the
-way to remove that memory if it can be made fast.
+The memory caveat is not small. Measured resident arrays after the build:
+
+| array | bytes |
+|---|---:|
+| codes | 128,000,000 |
+| rerank vectors | 512,000,000 |
+| decoded scan chunks | 256,000,000 |
+| **total** | **896,000,000** |
+
+Flat 64 B keeps 64 MB of codes (plus transient decoded buffers). So the IVF
+index is **14x** the flat code size at 1M, not a 64 MB index. Exact rerank
+needs the original vectors, and the current scan path keeps decoded chunks;
+a code-domain scan is still the way to remove the decoded 256 MB if it can be
+made fast.
 
 The arena report for the 64 B proposal still reproduces at 64 B / MSE
 `3.217760e-03`.

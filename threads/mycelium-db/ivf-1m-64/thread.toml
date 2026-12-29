@@ -12,10 +12,10 @@ corpus = "build_corpus(64,1000500,clusters=256,seed=3301), 1M fit / 500 queries"
 index = "D4 IVF-PQ, nlist=1024, candidates=300, train_sample=10000, add_chunk=50000"
 flat_baseline = { d4_64_ms_per_query = 21.507, d4_64_recall = 0.9347, e8_93_ms_per_query = 21.148, e8_93_recall = 0.9866 }
 nprobe_2 = { recall_seeds = [0.8846, 0.8874, 0.8956], per_query_ms = 0.808 }
-nprobe_4 = { recall_seeds = [0.9902, 0.9948, 0.9926], per_query_ms = 1.098, mean_scanned = 4809.46 }
+nprobe_4 = { recall_seeds = [0.9902, 0.9948, 0.9926], per_query_ms = 1.18, mean_scanned = 4809.46 }
 nprobe_8 = { recall_seeds = [1.0, 1.0, 1.0], per_query_ms = 1.329, mean_scanned = 8858.49 }
-memory = { code_bytes = 64000000, rerank_vector_bytes = 512000000, estimated_index_bytes = 576000000 }
-value = "At 1M codes the d4 IVF knee is nprobe=4: recall@10 0.9902-0.9948 across three seeds at 1.1 ms/query, versus 21.1-21.5 ms/query for flat d4 64 B and flat e8 93 B. That is about 19x lower search latency and slightly higher recall than flat 93 B (0.9866). The catch is memory: exact rerank keeps the original 64D vectors, so the index is 64 MB of codes plus 512 MB of rerank vectors (576 MB), not a 64 MB index. The claim is a latency/recall frontier move at fixed memory cost, not a byte-only win."
+memory = { code_bytes = 128000000, vector_bytes = 512000000, decoded_bytes = 256000000, total_bytes = 896000000 }
+value = "At 1M codes the d4 IVF knee is nprobe=4: recall@10 0.9902-0.9948 across three seeds at about 1.1-1.2 ms/query, versus 21.1-21.5 ms/query for flat d4 64 B and flat e8 93 B. That is about 18-19x lower search latency and slightly higher recall than flat 93 B (0.9866). The catch is memory: the real index keeps 128 MB of codes, 512 MB of rerank vectors, and 256 MB of decoded scan chunks, 896 MB total, not a 64 MB index. The claim is a latency/recall frontier move at a large memory cost, not a byte-only win."
 
 [verify]
 adapter = "arena"

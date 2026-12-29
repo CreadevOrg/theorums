@@ -91,13 +91,23 @@ def main():
             "per_query_ms": round(elapsed_ms / len(fitted_queries), 3),
         })
 
+    def _nbytes(chunks):
+        return int(sum(getattr(chunk, "nbytes", 0) for chunk in chunks))
+
+    memory = {
+        "code_bytes": _nbytes(index._code_chunks),
+        "vector_bytes": _nbytes(index._vector_chunks),
+        "decoded_bytes": _nbytes(index._decoded_chunks),
+        "q8_bytes": int(getattr(index._decoded_q8, "nbytes", 0) or 0),
+        "scale_bytes": int(getattr(index._decoded_scale, "nbytes", 0) or 0),
+    }
+    memory["total_bytes"] = sum(memory.values())
+
     report = {
         "schema": "mycelium-ivf-1m@1",
         "corpus": {"source": f"build_corpus(64,{args.train + args.queries},clusters=256,seed=3301)", "train": args.train, "queries": args.queries, "dim": 64, "corpus_ms": round(corpus_ms, 2)},
         "index": {"kind": "d4-ivf-pq", "nlist": args.nlist, "candidates": args.candidates, "train_sample": 10000, "seed": args.seed, "add_chunk": args.add_chunk},
-        "code_bytes": int(len(fitted) * 64),
-        "rerank_vector_bytes": int(len(fitted) * 64 * 8),
-        "estimated_index_bytes": int(len(fitted) * 64 + len(fitted) * 64 * 8),
+        "memory": memory,
         "fit_ms": round(fit_ms, 2),
         "add_ms": round(add_ms, 2),
         "truth_ms": round(truth_ms, 2),
