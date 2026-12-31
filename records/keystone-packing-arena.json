@@ -1,11 +1,11 @@
 {
- "id": "sha256:4ede4259b322492b131519a62629ee0a35f17bd3c3ffd9c8d168f2bf14d4240f:keystone",
+ "id": "sha256:09297077cdb482c256ce21c6748fe2d2ac00af75396cec40e73967fd69d1a7b1:keystone",
  "kind": "keystone",
  "subject": "packing-arena",
  "producer": "theorums this_keystone.py 1",
  "at": "2026-12-23T00:00:00Z",
  "payload": {
-  "sha256": "4ede4259b322492b131519a62629ee0a35f17bd3c3ffd9c8d168f2bf14d4240f",
+  "sha256": "09297077cdb482c256ce21c6748fe2d2ac00af75396cec40e73967fd69d1a7b1",
   "location": "private/keystone",
   "mediaType": "text/markdown"
  },
@@ -50,7 +50,7 @@
    },
    {
     "path": "ticks.md",
-    "sha256": "fe9584748d6d7a8bfc1f0dfc63f1366b3801506b99bf99c1faa761bd377bbc7e"
+    "sha256": "d7d5eb0378337862c7e8a166cc8de09e11effbb5bccf0b78a2cdac7883c1f0a2"
    }
   ]
  }
