@@ -245,3 +245,5 @@ Operational telemetry, one block per orchestration cycle.
   neither /workspace/tooling/node_modules/.bin/creadev-tasks nor /workspace/dotthis (find /: no hits),
   so the task-store and .this doctor steps cannot run. Repository content is not the cause; the
   tooling mounts are missing. Needs a human to restore the mounts, not a repo fix.
+- 2027-01-02T04:02Z tick
+  gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
