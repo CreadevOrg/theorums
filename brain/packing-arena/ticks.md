@@ -271,3 +271,5 @@ Operational telemetry, one block per orchestration cycle.
   missing mounts
   (/workspace/tooling/node_modules/.bin/creadev-tasks and /workspace/dotthis; /workspace holds just
   project/), which also skips step 7 under `set -e`. Needs the mounts restored, not a repo fix.
+- 2027-01-02T10:02Z tick
+  gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
