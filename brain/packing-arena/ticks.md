@@ -257,3 +257,9 @@ Operational telemetry, one block per orchestration cycle.
   Needs the tooling mounts restored, not a repo change.
 - 2027-01-02T07:02Z tick
   gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2027-01-02T08:02Z tick
+  gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+  diagnosed: same mount gap as 03:06Z/06:02Z (no creadev-tasks, no /workspace/dotthis); queue.json is
+  empty, so no shift launched and all five lanes stay idle. The keystone drift is structural: ticks.md
+  is itself in the payload, and tick.py re-emits before it appends its own block, so the committed tree
+  is stale until this_keystone.py runs again after the append - the record is re-emitted after the append here.
