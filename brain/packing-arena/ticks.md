@@ -239,3 +239,9 @@ Operational telemetry, one block per orchestration cycle.
   gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
 - 2027-01-02T02:02Z tick
   gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2027-01-02T03:06Z tick
+  gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+  diagnosed: lint green (90 threads, 0 invalid); red stops at gate.sh:6 because this sandbox has
+  neither /workspace/tooling/node_modules/.bin/creadev-tasks nor /workspace/dotthis (find /: no hits),
+  so the task-store and .this doctor steps cannot run. Repository content is not the cause; the
+  tooling mounts are missing. Needs a human to restore the mounts, not a repo fix.
