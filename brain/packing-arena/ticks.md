@@ -263,3 +263,11 @@ Operational telemetry, one block per orchestration cycle.
   empty, so no shift launched and all five lanes stay idle. The keystone drift is structural: ticks.md
   is itself in the payload, and tick.py re-emits before it appends its own block, so the committed tree
   is stale until this_keystone.py runs again after the append - the record is re-emitted after the append here.
+- 2027-01-02T09:01Z tick
+  gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+  queue.json empty, so no shift launched; all five lanes report no execution (last touched 2026-12-27).
+  lint green (90 threads, 0 invalid); keystone re-emitted after the append and verifies CONTENT
+  (hash in records/keystone-packing-arena.json), so gate.sh step 8 passes on its own. Red is only the
+  missing mounts
+  (/workspace/tooling/node_modules/.bin/creadev-tasks and /workspace/dotthis; /workspace holds just
+  project/), which also skips step 7 under `set -e`. Needs the mounts restored, not a repo fix.
