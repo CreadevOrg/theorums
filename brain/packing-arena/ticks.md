@@ -287,3 +287,5 @@ Operational telemetry, one block per orchestration cycle.
   unchanged mount gap from 03:06Z onward: no /workspace/tooling creadev-tasks and no /workspace/dotthis
   (workspace holds only project/ and .automation), which skips gate.sh steps 7-8 under `set -e`.
   keystone re-emitted after this append: verify says CONTENT (10 file(s), 05217a617fd3).
+- 2027-01-02T13:03Z tick
+  gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
