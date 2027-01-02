@@ -255,3 +255,5 @@ Operational telemetry, one block per orchestration cycle.
   /workspace/dotthis are both absent from this sandbox, so steps 6 and 7 of gate.sh cannot run.
   lint is green and the keystone was re-emitted (records/keystone-packing-arena.json, b26a1c455ab2).
   Needs the tooling mounts restored, not a repo change.
+- 2027-01-02T07:02Z tick
+  gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
