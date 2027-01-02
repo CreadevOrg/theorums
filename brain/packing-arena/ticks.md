@@ -291,3 +291,10 @@ Operational telemetry, one block per orchestration cycle.
   gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
 - 2027-01-02T14:02Z tick
   gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+- 2027-01-02T15:02Z tick
+  gate: RED 90 thread(s), 0 invalid | tools/gate.sh: 6: creadev-tasks: not found
+  queue.json empty and all five lanes report execution_status None (idle, last shift 2026-12-27), so
+  no lane is owed a rotation; 0 shifts launched. lint green (90 threads, 0 invalid). Red is the
+  unchanged mount gap: no /workspace/tooling creadev-tasks and no /workspace/dotthis, which also
+  skips gate.sh steps 7-8 under `set -e`. keystone re-emitted after this append: verify says CONTENT
+  (10 file(s)). Needs the mounts restored, not a repo fix.
